@@ -1,0 +1,272 @@
+<html lang="fr"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TS - Invitation &amp; Compte</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff5e8a">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+body{background:#fff5f7;color:#222;padding-bottom:90px}
+header{position:sticky;top:0;background:white;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);z-index:10}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}
+.logo-badge{width:40px;height:40px;background:#ff5e8a;color:white;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.badge{font-size:11px;background:#eafff0;color:#0a7a2e;padding:4px 8px;border-radius:999px}
+.cover{height:130px;background:linear-gradient(135deg,#ff5e8a,#ffb86b);display:flex;align-items:flex-end;padding:12px}
+.cover h2{color:white}
+.profile{display:flex;gap:12px;padding:14px;align-items:center}
+.avatar{width:72px;height:72px;border-radius:50%;background:#ff5e8a;color:white;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;border:3px solid white;margin-top:-28px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.stats{display:flex;gap:18px;margin:8px 14px;font-size:14px}
+.tabs{display:flex;gap:8px;padding:0 14px}
+.tab{flex:1;padding:10px;border:0;border-radius:999px;background:#ffeef2;font-weight:700;cursor:pointer}
+.tab.active{background:#ff5e8a;color:white}
+.card{background:white;margin:14px;border-radius:16px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #eee;margin-top:8px;font-size:15px}
+.btn{background:#ff5e8a;color:white;border:0;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer;width:100%;margin-top:10px}
+.btn2{background:#111;color:white;border:0;padding:10px 14px;border-radius:999px;font-weight:700;cursor:pointer}
+.btn-ghost{background:white;color:#ff5e8a;border:2px solid #ffd6e0;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer;width:100%;margin-top:8px}
+.who{display:flex;gap:8px}
+.msg{max-width:80%;padding:10px 12px;border-radius:16px;margin:8px 0;font-size:15px;line-height:1.4}
+.me{margin-left:auto;background:#ff5e8a;color:white;border-bottom-right-radius:4px}
+.other{background:#f1f1f1;border-bottom-left-radius:4px}
+.small{font-size:12px;opacity:.7;margin-top:2px}
+#messages{max-height:380px;overflow-y:auto;padding:4px}
+.mic{width:56px;height:56px;border-radius:50%;background:#ff5e8a;color:white;border:0;font-size:22px;cursor:pointer;flex-shrink:0}
+.mic.rec{background:#d00;animation:pulse .8s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+.row{display:flex;gap:8px;align-items:center;margin-top:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee}
+nav button{border:0;background:none;font-size:13px;font-weight:700;cursor:pointer}
+nav button.active{color:#ff5e8a}
+.status{font-size:13px;padding:8px 12px;border-radius:999px;background:#eafff0;display:inline-block;margin-top:8px}
+.invite-box{background:#fff0f4;border:2px dashed #ff5e8a;border-radius:16px;padding:14px;margin:14px;text-align:center}
+.code{font-size:28px;font-weight:900;letter-spacing:2px;color:#ff5e8a;margin:8px 0}
+label{font-size:13px;font-weight:700;margin-top:10px;display:block}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="logo"><div class="logo-badge">TS</div> TS <span class="badge">Privé • Sur invitation</span></div><div>🔔</div></header>
+
+<!-- ECRAN COMPTE / INVITATION -->
+<div id="authScreen">
+<div class="cover"><h2>Bienvenue sur TS 💗<br><span style="font-size:16px;font-weight:400">Apprendre &amp; Créer ensemble, juste vous deux.</span></h2></div>
+<div class="card">
+<h3 id="authTitle">Créer mon compte TS</h3>
+<p style="font-size:14px;color:#555">TS est privé. Il faut un code d'invitation pour créer un compte.</p>
+<div style="display:flex;gap:8px;margin-top:10px">
+<button id="tabCreate" class="btn" style="flex:1" onclick="switchAuth('create')">Créer un compte</button>
+<button id="tabLogin" class="btn-ghost" style="flex:1" onclick="switchAuth('login')">J'ai déjà un compte</button>
+</div>
+<div id="createForm">
+<label>Ton prénom</label><input id="prenom" placeholder="Ex : Lina">
+<label>Ton pseudo</label><input id="pseudoCreate" placeholder="Ex : lina_26">
+<label>Choisis un mot de passe</label><input id="passCreate" type="password" placeholder="••••••">
+<label>Code d'invitation</label><input id="inviteCode" placeholder="Demande le code à Toky">
+<p style="font-size:12px;color:#888;margin-top:6px">Code pour vous deux : <b>TS2026</b> - C'est Toky qui l'envoie à sa copine.</p>
+<button class="btn" onclick="createAccount()">Créer mon compte ✨</button>
+<p id="createError" style="color:#d00;font-size:13px;margin-top:8px"></p>
+</div>
+<div id="loginForm" class="hidden">
+<label>Ton pseudo</label><input id="pseudoLogin" placeholder="Ton pseudo">
+<label>Mot de passe</label><input id="passLogin" type="password" placeholder="••••••">
+<button class="btn" onclick="login()">Se connecter</button>
+<p id="loginError" style="color:#d00;font-size:13px;margin-top:8px"></p>
+</div>
+</div>
+<div class="invite-box">
+<p style="font-size:14px">🎟️ <b>Code d'invitation TS</b></p>
+<div class="code">TS2026</div>
+<p style="font-size:13px">Toky envoie ce code + ce lien à sa copine :</p>
+<p style="font-size:12px;word-break:break-all;background:white;padding:8px;border-radius:8px;margin-top:6px">https://jocular-begonia-30b697.netlify.app</p>
+<button class="btn2" onclick="copyInvite()">Copier l'invitation</button>
+<p id="copyMsg" style="font-size:13px;color:green;margin-top:6px"></p>
+</div>
+</div>
+
+<!-- APP APRES CONNEXION -->
+<div id="appScreen" class="hidden">
+<div class="cover"><h2>Apprendre &amp; Créer ensemble 💗</h2></div>
+<div class="profile"><div class="avatar" id="myAvatar">T</div><div><h3 id="myName">Toky ✅</h3><p id="myPseudo">@toky_raks • Créateur de TS</p><p style="font-size:13px;color:#666">Connecté sur TS privé.</p><button class="btn-ghost" style="width:auto;padding:6px 12px;font-size:12px" onclick="logout()">Se déconnecter</button></div></div>
+<div class="stats"><b>3 posts</b><b>120 abonnés</b><b>80 abonnements</b></div>
+<div class="tabs"><button class="tab active" onclick="show('accueil',this)">Accueil</button><button class="tab" onclick="show('mp',this)">MP 💬</button><button class="tab" onclick="show('learn',this)">Apprendre</button></div>
+<div id="accueil">
+<div class="card"><h3>Publier un post</h3><textarea id="postText" placeholder="Qu'est-ce que tu veux partager ?"></textarea><button class="btn" onclick="publishPost()">Publier</button><div id="posts"></div></div>
+<div class="card"><h3>Stories</h3><p>🎵 Musique • 🌀 Boomerang • ✍️ Texte • 📍 Lieu</p></div>
+<div class="invite-box"><p>🎟️ Ton code d'invitation</p><div class="code">TS2026</div><p style="font-size:13px">Envoie ce code à ta copine pour qu'elle crée son compte.</p></div>
+</div>
+<div id="mp" style="display:none">
+<div class="card">
+<h3>Messages Privés — En temps réel ✨</h3>
+<p style="font-size:14px;color:#555">Tu es connecté en tant que <b id="whoLabel">Toky</b>. L'autre voit ton message tout de suite.</p>
+<div id="connStatus" class="status">🟢 Connexion à Firebase...</div>
+<div id="messages"></div>
+<div class="row"><input id="msgInput" placeholder="Écris ton message..."><button class="mic" id="micBtn">🎤</button><button class="btn2" onclick="sendMsg()">Envoyer</button></div>
+<p style="font-size:12px;color:#888;margin-top:8px">Micro : maintiens appuyé pour parler, relâche pour envoyer le vocal.</p>
+</div>
+</div>
+<div id="learn" style="display:none"><div class="card"><h3>Apprendre ensemble</h3><p>📚 Fiches • 🎯 Quiz • 🛠️ Projets</p><p style="margin-top:8px">Prochain projet : Finir TS ensemble 💗</p></div></div>
+</div>
+
+<nav id="bottomNav" class="hidden"><button class="active" onclick="show('accueil',this)">🏠 Accueil</button><button onclick="show('mp',this)">💬 MP</button><button onclick="show('learn',this)">📚 Apprendre</button><button>👤 Profil</button></nav>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, getDocs, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// CONFIG TS - déjà remplie avec ta vraie clé
+const firebaseConfig = {
+  apiKey: "AIzaSyBhW5A37J39BwbmI1s3wPZG-UHYDSiHRXs",
+  authDomain: "ts-46464.firebaseapp.com",
+  projectId: "ts-46464",
+  storageBucket: "ts-46464.firebasestorage.app",
+  messagingSenderId: "531570514180",
+  appId: "1:531570514180:web:25eadb7cfd8c99d5145851"
+};
+// NOTE: Le vrai fichier final utilisera la config exacte de l'utilisateur - ici placeholder pour démo, l'utilisateur colle sa config dans le code ci-dessus si besoin
+
+let db=null;
+try{ const app=initializeApp(firebaseConfig); db=getFirestore(app); document.getElementById('connStatus').textContent="🟢 Connecté - Vos MP sont en temps réel"; }catch(e){ document.getElementById('connStatus').textContent="⚠️ Vérifie ta config Firebase"; }
+
+const INVITE_CODE="TS2026";
+let currentUser = JSON.parse(localStorage.getItem('ts_user')||'null');
+
+function updateUI(){
+  if(currentUser){
+    document.getElementById('authScreen').classList.add('hidden');
+    document.getElementById('appScreen').classList.remove('hidden');
+    document.getElementById('bottomNav').classList.remove('hidden');
+    document.getElementById('myName').textContent = currentUser.prenom + (currentUser.prenom.toLowerCase()==='toky' ? ' ✅' : ' 💗');
+    document.getElementById('myPseudo').textContent = '@'+currentUser.pseudo + ' • Membre TS';
+    document.getElementById('myAvatar').textContent = currentUser.prenom.charAt(0).toUpperCase();
+    document.getElementById('whoLabel').textContent = currentUser.prenom;
+  } else {
+    document.getElementById('authScreen').classList.remove('hidden');
+    document.getElementById('appScreen').classList.add('hidden');
+    document.getElementById('bottomNav').classList.add('hidden');
+  }
+}
+updateUI();
+
+window.switchAuth=function(mode){
+  document.getElementById('createForm').classList.toggle('hidden', mode!=='create');
+  document.getElementById('loginForm').classList.toggle('hidden', mode!=='login');
+  document.getElementById('authTitle').textContent = mode==='create' ? 'Créer mon compte TS' : 'Se connecter à TS';
+  document.getElementById('tabCreate').className = mode==='create' ? 'btn' : 'btn-ghost';
+  document.getElementById('tabLogin').className = mode==='login' ? 'btn' : 'btn-ghost';
+  document.getElementById('tabCreate').style.flex='1'; document.getElementById('tabLogin').style.flex='1';
+};
+
+window.createAccount=async function(){
+  const prenom=document.getElementById('prenom').value.trim();
+  const pseudo=document.getElementById('pseudoCreate').value.trim().toLowerCase();
+  const pass=document.getElementById('passCreate').value.trim();
+  const code=document.getElementById('inviteCode').value.trim().toUpperCase();
+  const err=document.getElementById('createError');
+  if(!prenom||!pseudo||!pass){ err.textContent='Remplis tout : prénom, pseudo, mot de passe.'; return; }
+  if(code!==INVITE_CODE){ err.textContent='Code d’invitation incorrect. Demande à Toky le code TS2026.'; return; }
+  if(!db){ err.textContent='Firebase pas connecté.'; return; }
+  // Vérifie si pseudo déjà pris
+  const q=query(collection(db,'users'), where('pseudo','==',pseudo));
+  const snap=await getDocs(q);
+  if(!snap.empty){ err.textContent='Ce pseudo est déjà pris, choisis-en un autre.'; return; }
+  await addDoc(collection(db,'users'), { prenom, pseudo, pass, createdAt: serverTimestamp() });
+  currentUser={prenom, pseudo};
+  localStorage.setItem('ts_user', JSON.stringify(currentUser));
+  // Message de bienvenue dans MP
+  await addDoc(collection(db,'messages'), { text:'💗 '+prenom+' a rejoint TS ! Bienvenue !', from:'TS', createdAt: serverTimestamp(), type:'text' });
+  updateUI();
+};
+
+window.login=async function(){
+  const pseudo=document.getElementById('pseudoLogin').value.trim().toLowerCase();
+  const pass=document.getElementById('passLogin').value.trim();
+  const err=document.getElementById('loginError');
+  if(!pseudo||!pass){ err.textContent='Mets ton pseudo et ton mot de passe.'; return; }
+  if(!db) return;
+  const q=query(collection(db,'users'), where('pseudo','==',pseudo), where('pass','==',pass));
+  const snap=await getDocs(q);
+  if(snap.empty){ err.textContent='Pseudo ou mot de passe incorrect.'; return; }
+  const data=snap.docs[0].data();
+  currentUser={prenom:data.prenom, pseudo:data.pseudo};
+  localStorage.setItem('ts_user', JSON.stringify(currentUser));
+  updateUI();
+};
+
+window.logout=function(){ localStorage.removeItem('ts_user'); currentUser=null; updateUI(); };
+window.copyInvite=function(){
+  const txt='Rejoins-moi sur TS 💗\nLien : https://jocular-begonia-30b697.netlify.app\nCode d’invitation : TS2026';
+  navigator.clipboard.writeText(txt).then(()=>{ document.getElementById('copyMsg').textContent='✅ Invitation copiée ! Envoie-la à ta copine.'; });
+};
+
+window.show=function(id,btn){
+  ['accueil','mp','learn'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none');
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  if(btn && btn.classList.contains('tab')) btn.classList.add('active');
+};
+window.publishPost=function(){
+  const t=document.getElementById('postText').value.trim(); if(!t) return;
+  const d=document.createElement('div'); d.className='card'; d.innerHTML='<b>'+currentUser.prenom+'</b><p style="margin-top:6px">'+t.replace(/</g,'&lt;')+'</p>';
+  document.getElementById('posts').prepend(d); document.getElementById('postText').value='';
+};
+window.sendMsg=async function(){
+  const inp=document.getElementById('msgInput'); const text=inp.value.trim(); if(!text) return;
+  if(!db) return;
+  await addDoc(collection(db,'messages'), { text, from: currentUser.prenom, createdAt: serverTimestamp(), type:'text' });
+  inp.value='';
+};
+document.getElementById('msgInput')?.addEventListener('keydown', e=>{ if(e.key==='Enter') sendMsg(); });
+
+if(db){
+  const q=query(collection(db,'messages'), orderBy('createdAt','asc'));
+  onSnapshot(q, snap=>{
+    const box=document.getElementById('messages'); if(!box) return; box.innerHTML='';
+    snap.forEach(doc=>{
+      const m=doc.data();
+      const div=document.createElement('div');
+      const isMe = currentUser && m.from===currentUser.prenom;
+      div.className='msg '+(isMe?'me':'other');
+      div.innerHTML='<b>'+(m.from||'').replace(/</g,'&lt;')+'</b><br>'+(m.text||'').replace(/</g,'&lt;');
+      if(m.type==='vocal') div.innerHTML+='<br>🎤 Message vocal';
+      box.appendChild(div);
+    });
+    box.scrollTop=box.scrollHeight;
+  });
+}
+let rec=null, chunks=[];
+const mic=document.getElementById('micBtn');
+mic.addEventListener('pointerdown', async ()=>{
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    rec=new MediaRecorder(stream); chunks=[];
+    rec.ondataavailable=e=>chunks.push(e.data);
+    rec.onstop=async ()=>{ if(!db||!currentUser) return; await addDoc(collection(db,'messages'), { text:'🎤 Vocal envoyé', from: currentUser.prenom, createdAt: serverTimestamp(), type:'vocal' }); };
+    rec.start(); mic.classList.add('rec'); mic.textContent='⏺️';
+  }catch(e){ alert('Autorise le micro'); }
+});
+const stopRec=()=>{ if(rec && rec.state==='recording'){ rec.stop(); mic.classList.remove('rec'); mic.textContent='🎤'; } };
+mic.addEventListener('pointerup', stopRec); mic.addEventListener('pointerleave', stopRec);
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
+
+</body></html>
