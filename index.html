@@ -22,7 +22,7 @@
 </style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TS - Invitation &amp; Compte</title>
+<title>TS - Profil Amélioré</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ff5e8a">
 <style>
@@ -32,28 +32,19 @@ header{position:sticky;top:0;background:white;display:flex;align-items:center;ju
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}
 .logo-badge{width:40px;height:40px;background:#ff5e8a;color:white;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px}
 .badge{font-size:11px;background:#eafff0;color:#0a7a2e;padding:4px 8px;border-radius:999px}
-.cover{height:130px;background:linear-gradient(135deg,#ff5e8a,#ffb86b);display:flex;align-items:flex-end;padding:12px}
-.cover h2{color:white}
-.profile{display:flex;gap:12px;padding:14px;align-items:center}
-.avatar{width:72px;height:72px;border-radius:50%;background:#ff5e8a;color:white;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;border:3px solid white;margin-top:-28px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
-.stats{display:flex;gap:18px;margin:8px 14px;font-size:14px}
-.tabs{display:flex;gap:8px;padding:0 14px}
-.tab{flex:1;padding:10px;border:0;border-radius:999px;background:#ffeef2;font-weight:700;cursor:pointer}
-.tab.active{background:#ff5e8a;color:white}
 .card{background:white;margin:14px;border-radius:16px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
 input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #eee;margin-top:8px;font-size:15px}
 .btn{background:#ff5e8a;color:white;border:0;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer;width:100%;margin-top:10px}
 .btn2{background:#111;color:white;border:0;padding:10px 14px;border-radius:999px;font-weight:700;cursor:pointer}
 .btn-ghost{background:white;color:#ff5e8a;border:2px solid #ffd6e0;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer;width:100%;margin-top:8px}
-.who{display:flex;gap:8px}
+.tabs{display:flex;gap:8px;padding:0 14px}
+.tab{flex:1;padding:10px;border:0;border-radius:999px;background:#ffeef2;font-weight:700;cursor:pointer}
+.tab.active{background:#ff5e8a;color:white}
 .msg{max-width:80%;padding:10px 12px;border-radius:16px;margin:8px 0;font-size:15px;line-height:1.4}
 .me{margin-left:auto;background:#ff5e8a;color:white;border-bottom-right-radius:4px}
 .other{background:#f1f1f1;border-bottom-left-radius:4px}
-.small{font-size:12px;opacity:.7;margin-top:2px}
 #messages{max-height:380px;overflow-y:auto;padding:4px}
 .mic{width:56px;height:56px;border-radius:50%;background:#ff5e8a;color:white;border:0;font-size:22px;cursor:pointer;flex-shrink:0}
-.mic.rec{background:#d00;animation:pulse .8s infinite}
-@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
 .row{display:flex;gap:8px;align-items:center;margin-top:10px}
 nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee}
 nav button{border:0;background:none;font-size:13px;font-weight:700;cursor:pointer}
@@ -63,209 +54,159 @@ nav button.active{color:#ff5e8a}
 .code{font-size:28px;font-weight:900;letter-spacing:2px;color:#ff5e8a;margin:8px 0}
 label{font-size:13px;font-weight:700;margin-top:10px;display:block}
 .hidden{display:none!important}
+/* PROFIL AMELIORE */
+.cover{height:170px;position:relative;border-radius:0 0 20px 20px;overflow:hidden;background:linear-gradient(135deg,#ff5e8a,#ffb86b,#a78bfa);display:flex;align-items:flex-end;padding:12px}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),transparent 60%)}
+.cover-text{position:relative;color:white;z-index:2}
+.cover-btn{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.9);border:0;padding:7px 12px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer;z-index:3}
+.profile-head{display:flex;gap:14px;padding:0 14px;margin-top:-38px;position:relative;z-index:3;align-items:flex-end}
+.avatar-big{width:96px;height:96px;border-radius:50%;background:#ff5e8a;color:white;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;border:4px solid white;box-shadow:0 6px 16px rgba(0,0,0,.2);flex-shrink:0;position:relative;overflow:hidden}
+.avatar-big img{width:100%;height:100%;object-fit:cover}
+.story-ring{position:absolute;inset:-4px;border-radius:50%;border:3px solid #ff5e8a;pointer-events:none}
+.profile-info{padding:12px 14px 0}
+.bio{font-size:14px;line-height:1.5;color:#444;margin-top:6px;white-space:pre-line}
+.stats-row{display:flex;gap:22px;margin:12px 14px}
+.stat{text-align:center;cursor:pointer}
+.stat b{font-size:18px;display:block}
+.stat span{font-size:12px;color:#777}
+.actions{display:flex;gap:8px;padding:0 14px}
+.actions button{flex:1}
+.highlights{display:flex;gap:14px;overflow-x:auto;padding:12px 14px}
+.hl{text-align:center;flex-shrink:0;cursor:pointer}
+.hl-circle{width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid #ffd6e0;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:4px}
+.hl span{font-size:11px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin:12px 14px 0;border-radius:12px;overflow:hidden}
+.grid-item{aspect-ratio:1;background:#ffeef2;display:flex;align-items:center;justify-content:center;font-size:32px;position:relative;overflow:hidden}
+.grid-item img{width:100%;height:100%;object-fit:cover}
+.grid-item span{position:absolute;bottom:4px;right:6px;font-size:11px;background:rgba(0,0,0,.6);color:white;padding:2px 6px;border-radius:999px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.modal-box{background:white;width:100%;max-width:500px;border-radius:20px 20px 0 0;padding:18px;max-height:85vh;overflow-y:auto}
+.color-row{display:flex;gap:10px;margin-top:8px}
+.color-opt{width:44px;height:44px;border-radius:50%;cursor:pointer;border:3px solid transparent}
+.color-opt.active{border-color:#111}
+.emoji-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.emoji-opt{font-size:26px;padding:8px;border-radius:12px;background:#fff0f4;cursor:pointer;border:2px solid transparent}
+.emoji-opt.active{border-color:#ff5e8a}
 </style>
 </head>
 <body>
 <header><div class="logo"><div class="logo-badge">TS</div> TS <span class="badge">Privé • Sur invitation</span></div><div>🔔</div></header>
 
-<!-- ECRAN COMPTE / INVITATION -->
 <div id="authScreen">
-<div class="cover"><h2>Bienvenue sur TS 💗<br><span style="font-size:16px;font-weight:400">Apprendre &amp; Créer ensemble, juste vous deux.</span></h2></div>
-<div class="card">
-<h3 id="authTitle">Créer mon compte TS</h3>
-<p style="font-size:14px;color:#555">TS est privé. Il faut un code d'invitation pour créer un compte.</p>
-<div style="display:flex;gap:8px;margin-top:10px">
-<button id="tabCreate" class="btn" style="flex:1" onclick="switchAuth('create')">Créer un compte</button>
-<button id="tabLogin" class="btn-ghost" style="flex:1" onclick="switchAuth('login')">J'ai déjà un compte</button>
+<div class="card"><h3>Bienvenue sur TS 💗</h3><p style="font-size:14px;color:#555">TS est privé. Il faut un code d'invitation.</p>
+<div style="display:flex;gap:8px;margin-top:10px"><button id="tabCreate" class="btn" style="flex:1" onclick="switchAuth('create')">Créer un compte</button><button id="tabLogin" class="btn-ghost" style="flex:1" onclick="switchAuth('login')">J'ai déjà un compte</button></div>
+<div id="createForm"><label>Ton prénom</label><input id="prenom" placeholder="Ex : Lina"><label>Ton pseudo</label><input id="pseudoCreate" placeholder="Ex : lina_26"><label>Mot de passe</label><input id="passCreate" type="password" placeholder="••••••"><label>Code d'invitation</label><input id="inviteCode" placeholder="TS2026"><button class="btn" onclick="createAccount()">Créer mon compte ✨</button><p id="createError" style="color:#d00;font-size:13px;margin-top:8px"></p></div>
+<div id="loginForm" class="hidden"><label>Ton pseudo</label><input id="pseudoLogin" placeholder="Ton pseudo"><label>Mot de passe</label><input id="passLogin" type="password" placeholder="••••••"><button class="btn" onclick="login()">Se connecter</button><p id="loginError" style="color:#d00;font-size:13px;margin-top:8px"></p></div>
 </div>
-<div id="createForm">
-<label>Ton prénom</label><input id="prenom" placeholder="Ex : Lina">
-<label>Ton pseudo</label><input id="pseudoCreate" placeholder="Ex : lina_26">
-<label>Choisis un mot de passe</label><input id="passCreate" type="password" placeholder="••••••">
-<label>Code d'invitation</label><input id="inviteCode" placeholder="Demande le code à Toky">
-<p style="font-size:12px;color:#888;margin-top:6px">Code pour vous deux : <b>TS2026</b> - C'est Toky qui l'envoie à sa copine.</p>
-<button class="btn" onclick="createAccount()">Créer mon compte ✨</button>
-<p id="createError" style="color:#d00;font-size:13px;margin-top:8px"></p>
-</div>
-<div id="loginForm" class="hidden">
-<label>Ton pseudo</label><input id="pseudoLogin" placeholder="Ton pseudo">
-<label>Mot de passe</label><input id="passLogin" type="password" placeholder="••••••">
-<button class="btn" onclick="login()">Se connecter</button>
-<p id="loginError" style="color:#d00;font-size:13px;margin-top:8px"></p>
-</div>
-</div>
-<div class="invite-box">
-<p style="font-size:14px">🎟️ <b>Code d'invitation TS</b></p>
-<div class="code">TS2026</div>
-<p style="font-size:13px">Toky envoie ce code + ce lien à sa copine :</p>
-<p style="font-size:12px;word-break:break-all;background:white;padding:8px;border-radius:8px;margin-top:6px">https://jocular-begonia-30b697.netlify.app</p>
-<button class="btn2" onclick="copyInvite()">Copier l'invitation</button>
-<p id="copyMsg" style="font-size:13px;color:green;margin-top:6px"></p>
-</div>
+<div class="invite-box"><p>🎟️ <b>Code d'invitation TS</b></p><div class="code">TS2026</div><p style="font-size:13px">https://soundetoky04.github.io/TS/</p></div>
 </div>
 
-<!-- APP APRES CONNEXION -->
 <div id="appScreen" class="hidden">
-<div class="cover"><h2>Apprendre &amp; Créer ensemble 💗</h2></div>
-<div class="profile"><div class="avatar" id="myAvatar">T</div><div><h3 id="myName">Toky ✅</h3><p id="myPseudo">@toky_raks • Créateur de TS</p><p style="font-size:13px;color:#666">Connecté sur TS privé.</p><button class="btn-ghost" style="width:auto;padding:6px 12px;font-size:12px" onclick="logout()">Se déconnecter</button></div></div>
-<div class="stats"><b>3 posts</b><b>120 abonnés</b><b>80 abonnements</b></div>
-<div class="tabs"><button class="tab active" onclick="show('accueil',this)">Accueil</button><button class="tab" onclick="show('mp',this)">MP 💬</button><button class="tab" onclick="show('learn',this)">Apprendre</button></div>
 <div id="accueil">
 <div class="card"><h3>Publier un post</h3><textarea id="postText" placeholder="Qu'est-ce que tu veux partager ?"></textarea><button class="btn" onclick="publishPost()">Publier</button><div id="posts"></div></div>
 <div class="card"><h3>Stories</h3><p>🎵 Musique • 🌀 Boomerang • ✍️ Texte • 📍 Lieu</p></div>
 <div class="invite-box"><p>🎟️ Ton code d'invitation</p><div class="code">TS2026</div><p style="font-size:13px">Envoie ce code à ta copine pour qu'elle crée son compte.</p></div>
 </div>
-<div id="mp" style="display:none">
-<div class="card">
-<h3>Messages Privés — En temps réel ✨</h3>
-<p style="font-size:14px;color:#555">Tu es connecté en tant que <b id="whoLabel">Toky</b>. L'autre voit ton message tout de suite.</p>
-<div id="connStatus" class="status">🟢 Connexion à Firebase...</div>
-<div id="messages"></div>
-<div class="row"><input id="msgInput" placeholder="Écris ton message..."><button class="mic" id="micBtn">🎤</button><button class="btn2" onclick="sendMsg()">Envoyer</button></div>
-<p style="font-size:12px;color:#888;margin-top:8px">Micro : maintiens appuyé pour parler, relâche pour envoyer le vocal.</p>
-</div>
-</div>
+
+<div id="mp" style="display:none"><div class="card"><h3>Messages Privés — En temps réel ✨</h3><p style="font-size:14px;color:#555">Tu es connecté en tant que <b id="whoLabel">Toky</b>.</p><div id="connStatus" class="status">🟢 Connecté - Vos MP sont en temps réel</div><div id="messages"></div><div class="row"><input id="msgInput" placeholder="Écris ton message..."><button class="mic" id="micBtn">🎤</button><button class="btn2" onclick="sendMsg()">Envoyer</button></div></div></div>
+
 <div id="learn" style="display:none"><div class="card"><h3>Apprendre ensemble</h3><p>📚 Fiches • 🎯 Quiz • 🛠️ Projets</p><p style="margin-top:8px">Prochain projet : Finir TS ensemble 💗</p></div></div>
+
+<!-- PROFIL AMELIORE -->
+<div id="profil" style="display:none">
+<div class="cover" id="coverEl"><div class="cover-overlay"></div><div class="cover-text"><h2 id="coverName">Toky 💗</h2><p id="coverMood" style="font-size:13px">✨ Créateur de TS - On apprend et on crée ensemble</p></div><button class="cover-btn" onclick="openEdit()">📷 Changer la couverture</button></div>
+<div class="profile-head"><div class="avatar-big" id="myAvatar"><span id="avatarEmoji">T</span><div class="story-ring"></div></div><div style="padding-bottom:6px"><h2 id="myName">Toky ✅</h2><p id="myPseudo" style="color:#666;font-size:14px">@toky_raks • Créateur de TS</p><p id="myCity" style="font-size:13px;color:#888">📍 Trémuson, Bretagne 🇫🇷 • 💗 En couple</p></div></div>
+<div class="profile-info"><p class="bio" id="myBio">Je crée TS pour apprendre et créer ensemble. 💗
+Apprendre • Créer • Partager
+📚 Un projet par semaine
+👇 Mon histoire 👇</p><p style="font-size:13px;color:#ff5e8a;margin-top:6px" id="myLink">🔗 soundetoky04.github.io/TS/</p></div>
+<div class="stats-row"><div class="stat"><b id="statPosts">3</b><span>Posts</span></div><div class="stat"><b>120</b><span>Abonnés</span></div><div class="stat"><b>80</b><span>Abonnements</span></div><div class="stat"><b>2</b><span>Amis TS</span></div></div>
+<div class="actions"><button class="btn" onclick="openEdit()">Modifier le profil</button><button class="btn-ghost" onclick="copyInvite()">Partager le profil</button></div>
+<div class="highlights">
+<div class="hl"><div class="hl-circle">💗</div><span>Nous deux</span></div>
+<div class="hl"><div class="hl-circle">📚</div><span>Apprendre</span></div>
+<div class="hl"><div class="hl-circle">🛠️</div><span>Projets</span></div>
+<div class="hl"><div class="hl-circle">✈️</div><span>Voyage</span></div>
+<div class="hl" onclick="openEdit()"><div class="hl-circle" style="background:#ff5e8a;color:white">+</div><span>Ajouter</span></div>
+</div>
+<div style="display:flex;gap:8px;padding:0 14px"><button class="tab active" onclick="switchGrid('posts',this)">📷 Posts</button><button class="tab" onclick="switchGrid('reels',this)">🎬 Reels</button><button class="tab" onclick="switchGrid('tagged',this)">🏷️ Identifié</button></div>
+<div class="grid" id="gridPosts"><div class="grid-item">🌅<span>❤️ 24</span></div><div class="grid-item">💡<span>❤️ 18</span></div><div class="grid-item">💗<span>❤️ 120</span></div><div class="grid-item">📚<span>❤️ 32</span></div><div class="grid-item">🎨<span>❤️ 45</span></div><div class="grid-item" style="background:#ff5e8a;color:white;font-size:22px">+ Publier</div></div>
+<div class="grid hidden" id="gridReels"><div class="grid-item">🎬<span>▶ 1,2k</span></div><div class="grid-item">🎵<span>▶ 890</span></div><div class="grid-item">💃<span>▶ 2,1k</span></div></div>
+<div class="grid hidden" id="gridTagged"><div class="grid-item">💗<span>@rakoh</span></div><div class="grid-item">📸<span>@toky</span></div></div>
+<div style="padding:14px"><button class="btn-ghost" onclick="logout()">Se déconnecter</button></div>
+</div>
 </div>
 
-<nav id="bottomNav" class="hidden"><button class="active" onclick="show('accueil',this)">🏠 Accueil</button><button onclick="show('mp',this)">💬 MP</button><button onclick="show('learn',this)">📚 Apprendre</button><button>👤 Profil</button></nav>
+<!-- MODAL MODIFIER PROFIL -->
+<div id="editModal" class="modal hidden"><div class="modal-box">
+<h3>Modifier le profil ✨</h3>
+<label>Ton prénom</label><input id="editPrenom" placeholder="Toky">
+<label>Ta bio</label><textarea id="editBio" rows="3" placeholder="Parle de toi..."></textarea>
+<label>Ta ville</label><input id="editCity" placeholder="Trémuson, Bretagne">
+<label>Ton humeur / mood</label><input id="editMood" placeholder="Ex : ✨ Créateur de TS">
+<label>Choisis ta photo - Emoji</label><div class="emoji-row" id="emojiRow"></div>
+<label>Choisis ta couverture - Couleur</label><div class="color-row" id="colorRow"></div>
+<button class="btn" onclick="saveProfile()">Enregistrer le profil 💗</button>
+<button class="btn-ghost" onclick="closeEdit()">Annuler</button>
+</div></div>
+
+<nav id="bottomNav" class="hidden"><button onclick="show('accueil',this)">🏠 Accueil</button><button onclick="show('mp',this)">💬 MP</button><button onclick="show('learn',this)">📚 Apprendre</button><button class="active" onclick="show('profil',this)">👤 Profil</button></nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, getDocs, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-// CONFIG TS - déjà remplie avec ta vraie clé
-const firebaseConfig = {
-  apiKey: "AIzaSyBhW5A37J39BwbmI1s3wPZG-UHYDSiHRXs",
-  authDomain: "ts-46464.firebaseapp.com",
-  projectId: "ts-46464",
-  storageBucket: "ts-46464.firebasestorage.app",
-  messagingSenderId: "531570514180",
-  appId: "1:531570514180:web:25eadb7cfd8c99d5145851"
-};
-// NOTE: Le vrai fichier final utilisera la config exacte de l'utilisateur - ici placeholder pour démo, l'utilisateur colle sa config dans le code ci-dessus si besoin
-
-let db=null;
-try{ const app=initializeApp(firebaseConfig); db=getFirestore(app); document.getElementById('connStatus').textContent="🟢 Connecté - Vos MP sont en temps réel"; }catch(e){ document.getElementById('connStatus').textContent="⚠️ Vérifie ta config Firebase"; }
-
+const firebaseConfig = { apiKey: "AIzaSyBhW5A37J39BwbmI1s3wPZG-UHYDSiHRXs", authDomain: "ts-46464.firebaseapp.com", projectId: "ts-46464", storageBucket: "ts-46464.firebasestorage.app", messagingSenderId: "COLLE_TON_ID_ICI", appId: "COLLE_TON_APPID_ICI" };
+let db=null; try{ const app=initializeApp(firebaseConfig); db=getFirestore(app); }catch(e){}
 const INVITE_CODE="TS2026";
 let currentUser = JSON.parse(localStorage.getItem('ts_user')||'null');
-
+let profile = JSON.parse(localStorage.getItem('ts_profile')||'null') || { bio:"Je crée TS pour apprendre et créer ensemble. 💗\nApprendre • Créer • Partager\n📚 Un projet par semaine\n👇 Mon histoire 👇", city:"Trémuson, Bretagne 🇫🇷 • 💗 En couple", mood:"✨ Créateur de TS - On apprend et on crée ensemble", emoji:"T", cover:"linear-gradient(135deg,#ff5e8a,#ffb86b,#a78bfa)" };
+function updateProfileUI(){
+  if(!currentUser) return;
+  const name=currentUser.prenom;
+  document.getElementById('myName').textContent=name+(name.toLowerCase()==='toky'?' ✅':' 💗');
+  document.getElementById('myPseudo').textContent='@'+currentUser.pseudo+' • '+(name.toLowerCase()==='toky'?'Créateur de TS':'Membre TS');
+  document.getElementById('coverName').textContent=name+' 💗';
+  document.getElementById('myBio').textContent=profile.bio;
+  document.getElementById('myCity').textContent='📍 '+profile.city;
+  document.getElementById('coverMood').textContent=profile.mood;
+  document.getElementById('avatarEmoji').textContent=profile.emoji;
+  document.getElementById('coverEl').style.background=profile.cover;
+  document.getElementById('whoLabel').textContent=name;
+}
 function updateUI(){
-  if(currentUser){
-    document.getElementById('authScreen').classList.add('hidden');
-    document.getElementById('appScreen').classList.remove('hidden');
-    document.getElementById('bottomNav').classList.remove('hidden');
-    document.getElementById('myName').textContent = currentUser.prenom + (currentUser.prenom.toLowerCase()==='toky' ? ' ✅' : ' 💗');
-    document.getElementById('myPseudo').textContent = '@'+currentUser.pseudo + ' • Membre TS';
-    document.getElementById('myAvatar').textContent = currentUser.prenom.charAt(0).toUpperCase();
-    document.getElementById('whoLabel').textContent = currentUser.prenom;
-  } else {
-    document.getElementById('authScreen').classList.remove('hidden');
-    document.getElementById('appScreen').classList.add('hidden');
-    document.getElementById('bottomNav').classList.add('hidden');
-  }
+  if(currentUser){ document.getElementById('authScreen').classList.add('hidden'); document.getElementById('appScreen').classList.remove('hidden'); document.getElementById('bottomNav').classList.remove('hidden'); updateProfileUI(); }
+  else { document.getElementById('authScreen').classList.remove('hidden'); document.getElementById('appScreen').classList.add('hidden'); document.getElementById('bottomNav').classList.add('hidden'); }
 }
 updateUI();
-
-window.switchAuth=function(mode){
-  document.getElementById('createForm').classList.toggle('hidden', mode!=='create');
-  document.getElementById('loginForm').classList.toggle('hidden', mode!=='login');
-  document.getElementById('authTitle').textContent = mode==='create' ? 'Créer mon compte TS' : 'Se connecter à TS';
-  document.getElementById('tabCreate').className = mode==='create' ? 'btn' : 'btn-ghost';
-  document.getElementById('tabLogin').className = mode==='login' ? 'btn' : 'btn-ghost';
-  document.getElementById('tabCreate').style.flex='1'; document.getElementById('tabLogin').style.flex='1';
-};
-
+window.switchAuth=function(mode){ document.getElementById('createForm').classList.toggle('hidden',mode!=='create'); document.getElementById('loginForm').classList.toggle('hidden',mode!=='login'); };
 window.createAccount=async function(){
-  const prenom=document.getElementById('prenom').value.trim();
-  const pseudo=document.getElementById('pseudoCreate').value.trim().toLowerCase();
-  const pass=document.getElementById('passCreate').value.trim();
-  const code=document.getElementById('inviteCode').value.trim().toUpperCase();
-  const err=document.getElementById('createError');
-  if(!prenom||!pseudo||!pass){ err.textContent='Remplis tout : prénom, pseudo, mot de passe.'; return; }
-  if(code!==INVITE_CODE){ err.textContent='Code d’invitation incorrect. Demande à Toky le code TS2026.'; return; }
-  if(!db){ err.textContent='Firebase pas connecté.'; return; }
-  // Vérifie si pseudo déjà pris
-  const q=query(collection(db,'users'), where('pseudo','==',pseudo));
-  const snap=await getDocs(q);
-  if(!snap.empty){ err.textContent='Ce pseudo est déjà pris, choisis-en un autre.'; return; }
-  await addDoc(collection(db,'users'), { prenom, pseudo, pass, createdAt: serverTimestamp() });
-  currentUser={prenom, pseudo};
-  localStorage.setItem('ts_user', JSON.stringify(currentUser));
-  // Message de bienvenue dans MP
-  await addDoc(collection(db,'messages'), { text:'💗 '+prenom+' a rejoint TS ! Bienvenue !', from:'TS', createdAt: serverTimestamp(), type:'text' });
-  updateUI();
+  const prenom=document.getElementById('prenom').value.trim(); const pseudo=document.getElementById('pseudoCreate').value.trim().toLowerCase(); const pass=document.getElementById('passCreate').value.trim(); const code=document.getElementById('inviteCode').value.trim().toUpperCase(); const err=document.getElementById('createError');
+  if(!prenom||!pseudo||!pass){ err.textContent='Remplis tout.'; return; } if(code!==INVITE_CODE){ err.textContent='Code incorrect. Mets TS2026.'; return; } if(!db){ err.textContent='Colle ta config Firebase.'; return; }
+  const q=query(collection(db,'users'), where('pseudo','==',pseudo)); const snap=await getDocs(q); if(!snap.empty){ err.textContent='Pseudo déjà pris.'; return; }
+  await addDoc(collection(db,'users'),{prenom,pseudo,pass,createdAt:serverTimestamp()});
+  currentUser={prenom,pseudo}; localStorage.setItem('ts_user',JSON.stringify(currentUser)); await addDoc(collection(db,'messages'),{text:'💗 '+prenom+' a rejoint TS !',from:'TS',createdAt:serverTimestamp(),type:'text'}); updateUI(); show('profil');
 };
-
 window.login=async function(){
-  const pseudo=document.getElementById('pseudoLogin').value.trim().toLowerCase();
-  const pass=document.getElementById('passLogin').value.trim();
-  const err=document.getElementById('loginError');
-  if(!pseudo||!pass){ err.textContent='Mets ton pseudo et ton mot de passe.'; return; }
-  if(!db) return;
-  const q=query(collection(db,'users'), where('pseudo','==',pseudo), where('pass','==',pass));
-  const snap=await getDocs(q);
-  if(snap.empty){ err.textContent='Pseudo ou mot de passe incorrect.'; return; }
-  const data=snap.docs[0].data();
-  currentUser={prenom:data.prenom, pseudo:data.pseudo};
-  localStorage.setItem('ts_user', JSON.stringify(currentUser));
-  updateUI();
+  const pseudo=document.getElementById('pseudoLogin').value.trim().toLowerCase(); const pass=document.getElementById('passLogin').value.trim(); const err=document.getElementById('loginError');
+  if(!db) return; const q=query(collection(db,'users'), where('pseudo','==',pseudo), where('pass','==',pass)); const snap=await getDocs(q); if(snap.empty){ err.textContent='Pseudo ou mot de passe incorrect.'; return; }
+  const d=snap.docs[0].data(); currentUser={prenom:d.prenom,pseudo:d.pseudo}; localStorage.setItem('ts_user',JSON.stringify(currentUser)); updateUI(); show('profil');
 };
-
 window.logout=function(){ localStorage.removeItem('ts_user'); currentUser=null; updateUI(); };
-window.copyInvite=function(){
-  const txt='Rejoins-moi sur TS 💗\nLien : https://jocular-begonia-30b697.netlify.app\nCode d’invitation : TS2026';
-  navigator.clipboard.writeText(txt).then(()=>{ document.getElementById('copyMsg').textContent='✅ Invitation copiée ! Envoie-la à ta copine.'; });
-};
-
-window.show=function(id,btn){
-  ['accueil','mp','learn'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none');
-  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
-  if(btn && btn.classList.contains('tab')) btn.classList.add('active');
-};
-window.publishPost=function(){
-  const t=document.getElementById('postText').value.trim(); if(!t) return;
-  const d=document.createElement('div'); d.className='card'; d.innerHTML='<b>'+currentUser.prenom+'</b><p style="margin-top:6px">'+t.replace(/</g,'&lt;')+'</p>';
-  document.getElementById('posts').prepend(d); document.getElementById('postText').value='';
-};
-window.sendMsg=async function(){
-  const inp=document.getElementById('msgInput'); const text=inp.value.trim(); if(!text) return;
-  if(!db) return;
-  await addDoc(collection(db,'messages'), { text, from: currentUser.prenom, createdAt: serverTimestamp(), type:'text' });
-  inp.value='';
-};
-document.getElementById('msgInput')?.addEventListener('keydown', e=>{ if(e.key==='Enter') sendMsg(); });
-
-if(db){
-  const q=query(collection(db,'messages'), orderBy('createdAt','asc'));
-  onSnapshot(q, snap=>{
-    const box=document.getElementById('messages'); if(!box) return; box.innerHTML='';
-    snap.forEach(doc=>{
-      const m=doc.data();
-      const div=document.createElement('div');
-      const isMe = currentUser && m.from===currentUser.prenom;
-      div.className='msg '+(isMe?'me':'other');
-      div.innerHTML='<b>'+(m.from||'').replace(/</g,'&lt;')+'</b><br>'+(m.text||'').replace(/</g,'&lt;');
-      if(m.type==='vocal') div.innerHTML+='<br>🎤 Message vocal';
-      box.appendChild(div);
-    });
-    box.scrollTop=box.scrollHeight;
-  });
-}
-let rec=null, chunks=[];
-const mic=document.getElementById('micBtn');
-mic.addEventListener('pointerdown', async ()=>{
-  try{
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    rec=new MediaRecorder(stream); chunks=[];
-    rec.ondataavailable=e=>chunks.push(e.data);
-    rec.onstop=async ()=>{ if(!db||!currentUser) return; await addDoc(collection(db,'messages'), { text:'🎤 Vocal envoyé', from: currentUser.prenom, createdAt: serverTimestamp(), type:'vocal' }); };
-    rec.start(); mic.classList.add('rec'); mic.textContent='⏺️';
-  }catch(e){ alert('Autorise le micro'); }
-});
-const stopRec=()=>{ if(rec && rec.state==='recording'){ rec.stop(); mic.classList.remove('rec'); mic.textContent='🎤'; } };
-mic.addEventListener('pointerup', stopRec); mic.addEventListener('pointerleave', stopRec);
+window.copyInvite=function(){ const txt='Rejoins-moi sur TS 💗\nLien : https://soundetoky04.github.io/TS/\nCode : TS2026'; navigator.clipboard.writeText(txt).then(()=>alert('Invitation copiée ! Envoie-la à ta copine.')); };
+window.show=function(id,btn){ ['accueil','mp','learn','profil'].forEach(x=>{ const el=document.getElementById(x); if(el) el.style.display=x===id?'block':'none'; }); document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); };
+window.publishPost=function(){ const t=document.getElementById('postText').value.trim(); if(!t) return; const d=document.createElement('div'); d.className='card'; d.innerHTML='<b>'+currentUser.prenom+'</b><p style="margin-top:6px">'+t.replace(/</g,'&lt;')+'</p>'; document.getElementById('posts').prepend(d); document.getElementById('postText').value=''; const c=document.getElementById('statPosts'); c.textContent=parseInt(c.textContent)+1; };
+window.sendMsg=async function(){ const inp=document.getElementById('msgInput'); const text=inp.value.trim(); if(!text) return; await addDoc(collection(db,'messages'),{text,from:currentUser.prenom,createdAt:serverTimestamp(),type:'text'}); inp.value=''; };
+window.switchGrid=function(id,btn){ ['gridPosts','gridReels','gridTagged'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!=='grid'+id.charAt(0).toUpperCase()+id.slice(1))); document.querySelectorAll('#profil .tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); };
+const emojis=['T','💗','😎','🌟','🔥','🦁','🌸','🎨','🚀','💎','👑','🐻'];
+const colors=['linear-gradient(135deg,#ff5e8a,#ffb86b,#a78bfa)','linear-gradient(135deg,#a78bfa,#60a5fa)','linear-gradient(135deg,#111,#444)','linear-gradient(135deg,#ff5e8a,#ff2e63)','linear-gradient(135deg,#10b981,#f59e0b)','linear-gradient(135deg,#f472b6,#a78bfa)'];
+let selEmoji=profile.emoji, selColor=profile.cover;
+window.openEdit=function(){ document.getElementById('editModal').classList.remove('hidden'); document.getElementById('editPrenom').value=currentUser.prenom; document.getElementById('editBio').value=profile.bio; document.getElementById('editCity').value=profile.city; document.getElementById('editMood').value=profile.mood; selEmoji=profile.emoji; selColor=profile.cover; renderPickers(); };
+window.closeEdit=function(){ document.getElementById('editModal').classList.add('hidden'); };
+function renderPickers(){ const er=document.getElementById('emojiRow'); er.innerHTML=''; emojis.forEach(e=>{ const s=document.createElement('div'); s.className='emoji-opt'+(e===selEmoji?' active':''); s.textContent=e; s.onclick=()=>{ selEmoji=e; renderPickers(); }; er.appendChild(s); }); const cr=document.getElementById('colorRow'); cr.innerHTML=''; colors.forEach(c=>{ const d=document.createElement('div'); d.className='color-opt'+(c===selColor?' active':''); d.style.background=c; d.onclick=()=>{ selColor=c; renderPickers(); }; cr.appendChild(d); }); }
+window.saveProfile=function(){ const prenom=document.getElementById('editPrenom').value.trim()||currentUser.prenom; profile={ bio:document.getElementById('editBio').value, city:document.getElementById('editCity').value, mood:document.getElementById('editMood').value, emoji:selEmoji, cover:selColor }; currentUser.prenom=prenom; localStorage.setItem('ts_profile',JSON.stringify(profile)); localStorage.setItem('ts_user',JSON.stringify(currentUser)); updateProfileUI(); closeEdit(); };
+if(db){ const q=query(collection(db,'messages'), orderBy('createdAt','asc')); onSnapshot(q, snap=>{ const box=document.getElementById('messages'); if(!box) return; box.innerHTML=''; snap.forEach(doc=>{ const m=doc.data(); const div=document.createElement('div'); div.className='msg '+((currentUser && m.from===currentUser.prenom)?'me':'other'); div.innerHTML='<b>'+(m.from||'')+'</b><br>'+(m.text||''); box.appendChild(div); }); box.scrollTop=box.scrollHeight; }); }
+let rec=null; const mic=document.getElementById('micBtn'); mic.addEventListener('pointerdown', async ()=>{ try{ const s=await navigator.mediaDevices.getUserMedia({audio:true}); rec=new MediaRecorder(s); rec.onstop=async()=>{ await addDoc(collection(db,'messages'),{text:'🎤 Vocal envoyé',from:currentUser.prenom,createdAt:serverTimestamp(),type:'vocal'}); }; rec.start(); mic.textContent='⏺️'; }catch(e){ alert('Autorise le micro'); } }); const stop=()=>{ if(rec&&rec.state==='recording'){ rec.stop(); mic.textContent='🎤'; } }; mic.addEventListener('pointerup',stop); mic.addEventListener('pointerleave',stop);
 </script>
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
 
