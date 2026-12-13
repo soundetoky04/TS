@@ -24,46 +24,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TS - Profil Amélioré</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ff5e8a">
+<meta name="theme-color" content="#f5273a">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
-body{background:#fff5f7;color:#222;padding-bottom:90px}
+body{background:#f6f6f6;color:#222;padding-bottom:90px}
 header{position:sticky;top:0;background:white;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);z-index:10}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}
-.logo-badge{width:40px;height:40px;background:#ff5e8a;color:white;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-badge{width:40px;height:40px;background:#f5273a;color:white;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px}
 .badge{font-size:11px;background:#eafff0;color:#0a7a2e;padding:4px 8px;border-radius:999px}
 .card{background:white;margin:14px;border-radius:16px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
 input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #eee;margin-top:8px;font-size:15px}
-.btn{background:#ff5e8a;color:white;border:0;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer;width:100%;margin-top:10px}
+.btn{background:#f5273a;color:white;border:0;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer;width:100%;margin-top:10px}
 .btn2{background:#111;color:white;border:0;padding:10px 14px;border-radius:999px;font-weight:700;cursor:pointer}
-.btn-ghost{background:white;color:#ff5e8a;border:2px solid #ffd6e0;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer;width:100%;margin-top:8px}
+.btn-ghost{background:white;color:#f5273a;border:2px solid #ffd9dd;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer;width:100%;margin-top:8px}
 .tabs{display:flex;gap:8px;padding:0 14px}
-.tab{flex:1;padding:10px;border:0;border-radius:999px;background:#ffeef2;font-weight:700;cursor:pointer}
-.tab.active{background:#ff5e8a;color:white}
+.tab{flex:1;padding:10px;border:0;border-radius:999px;background:#f6f6f6;font-weight:700;cursor:pointer}
+.tab.active{background:#f5273a;color:white}
 .msg{max-width:80%;padding:10px 12px;border-radius:16px;margin:8px 0;font-size:15px;line-height:1.4}
-.me{margin-left:auto;background:#ff5e8a;color:white;border-bottom-right-radius:4px}
+.me{margin-left:auto;background:#f5273a;color:white;border-bottom-right-radius:4px}
 .other{background:#f1f1f1;border-bottom-left-radius:4px}
 #messages{max-height:380px;overflow-y:auto;padding:4px}
-.mic{width:56px;height:56px;border-radius:50%;background:#ff5e8a;color:white;border:0;font-size:22px;cursor:pointer;flex-shrink:0}
+.mic{width:56px;height:56px;border-radius:50%;background:#f5273a;color:white;border:0;font-size:22px;cursor:pointer;flex-shrink:0}
 .row{display:flex;gap:8px;align-items:center;margin-top:10px}
 nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee}
 nav button{border:0;background:none;font-size:13px;font-weight:700;cursor:pointer}
-nav button.active{color:#ff5e8a}
+nav button.active{color:#f5273a}
 .status{font-size:13px;padding:8px 12px;border-radius:999px;background:#eafff0;display:inline-block;margin-top:8px}
-.invite-box{background:#fff0f4;border:2px dashed #ff5e8a;border-radius:16px;padding:14px;margin:14px;text-align:center}
-.code{font-size:28px;font-weight:900;letter-spacing:2px;color:#ff5e8a;margin:8px 0}
+.invite-box{background:#fff0f4;border:2px dashed #f5273a;border-radius:16px;padding:14px;margin:14px;text-align:center}
+.code{font-size:28px;font-weight:900;letter-spacing:2px;color:#f5273a;margin:8px 0}
 label{font-size:13px;font-weight:700;margin-top:10px;display:block}
 .hidden{display:none!important}
 /* PROFIL AMELIORE */
-.cover{height:170px;position:relative;border-radius:0 0 20px 20px;overflow:hidden;background:linear-gradient(135deg,#ff5e8a,#ffb86b,#a78bfa);display:flex;align-items:flex-end;padding:12px}
+.cover{height:170px;position:relative;border-radius:0 0 20px 20px;overflow:hidden;background:linear-gradient(135deg,#f5273a,#ffb86b,#a78bfa);display:flex;align-items:flex-end;padding:12px}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),transparent 60%)}
 .cover-text{position:relative;color:white;z-index:2}
 .cover-btn{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.9);border:0;padding:7px 12px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer;z-index:3}
 .profile-head{display:flex;gap:14px;padding:0 14px;margin-top:-38px;position:relative;z-index:3;align-items:flex-end}
-.avatar-big{width:96px;height:96px;border-radius:50%;background:#ff5e8a;color:white;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;border:4px solid white;box-shadow:0 6px 16px rgba(0,0,0,.2);flex-shrink:0;position:relative;overflow:hidden}
+.avatar-big{width:96px;height:96px;border-radius:50%;background:#f5273a;color:white;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;border:4px solid white;box-shadow:0 6px 16px rgba(0,0,0,.2);flex-shrink:0;position:relative;overflow:hidden}
 .avatar-big img{width:100%;height:100%;object-fit:cover}
-.story-ring{position:absolute;inset:-4px;border-radius:50%;border:3px solid #ff5e8a;pointer-events:none}
+.story-ring{position:absolute;inset:-4px;border-radius:50%;border:3px solid #f5273a;pointer-events:none}
 .profile-info{padding:12px 14px 0}
 .bio{font-size:14px;line-height:1.5;color:#444;margin-top:6px;white-space:pre-line}
 .stats-row{display:flex;gap:22px;margin:12px 14px}
@@ -74,10 +74,10 @@ label{font-size:13px;font-weight:700;margin-top:10px;display:block}
 .actions button{flex:1}
 .highlights{display:flex;gap:14px;overflow-x:auto;padding:12px 14px}
 .hl{text-align:center;flex-shrink:0;cursor:pointer}
-.hl-circle{width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid #ffd6e0;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:4px}
+.hl-circle{width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid #ffd9dd;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:4px}
 .hl span{font-size:11px;font-weight:600}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin:12px 14px 0;border-radius:12px;overflow:hidden}
-.grid-item{aspect-ratio:1;background:#ffeef2;display:flex;align-items:center;justify-content:center;font-size:32px;position:relative;overflow:hidden}
+.grid-item{aspect-ratio:1;background:#f6f6f6;display:flex;align-items:center;justify-content:center;font-size:32px;position:relative;overflow:hidden}
 .grid-item img{width:100%;height:100%;object-fit:cover}
 .grid-item span{position:absolute;bottom:4px;right:6px;font-size:11px;background:rgba(0,0,0,.6);color:white;padding:2px 6px;border-radius:999px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:50}
@@ -87,11 +87,11 @@ label{font-size:13px;font-weight:700;margin-top:10px;display:block}
 .color-opt.active{border-color:#111}
 .emoji-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .emoji-opt{font-size:26px;padding:8px;border-radius:12px;background:#fff0f4;cursor:pointer;border:2px solid transparent}
-.emoji-opt.active{border-color:#ff5e8a}
+.emoji-opt.active{border-color:#f5273a}
 </style>
 </head>
 <body>
-<header><div class="logo"><div class="logo-badge">TS</div> TS <span class="badge">Privé • Sur invitation</span></div><div>🔔</div></header>
+<header style="flex-direction:column;align-items:stretch;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center"><div class="logo"><div class="logo-badge" style="background:#f5273a">TS</div> TS <span class="badge">Privé • Sur invitation</span></div><div>🔔</div></div><input placeholder="🔍 Rechercher sur TS..." style="margin:0;background:#f1f1f1;border-radius:999px"><div style="display:flex;gap:8px"><button style="border:0;background:#f1f1f1;padding:8px 14px;border-radius:999px;font-weight:700">🎮 Projets</button><button style="border:0;background:#f1f1f1;padding:8px 14px;border-radius:999px;font-weight:700">📺 LIVE</button><button style="border:0;background:#f1f1f1;padding:8px 14px;border-radius:999px;font-weight:700">💬 MP</button><button style="border:0;background:#f1f1f1;padding:8px 14px;border-radius:999px;font-weight:700">🤖 IA</button></div></header>
 
 <div id="authScreen">
 <div class="card"><h3>Bienvenue sur TS 💗</h3><p style="font-size:14px;color:#555">TS est privé. Il faut un code d'invitation.</p>
@@ -104,8 +104,33 @@ label{font-size:13px;font-weight:700;margin-top:10px;display:block}
 
 <div id="appScreen" class="hidden">
 <div id="accueil">
-<div class="card"><h3>Publier un post</h3><textarea id="postText" placeholder="Qu'est-ce que tu veux partager ?"></textarea><button class="btn" onclick="publishPost()">Publier</button><div id="posts"></div></div>
-<div class="card"><h3>Stories</h3><p>🎵 Musique • 🌀 Boomerang • ✍️ Texte • 📍 Lieu</p></div>
+<!-- QUOI DE NEUF comme sur ta capture -->
+<div class="card" style="display:flex;gap:10px;align-items:center"><div class="avatar-big" style="width:48px;height:48px;font-size:20px;border-width:2px;margin:0" id="homeAvatar">T</div><input id="postTextTop" placeholder="Quoi de neuf ?" style="margin:0;border-radius:999px;background:#f6f6f6" onclick="document.getElementById('postText').focus()"><span style="font-size:22px">📷</span></div>
+
+<!-- STORIES -->
+<div style="display:flex;gap:10px;overflow-x:auto;padding:0 14px">
+<div onclick="openStoryCreator()" style="min-width:110px;background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.07);flex-shrink:0;cursor:pointer"><div style="height:110px;background:linear-gradient(135deg,#f5273a,#ffb86b);display:flex;align-items:center;justify-content:center;font-size:40px">📸</div><div style="padding:10px;text-align:center;position:relative"><div style="width:32px;height:32px;background:#f5273a;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;margin:-26px auto 6px;border:3px solid white">+</div><b style="font-size:13px">Créer une<br>story</b></div></div>
+<div style="min-width:110px;background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.07);flex-shrink:0" onclick="alert('Story de RAKOH 💗')"><div style="height:150px;background:linear-gradient(135deg,#a78bfa,#f5273a);display:flex;align-items:flex-start;padding:8px"><div style="width:34px;height:34px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;border:3px solid #f5273a">💗</div></div><div style="padding:8px"><b style="font-size:13px">RAKOH</b></div></div>
+<div style="min-width:110px;background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.07);flex-shrink:0"><div style="height:150px;background:linear-gradient(135deg,#60a5fa,#a78bfa);display:flex;align-items:flex-start;padding:8px"><div style="width:34px;height:34px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;border:3px solid #60a5fa">📚</div></div><div style="padding:8px"><b style="font-size:13px">TS Apprendre</b></div></div>
+<div style="min-width:110px;background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.07);flex-shrink:0"><div style="height:150px;background:linear-gradient(135deg,#10b981,#f59e0b);display:flex;align-items:flex-start;padding:8px"><div style="width:34px;height:34px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;border:3px solid #10b981">🛠️</div></div><div style="padding:8px"><b style="font-size:13px">TS Projets</b></div></div>
+</div>
+
+<!-- PUBLISH -->
+<div class="card"><div style="display:flex;gap:10px;align-items:center"><div style="width:44px;height:44px;background:#f5273a;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">TS</div><textarea id="postText" placeholder="Quoi de neuf ?" style="margin:0;border-radius:999px;background:#f6f6f6"></textarea><button style="border:0;background:#f1f1f1;padding:10px 12px;border-radius:12px;font-weight:700">🖼️ Galerie</button></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button style="border:1px solid #eee;background:white;padding:8px 10px;border-radius:999px;font-size:13px">👤 Identifier pe ⌄</button><button style="border:1px solid #eee;background:white;padding:8px 10px;border-radius:999px;font-size:13px" onclick="openStoryCreator()">🎵 Musique... ⌄</button><button style="border:1px solid #eee;background:white;padding:8px 10px;border-radius:999px;font-size:13px">📍 Lieu... ⌄</button><button style="border:1px solid #eee;background:white;padding:8px 10px;border-radius:999px;font-size:13px">😊 Humeur / A... ⌄</button></div><button class="btn" onclick="publishPost()" style="background:#f5273a">Publier sur TS</button><div id="posts"></div><div style="margin-top:12px;background:#f9f9f9;border-radius:12px;padding:12px"><b>Toky ✅ • il y a 1h • Paris • 🎵 Musique Pop • 😊 Heureux</b><p style="margin-top:6px">Bienvenue sur TS ! On apprend et on crée ensemble 💗✨</p><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&amp;q=80" style="width:100%;border-radius:12px;margin-top:8px"><div style="display:flex;justify-content:space-around;padding-top:10px;font-weight:700"><span>❤️ 12</span><span>💬 Commenter</span><span>🔁 Repartager</span><span>✈️ Envoyer</span><span>🔖 Enregistrer</span></div></div></div>
+
+<!-- SUGGESTIONS POUR TOI -->
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>✨ Suggestions pour toi</h3><span style="color:#f5273a;font-weight:700;font-size:13px;cursor:pointer" onclick="alert('Toutes les suggestions')">Voir tout</span></div><p style="font-size:13px;color:#777;margin-top:4px">Des personnes et des pages qui pourraient te plaire sur TS</p>
+<div style="display:flex;gap:10px;overflow-x:auto;margin-top:12px;padding-bottom:4px" id="suggRow">
+<div class="sugg-card" style="min-width:150px;background:#f6f6f6;border-radius:16px;padding:12px;text-align:center;flex-shrink:0"><div style="width:64px;height:64px;background:#a78bfa;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto">📚</div><b style="display:block;margin-top:8px">TS Apprendre</b><span style="font-size:12px;color:#777">Apprendre • 1,2k abonnés<br>2 amis en commun</span><button class="btn" style="padding:8px;margin-top:8px" onclick="toggleFollow(this,'TS Apprendre')">Suivre</button><button class="btn-ghost" style="padding:6px;margin-top:6px;font-size:12px" onclick="this.closest('.sugg-card').remove()">Masquer ✕</button></div>
+<div class="sugg-card" style="min-width:150px;background:#f6f6f6;border-radius:16px;padding:12px;text-align:center;flex-shrink:0"><div style="width:64px;height:64px;background:#f5273a;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto">💗</div><b style="display:block;margin-top:8px">Lina • Voyage</b><span style="font-size:12px;color:#777">@lina_voyage • Paris<br>1 amie en commun</span><button class="btn" style="padding:8px;margin-top:8px" onclick="toggleFollow(this,'Lina')">Suivre</button><button class="btn-ghost" style="padding:6px;margin-top:6px;font-size:12px" onclick="this.closest('.sugg-card').remove()">Masquer ✕</button></div>
+<div class="sugg-card" style="min-width:150px;background:#f6f6f6;border-radius:16px;padding:12px;text-align:center;flex-shrink:0"><div style="width:64px;height:64px;background:#60a5fa;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto">🛠️</div><b style="display:block;margin-top:8px">TS Projets</b><span style="font-size:12px;color:#777">Projets • 850 abonnés<br>Suivi par RAKOH</span><button class="btn" style="padding:8px;margin-top:8px" onclick="toggleFollow(this,'TS Projets')">Suivre</button><button class="btn-ghost" style="padding:6px;margin-top:6px;font-size:12px" onclick="this.closest('.sugg-card').remove()">Masquer ✕</button></div>
+<div class="sugg-card" style="min-width:150px;background:#f6f6f6;border-radius:16px;padding:12px;text-align:center;flex-shrink:0"><div style="width:64px;height:64px;background:#f59e0b;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto">🎨</div><b style="display:block;margin-top:8px">Créateurs TS</b><span style="font-size:12px;color:#777">Art • 2,1k abonnés<br>3 amis en commun</span><button class="btn" style="padding:8px;margin-top:8px" onclick="toggleFollow(this,'Créateurs TS')">Suivre</button><button class="btn-ghost" style="padding:6px;margin-top:6px;font-size:12px" onclick="this.closest('.sugg-card').remove()">Masquer ✕</button></div>
+</div>
+</div>
+
+<!-- POST SUGGÉRÉ comme Foot Mercato sur ta capture -->
+<div class="card" style="padding:0;overflow:hidden"><div style="display:flex;gap:10px;align-items:center;padding:14px"><div style="width:44px;height:44px;background:#a78bfa;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:3px solid #f5273a">📚</div><div style="flex:1"><b>TS Apprendre ✅ • <span style="color:#f5273a;cursor:pointer" id="followFeedBtn" onclick="toggleFollowFeed(this)">Suivre</span></b><br><span style="font-size:12px;color:#777">11 h • 🌍</span></div><span style="cursor:pointer" onclick="this.closest('.card').remove()">✕</span></div><p style="padding:0 14px 10px">🚀 <b>Le projet TS a réalisé un vrai braquage...</b> voir plus</p><div style="background:linear-gradient(135deg,#111,#444);padding:20px;color:white;text-align:center"><p style="font-size:13px;color:#ddd">Apprendre</p><h2 style="font-size:26px;line-height:1.2">Apprendre et créer ensemble,<br>c'est le but de TS 💗</h2><p style="margin-top:10px;font-size:13px">📚 Un projet par semaine • 🛠️ On construit ensemble</p></div><div style="display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee;font-weight:700"><span onclick="this.textContent='❤️ 128 J\'aime'">❤️ J'aime</span><span>💬 Commenter</span><span>↗️ Partager</span></div></div>
+
 <div class="invite-box"><p>🎟️ Ton code d'invitation</p><div class="code">TS2026</div><p style="font-size:13px">Envoie ce code à ta copine pour qu'elle crée son compte.</p></div>
 </div>
 
@@ -113,29 +138,55 @@ label{font-size:13px;font-weight:700;margin-top:10px;display:block}
 
 <div id="learn" style="display:none"><div class="card"><h3>Apprendre ensemble</h3><p>📚 Fiches • 🎯 Quiz • 🛠️ Projets</p><p style="margin-top:8px">Prochain projet : Finir TS ensemble 💗</p></div></div>
 
-<!-- PROFIL AMELIORE -->
+<!-- PROFIL BEAU COMME AVANT -->
 <div id="profil" style="display:none">
-<div class="cover" id="coverEl"><div class="cover-overlay"></div><div class="cover-text"><h2 id="coverName">Toky 💗</h2><p id="coverMood" style="font-size:13px">✨ Créateur de TS - On apprend et on crée ensemble</p></div><button class="cover-btn" onclick="openEdit()">📷 Changer la couverture</button></div>
-<div class="profile-head"><div class="avatar-big" id="myAvatar"><span id="avatarEmoji">T</span><div class="story-ring"></div></div><div style="padding-bottom:6px"><h2 id="myName">Toky ✅</h2><p id="myPseudo" style="color:#666;font-size:14px">@toky_raks • Créateur de TS</p><p id="myCity" style="font-size:13px;color:#888">📍 Trémuson, Bretagne 🇫🇷 • 💗 En couple</p></div></div>
-<div class="profile-info"><p class="bio" id="myBio">Je crée TS pour apprendre et créer ensemble. 💗
-Apprendre • Créer • Partager
-📚 Un projet par semaine
-👇 Mon histoire 👇</p><p style="font-size:13px;color:#ff5e8a;margin-top:6px" id="myLink">🔗 soundetoky04.github.io/TS/</p></div>
-<div class="stats-row"><div class="stat"><b id="statPosts">3</b><span>Posts</span></div><div class="stat"><b>120</b><span>Abonnés</span></div><div class="stat"><b>80</b><span>Abonnements</span></div><div class="stat"><b>2</b><span>Amis TS</span></div></div>
-<div class="actions"><button class="btn" onclick="openEdit()">Modifier le profil</button><button class="btn-ghost" onclick="copyInvite()">Partager le profil</button></div>
-<div class="highlights">
-<div class="hl"><div class="hl-circle">💗</div><span>Nous deux</span></div>
-<div class="hl"><div class="hl-circle">📚</div><span>Apprendre</span></div>
-<div class="hl"><div class="hl-circle">🛠️</div><span>Projets</span></div>
-<div class="hl"><div class="hl-circle">✈️</div><span>Voyage</span></div>
-<div class="hl" onclick="openEdit()"><div class="hl-circle" style="background:#ff5e8a;color:white">+</div><span>Ajouter</span></div>
+<div style="background:white;margin:14px;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06);padding-bottom:14px">
+<!-- COUVERTURE PHOTO comme avant -->
+<div class="cover" id="coverEl" style="height:180px;border-radius:0;position:relative;background:linear-gradient(135deg,#111,#444);overflow:hidden">
+<img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=900&amp;q=80" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; opacity: 0.95; display: none;" onerror="this.style.display='none'">
+<div class="cover-overlay"></div>
+<button class="cover-btn" onclick="openEdit()" style="background:rgba(0,0,0,.65);color:white">📷 Changer la couverture</button>
 </div>
-<div style="display:flex;gap:8px;padding:0 14px"><button class="tab active" onclick="switchGrid('posts',this)">📷 Posts</button><button class="tab" onclick="switchGrid('reels',this)">🎬 Reels</button><button class="tab" onclick="switchGrid('tagged',this)">🏷️ Identifié</button></div>
-<div class="grid" id="gridPosts"><div class="grid-item">🌅<span>❤️ 24</span></div><div class="grid-item">💡<span>❤️ 18</span></div><div class="grid-item">💗<span>❤️ 120</span></div><div class="grid-item">📚<span>❤️ 32</span></div><div class="grid-item">🎨<span>❤️ 45</span></div><div class="grid-item" style="background:#ff5e8a;color:white;font-size:22px">+ Publier</div></div>
-<div class="grid hidden" id="gridReels"><div class="grid-item">🎬<span>▶ 1,2k</span></div><div class="grid-item">🎵<span>▶ 890</span></div><div class="grid-item">💃<span>▶ 2,1k</span></div></div>
-<div class="grid hidden" id="gridTagged"><div class="grid-item">💗<span>@rakoh</span></div><div class="grid-item">📸<span>@toky</span></div></div>
-<div style="padding:14px"><button class="btn-ghost" onclick="logout()">Se déconnecter</button></div>
+<div style="display:flex;gap:14px;padding:0 14px;margin-top:-42px;position:relative;z-index:3;align-items:flex-end">
+<div class="avatar-big" id="myAvatar" style="width:92px;height:92px;background:#f5273a;border:4px solid white;font-size:36px"><span id="avatarEmoji">TS</span><div style="position:absolute;bottom:4px;right:4px;background:white;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.2)">📷</div></div>
+<div style="padding-bottom:6px;flex:1"><div style="display:flex;gap:18px;justify-content:flex-end;text-align:center"><div><b style="font-size:18px" id="statPosts">3</b><br><span style="font-size:12px;color:#555">Posts</span></div><div><b style="font-size:18px">120</b><br><span style="font-size:12px;color:#555">Abonnés</span></div><div><b style="font-size:18px">80</b><br><span style="font-size:12px;color:#555">Suivis</span></div></div></div>
 </div>
+<div style="padding:10px 14px 0">
+<h2 id="myName" style="font-size:22px">Toky ✅</h2>
+<p id="myPseudo" style="color:#666;font-size:14px">@toky_raks</p>
+<p class="bio" id="myBio" style="margin-top:6px;color:#222">Je crée TS pour apprendre et créer ensemble</p>
+<p id="myCity" style="font-size:13px;color:#555;margin-top:4px">📍 Paris • 🔗 ts.com/toky • ⭐ Niveau 5 - Codeur • 📅 Depuis 2025</p>
+<p id="coverMood" style="font-size:13px;color:#888;margin-top:2px">✨ Créateur de TS - On apprend et on crée ensemble</p>
+<p style="font-size:13px;color:#f5273a;margin-top:4px" id="myLink">🔗 soundetoky04.github.io/TS/</p>
+</div>
+<div style="display:flex;gap:10px;padding:12px 14px 0"><button class="btn" onclick="openEdit()" style="flex:1.4;background:#f5273a">✏️ Modifier le profil</button><button class="btn-ghost" onclick="copyInvite()" style="flex:1;border:0;background:#eee;color:#222">↗️ Partager</button></div>
+<!-- HIGHLIGHTS avec photos comme avant -->
+<div class="highlights" style="padding:14px">
+<div class="hl"><div class="hl-circle" style="border:2px solid #f5273a;overflow:hidden;padding:0"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&amp;q=80" style="width:100%;height:100%;object-fit:cover"></div><span>Projets 🎮</span></div>
+<div class="hl"><div class="hl-circle" style="border:2px solid #f5273a;overflow:hidden;padding:0"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=200&amp;q=80" style="width:100%;height:100%;object-fit:cover"></div><span>J'apprends 📘</span></div>
+<div class="hl"><div class="hl-circle" style="border:2px solid #f5273a;overflow:hidden;padding:0"><img src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?w=200&amp;q=80" style="width:100%;height:100%;object-fit:cover"></div><span>Shorts 🎬</span></div>
+<div class="hl"><div class="hl-circle" style="border:2px solid #f5273a;overflow:hidden;padding:0"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&amp;q=80" style="width:100%;height:100%;object-fit:cover"></div><span>Moi ✨</span></div>
+<div class="hl" onclick="openEdit()"><div class="hl-circle" style="background:#f5273a;color:white;border-color:#f5273a">+</div><span>Ajouter</span></div>
+</div>
+<!-- TABS comme avant -->
+<div style="display:flex;gap:0;padding:0 14px;border-bottom:1px solid #eee"><button class="tab active" onclick="switchGrid('posts',this)" style="background:none;color:#111;border-radius:0;border-bottom:3px solid #f5273a">📷 Posts</button><button class="tab" onclick="switchGrid('reels',this)" style="background:none;color:#666;border-radius:0">🎬 Shorts</button><button class="tab" onclick="switchGrid('tagged',this)" style="background:none;color:#666;border-radius:0">🔖 Enregistrés</button><button class="tab" onclick="switchGrid('tagged',this)" style="background:none;color:#666;border-radius:0">ℹ️ À propos</button></div>
+<div class="grid" id="gridPosts"><div class="grid-item" style="background:#eee"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&amp;q=80" style="width:100%;height:100%;object-fit:cover"><span>❤️ 12</span></div><div class="grid-item" style="background:#eee"><img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=400&amp;q=80" style="width:100%;height:100%;object-fit:cover"><span>❤️ 24</span></div><div class="grid-item" style="background:#f5273a;color:white;font-size:22px">💗<span>❤️ 120</span></div></div>
+<div class="grid hidden" id="gridReels"><div class="grid-item">🎬<span>▶ 1,2k</span></div><div class="grid-item">🎵<span>▶ 890</span></div></div>
+<div class="grid hidden" id="gridTagged"><div class="grid-item">💗<span>@rakoh</span></div></div>
+</div>
+
+<!-- STORIES dans le profil comme avant -->
+<div style="background:white;margin:14px;border-radius:16px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.06)">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3>📷 Stories</h3><button class="btn" style="width:auto;padding:8px 14px;background:#f5273a" onclick="openStoryCreator()">+ Créer Story</button></div>
+<div style="display:flex;gap:14px;margin-top:12px;overflow-x:auto">
+<div style="text-align:center"><div style="width:64px;height:64px;border-radius:50%;border:2px solid #f5273a;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#eee;font-size:22px">Toi +</div><span style="font-size:12px">Toi +</span></div>
+<div style="text-align:center"><div style="width:64px;height:64px;border-radius:50%;border:2px solid #f5273a;overflow:hidden"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&amp;q=80" style="width:100%;height:100%;object-fit:cover"></div><span style="font-size:12px">Léa</span></div>
+<div style="text-align:center"><div style="width:64px;height:64px;border-radius:50%;border:2px solid #f5273a;overflow:hidden"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&amp;q=80" style="width:100%;height:100%;object-fit:cover"></div><span style="font-size:12px">Adam</span></div>
+<div style="text-align:center"><div style="width:64px;height:64px;border-radius:50%;border:2px solid #f5273a;overflow:hidden"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&amp;q=80" style="width:100%;height:100%;object-fit:cover"></div><span style="font-size:12px">Mia</span></div>
+</div>
+</div>
+
+<div style="padding:0 14px 14px"><button class="btn-ghost" onclick="logout()">Se déconnecter</button></div>
 </div>
 
 <!-- MODAL MODIFIER PROFIL -->
@@ -160,7 +211,7 @@ const firebaseConfig = { apiKey: "AIzaSyBhW5A37J39BwbmI1s3wPZG-UHYDSiHRXs", auth
 let db=null; try{ const app=initializeApp(firebaseConfig); db=getFirestore(app); }catch(e){}
 const INVITE_CODE="TS2026";
 let currentUser = JSON.parse(localStorage.getItem('ts_user')||'null');
-let profile = JSON.parse(localStorage.getItem('ts_profile')||'null') || { bio:"Je crée TS pour apprendre et créer ensemble. 💗\nApprendre • Créer • Partager\n📚 Un projet par semaine\n👇 Mon histoire 👇", city:"Trémuson, Bretagne 🇫🇷 • 💗 En couple", mood:"✨ Créateur de TS - On apprend et on crée ensemble", emoji:"T", cover:"linear-gradient(135deg,#ff5e8a,#ffb86b,#a78bfa)" };
+let profile = JSON.parse(localStorage.getItem('ts_profile')||'null') || { bio:"Je crée TS pour apprendre et créer ensemble. 💗\nApprendre • Créer • Partager\n📚 Un projet par semaine\n👇 Mon histoire 👇", city:"Trémuson, Bretagne 🇫🇷 • 💗 En couple", mood:"✨ Créateur de TS - On apprend et on crée ensemble", emoji:"T", cover:"linear-gradient(135deg,#f5273a,#ffb86b,#a78bfa)" };
 function updateProfileUI(){
   if(!currentUser) return;
   const name=currentUser.prenom;
@@ -172,7 +223,7 @@ function updateProfileUI(){
   document.getElementById('coverMood').textContent=profile.mood;
   document.getElementById('avatarEmoji').textContent=profile.emoji;
   document.getElementById('coverEl').style.background=profile.cover;
-  document.getElementById('whoLabel').textContent=name;
+  document.getElementById('whoLabel').textContent=name; const ha=document.getElementById('homeAvatar'); if(ha) ha.textContent=profile.emoji;
 }
 function updateUI(){
   if(currentUser){ document.getElementById('authScreen').classList.add('hidden'); document.getElementById('appScreen').classList.remove('hidden'); document.getElementById('bottomNav').classList.remove('hidden'); updateProfileUI(); }
@@ -193,13 +244,13 @@ window.login=async function(){
   const d=snap.docs[0].data(); currentUser={prenom:d.prenom,pseudo:d.pseudo}; localStorage.setItem('ts_user',JSON.stringify(currentUser)); updateUI(); show('profil');
 };
 window.logout=function(){ localStorage.removeItem('ts_user'); currentUser=null; updateUI(); };
-window.copyInvite=function(){ const txt='Rejoins-moi sur TS 💗\nLien : https://soundetoky04.github.io/TS/\nCode : TS2026'; navigator.clipboard.writeText(txt).then(()=>alert('Invitation copiée ! Envoie-la à ta copine.')); };
+window.toggleFollow=function(btn,name){ if(btn.textContent==='Suivre'){ btn.textContent='✓ Suivi'; btn.style.background='#111'; alert('Tu suis maintenant '+name+' 💗'); } else { btn.textContent='Suivre'; btn.style.background='#f5273a'; } }; window.toggleFollowFeed=function(el){ if(el.textContent==='Suivre'){ el.textContent='✓ Suivi'; } else { el.textContent='Suivre'; } }; window.copyInvite=function(){ const txt='Rejoins-moi sur TS 💗\nLien : https://soundetoky04.github.io/TS/\nCode : TS2026'; navigator.clipboard.writeText(txt).then(()=>alert('Invitation copiée ! Envoie-la à ta copine.')); };
 window.show=function(id,btn){ ['accueil','mp','learn','profil'].forEach(x=>{ const el=document.getElementById(x); if(el) el.style.display=x===id?'block':'none'; }); document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); };
 window.publishPost=function(){ const t=document.getElementById('postText').value.trim(); if(!t) return; const d=document.createElement('div'); d.className='card'; d.innerHTML='<b>'+currentUser.prenom+'</b><p style="margin-top:6px">'+t.replace(/</g,'&lt;')+'</p>'; document.getElementById('posts').prepend(d); document.getElementById('postText').value=''; const c=document.getElementById('statPosts'); c.textContent=parseInt(c.textContent)+1; };
 window.sendMsg=async function(){ const inp=document.getElementById('msgInput'); const text=inp.value.trim(); if(!text) return; await addDoc(collection(db,'messages'),{text,from:currentUser.prenom,createdAt:serverTimestamp(),type:'text'}); inp.value=''; };
 window.switchGrid=function(id,btn){ ['gridPosts','gridReels','gridTagged'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!=='grid'+id.charAt(0).toUpperCase()+id.slice(1))); document.querySelectorAll('#profil .tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); };
 const emojis=['T','💗','😎','🌟','🔥','🦁','🌸','🎨','🚀','💎','👑','🐻'];
-const colors=['linear-gradient(135deg,#ff5e8a,#ffb86b,#a78bfa)','linear-gradient(135deg,#a78bfa,#60a5fa)','linear-gradient(135deg,#111,#444)','linear-gradient(135deg,#ff5e8a,#ff2e63)','linear-gradient(135deg,#10b981,#f59e0b)','linear-gradient(135deg,#f472b6,#a78bfa)'];
+const colors=['linear-gradient(135deg,#f5273a,#ffb86b,#a78bfa)','linear-gradient(135deg,#a78bfa,#60a5fa)','linear-gradient(135deg,#111,#444)','linear-gradient(135deg,#f5273a,#ff2e63)','linear-gradient(135deg,#10b981,#f59e0b)','linear-gradient(135deg,#f472b6,#a78bfa)'];
 let selEmoji=profile.emoji, selColor=profile.cover;
 window.openEdit=function(){ document.getElementById('editModal').classList.remove('hidden'); document.getElementById('editPrenom').value=currentUser.prenom; document.getElementById('editBio').value=profile.bio; document.getElementById('editCity').value=profile.city; document.getElementById('editMood').value=profile.mood; selEmoji=profile.emoji; selColor=profile.cover; renderPickers(); };
 window.closeEdit=function(){ document.getElementById('editModal').classList.add('hidden'); };
@@ -208,6 +259,127 @@ window.saveProfile=function(){ const prenom=document.getElementById('editPrenom'
 if(db){ const q=query(collection(db,'messages'), orderBy('createdAt','asc')); onSnapshot(q, snap=>{ const box=document.getElementById('messages'); if(!box) return; box.innerHTML=''; snap.forEach(doc=>{ const m=doc.data(); const div=document.createElement('div'); div.className='msg '+((currentUser && m.from===currentUser.prenom)?'me':'other'); div.innerHTML='<b>'+(m.from||'')+'</b><br>'+(m.text||''); box.appendChild(div); }); box.scrollTop=box.scrollHeight; }); }
 let rec=null; const mic=document.getElementById('micBtn'); mic.addEventListener('pointerdown', async ()=>{ try{ const s=await navigator.mediaDevices.getUserMedia({audio:true}); rec=new MediaRecorder(s); rec.onstop=async()=>{ await addDoc(collection(db,'messages'),{text:'🎤 Vocal envoyé',from:currentUser.prenom,createdAt:serverTimestamp(),type:'vocal'}); }; rec.start(); mic.textContent='⏺️'; }catch(e){ alert('Autorise le micro'); } }); const stop=()=>{ if(rec&&rec.state==='recording'){ rec.stop(); mic.textContent='🎤'; } }; mic.addEventListener('pointerup',stop); mic.addEventListener('pointerleave',stop);
 </script>
+
+<style>
+.story-modal{position:fixed;inset:0;background:white;z-index:100;display:flex;flex-direction:column;overflow-y:auto}
+.story-top{display:flex;justify-content:space-between;align-items:center;padding:14px}
+.story-tabs{display:flex;gap:10px;overflow-x:auto;padding:0 14px 10px}
+.story-tab{min-width:105px;background:white;border:1px solid #eee;border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05);flex-shrink:0}
+.story-tab.active{border:2px solid #f5273a;background:#f6f6f6}
+.story-tab b{display:block;margin-top:6px;font-size:14px}
+.music-row{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid #f1f1f1;cursor:pointer}
+.music-row.active{background:#f6f6f6}
+.music-cover{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;color:white;font-weight:900}
+.music-play{width:40px;height:40px;border-radius:50%;background:#f1f1f1;border:0;font-size:16px;cursor:pointer;flex-shrink:0}
+.pel-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;padding:0 14px}
+.pel-item{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:36px;cursor:pointer;position:relative;color:white;font-weight:900}
+.pel-item.selected{outline:4px solid #f5273a;outline-offset:-4px}
+.pel-item.selected::after{content:"✓";position:absolute;top:6px;right:6px;background:#f5273a;color:white;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.text-style{padding:8px 14px;border-radius:999px;background:#333;color:white;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;border:0}
+.text-style.active{background:white;color:#111;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+@keyframes boomerangAnim{0%,100%{transform:scale(1)}50%{transform:scale(1.08) rotate(1deg)}}
+.boomerang-on{animation:boomerangAnim 0.9s infinite}
+</style>
+
+<div id="storyCreator" class="story-modal hidden">
+<div class="story-top"><button onclick="closeStoryCreator()" style="border:0;background:none;font-size:26px;cursor:pointer">✕</button><h3>Créer une story</h3><div style="display:flex;gap:12px"><span style="font-size:22px">📷</span><span style="font-size:22px">⚙️</span></div></div>
+
+<!-- ETAPE 1 : CHOIX TYPE -->
+<div class="story-tabs">
+<div class="story-tab active" id="tabTexte" onclick="setStoryType('texte',this)"><span style="font-size:22px">Aa</span><b>Texte</b></div>
+<div class="story-tab" id="tabMusique" onclick="setStoryType('musique',this)"><span style="font-size:22px">🎵</span><b>Musique</b></div>
+<div class="story-tab" id="tabBoomerang" onclick="setStoryType('boomerang',this)"><span style="font-size:22px">∞</span><b>Boomerang</b></div>
+<div class="story-tab" id="tabModeles" onclick="setStoryType('modeles',this)"><span style="font-size:22px">📋</span><b>Modèles</b></div>
+</div>
+
+<!-- ETAPE 1 : PELLICULE -->
+<div id="storyStepPhoto">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 14px"><b>Pellicule ⌄</b><div style="display:flex;gap:8px"><button style="border:0;background:#f1f1f1;padding:8px 10px;border-radius:999px">🔍</button><button style="border:0;background:#f1f1f1;padding:8px 12px;border-radius:999px;font-weight:700">🖼️ Sélection multiple</button></div></div>
+<div class="pel-grid" id="pelGrid"></div>
+<div style="padding:14px"><button class="btn" onclick="goMusicStep()">Suivant → Musique 🎵</button><p style="text-align:center;font-size:12px;color:#888;margin-top:8px">1. Tu choisis ta photo • 2. Tu choisis ta musique • 3. Tu personnalises</p></div>
+</div>
+
+<!-- ETAPE 2 : MUSIQUE -->
+<div id="storyStepMusic" class="hidden">
+<div style="padding:0 14px"><input id="musicSearch" placeholder="🔍 Recherchez des artistes" style="border-radius:999px;background:#f1f1f1" oninput="filterMusic(this.value)"></div>
+<div style="display:flex;gap:8px;padding:10px 14px"><button class="text-style active" id="mTabVous" onclick="setMusicTab('vous',this)">Pour vous</button><button class="text-style" style="background:#f1f1f1;color:#111" id="mTabPop" onclick="setMusicTab('pop',this)">Populaire</button><button class="text-style" style="background:#f1f1f1;color:#111" id="mTabSave" onclick="setMusicTab('save',this)">Enregistré</button></div>
+<div id="musicList"></div>
+<div style="padding:14px"><button class="btn" onclick="goEditStep()">Suivant → Personnaliser ✍️</button><button class="btn-ghost" onclick="backPhotoStep()">← Retour photo</button></div>
+</div>
+
+<!-- ETAPE 3 : EDITOR -->
+<div id="storyStepEdit" class="hidden">
+<div style="margin:0 14px;border-radius:20px;overflow:hidden;position:relative;height:360px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:white;text-align:center;padding:20px" id="storyPreview">
+<div id="storyPreviewBg" style="position:absolute;inset:0;background:linear-gradient(135deg,#f5273a,#ffb86b,#a78bfa)"></div>
+<div style="position:relative;z-index:2"><div id="storyPreviewEmoji" style="font-size:64px">🌅</div><p id="storyPreviewText" style="font-size:26px;font-weight:900;margin-top:10px;line-height:1.2">@mentionnez une personne ou écrivez quelque chose</p><p id="storyPreviewMusic" style="margin-top:10px;background:rgba(0,0,0,.5);padding:6px 12px;border-radius:999px;font-size:13px">🎵 Aucune musique</p><p id="storyPreviewBoom" style="margin-top:8px;font-size:13px;display:none">∞ Boomerang activé</p></div>
+</div>
+<div style="padding:12px 14px">
+<label>Ton texte</label><input id="storyTextInput" placeholder="@mentionnez une personne ou écrivez quelque chose" oninput="document.getElementById('storyPreviewText').textContent=this.value||'@mentionnez une personne ou écrivez quelque chose'">
+<label style="margin-top:10px">Style de texte</label><div style="display:flex;gap:8px;overflow-x:auto;padding:8px 0"><button class="text-style" onclick="setTextStyle('Meme',this)">Meme</button><button class="text-style" onclick="setTextStyle('Strong',this)">Strong</button><button class="text-style" onclick="setTextStyle('Poster',this)">Poster</button><button class="text-style active" onclick="setTextStyle('Squeeze',this)">Squeeze</button><button class="text-style" onclick="setTextStyle('Directional',this)">Directional</button></div>
+<label>Couleur du fond</label><div style="display:flex;gap:8px;margin-top:8px"><div onclick="setStoryBg('linear-gradient(135deg,#f5273a,#ffb86b,#a78bfa)')" style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#f5273a,#ffb86b,#a78bfa);cursor:pointer;border:3px solid #111"></div><div onclick="setStoryBg('linear-gradient(135deg,#a78bfa,#60a5fa)')" style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#60a5fa);cursor:pointer"></div><div onclick="setStoryBg('linear-gradient(135deg,#111,#444)')" style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#111,#444);cursor:pointer"></div><div onclick="setStoryBg('linear-gradient(135deg,#b45309,#7c2d12,#1e3a8a)')" style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#b45309,#7c2d12,#1e3a8a);cursor:pointer"></div><div onclick="setStoryBg('linear-gradient(135deg,#10b981,#f59e0b)')" style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#10b981,#f59e0b);cursor:pointer"></div></div>
+<div style="display:flex;gap:8px;margin-top:14px"><button id="boomBtn" style="flex:1;padding:12px;border-radius:999px;border:2px solid #111;background:white;font-weight:800;cursor:pointer" onclick="toggleBoomerang()">∞ Boomerang : OFF</button><button style="flex:1;padding:12px;border-radius:999px;border:2px solid #eee;background:white;font-weight:700;cursor:pointer" onclick="alert('Sticker ajouté : 💗 🎵 📍')">😀 Sticker</button></div>
+<button class="btn" onclick="publishStory()">Publier ma story 💗</button><button class="btn-ghost" onclick="backMusicStep()">← Retour musique</button>
+</div>
+</div>
+
+</div>
+
+
+<script>
+let storyType='texte', selectedPhoto=null, selectedMusic=null, musicTab='vous', boomerangOn=false;
+const photos=[
+ {e:'🌅', bg:'linear-gradient(135deg,#ff9a9e,#fad0c4)', label:'Coucher'},
+ {e:'💗', bg:'linear-gradient(135deg,#f5273a,#ffb86b)', label:'Nous'},
+ {e:'📚', bg:'linear-gradient(135deg,#a78bfa,#60a5fa)', label:'Apprendre'},
+ {e:'🎨', bg:'linear-gradient(135deg,#f472b6,#a78bfa)', label:'Créer'},
+ {e:'✈️', bg:'linear-gradient(135deg,#60a5fa,#10b981)', label:'Voyage'},
+ {e:'🏖️', bg:'linear-gradient(135deg,#f59e0b,#f5273a)', label:'Plage'},
+ {e:'🌃', bg:'linear-gradient(135deg,#111,#444)', label:'Nuit'},
+ {e:'🍕', bg:'linear-gradient(135deg,#f59e0b,#ef4444)', label:'Food'},
+ {e:'🎵', bg:'linear-gradient(135deg,#111,#a78bfa)', label:'Musique'},
+];
+const musics=[
+ {t:'So High', a:'Martiora Freedom', n:'1 498', cat:'vous', emoji:'🔥', color:'#f5273a'},
+ {t:'Paradise', a:'Coldplay', n:'22,4 M', cat:'vous', emoji:'🌌', color:'#60a5fa'},
+ {t:'FORMIDABLE', a:'Tiakola', n:'67 321', cat:'vous', emoji:'💎', color:'#a78bfa'},
+ {t:'PILIER', a:'Ninho', n:'187 874', cat:'vous', emoji:'🏛️', color:'#111'},
+ {t:'Jet Lag', a:'Tiakola, Jorja Smith', n:'201 874', cat:'vous', emoji:'✈️', color:'#f59e0b'},
+ {t:'Cœur Blanc', a:'2beingBang', n:'277 808', cat:'vous', emoji:'🤍', color:'#f5273a'},
+ {t:'La clé', a:'Tiakola', n:'1 M', cat:'vous', emoji:'🔑', color:'#10b981'},
+ {t:'LES DIAMANTS DE BOKASSA', a:'Ninho, Tiakola', n:'111 086', cat:'vous', emoji:'💎', color:'#111'},
+ {t:'Mélo Décalé', a:'Tiakola', n:'127 024', cat:'vous', emoji:'🎶', color:'#f59e0b'},
+ {t:'Vice City', a:'BOY CALI', n:'788 498', cat:'pop', emoji:'🌆', color:'#ef4444'},
+ {t:'Black Pearl', a:"L'VSTRO X, Realkahn", n:'4 673', cat:'pop', emoji:'⚫', color:'#111'},
+ {t:'Maniac', a:'Bouss', n:'1 602', cat:'pop', emoji:'😈', color:'#7c2d12'},
+ {t:'Way Up (feat. G7MBL3)', a:'d.higgs', n:'429 689', cat:'pop', emoji:'⬆️', color:'#60a5fa'},
+ {t:'Scintillation', a:'Igor Starkov', n:'26 762', cat:'pop', emoji:'✨', color:'#a78bfa'},
+ {t:'Little Dreams', a:'nguyentuan0108', n:'56 028', cat:'pop', emoji:'💭', color:'#f59e0b'},
+ {t:'My Starlight Angel', a:'Gatica dj', n:'66 289', cat:'pop', emoji:'👼', color:'#f472b6'},
+ {t:'Warm Light', a:'Lowtone Music', n:'236 161', cat:'pop', emoji:'☀️', color:'#f59e0b'},
+ {t:'Sugar Baby Love', a:'The Rubettes', n:'137 012', cat:'pop', emoji:'🍬', color:'#ef4444'},
+ {t:'ÇA CHAUFFE', a:'SDM', n:'25 470', cat:'save', emoji:'🔥', color:'#ef4444'},
+ {t:'RTV (Raha Tsy ho Vita)', a:'Geoscar', n:'1 189', cat:'save', emoji:'🇲🇬', color:'#10b981'},
+ {t:'Mode de vie', a:'Tiakola', n:'34 051', cat:'save', emoji:'😎', color:'#111'},
+];
+function openStoryCreator(){ document.getElementById('storyCreator').classList.remove('hidden'); renderPhotos(); renderMusic(); }
+function closeStoryCreator(){ document.getElementById('storyCreator').classList.add('hidden'); }
+function setStoryType(type, el){ storyType=type; document.querySelectorAll('.story-tab').forEach(b=>b.classList.remove('active')); el.classList.add('active'); if(type==='musique'){ goMusicStep(); } if(type==='boomerang'){ toggleBoomerangForce(true); alert('Boomerang activé ∞ : ta story va bouger en boucle'); } if(type==='texte'){ document.getElementById('storyTextInput').focus(); } }
+function renderPhotos(){ const g=document.getElementById('pelGrid'); g.innerHTML=''; photos.forEach((p,i)=>{ const d=document.createElement('div'); d.className='pel-item'+(selectedPhoto===i?' selected':''); d.style.background=p.bg; d.textContent=p.e; d.onclick=()=>{ selectedPhoto=i; renderPhotos(); document.getElementById('storyPreviewEmoji').textContent=p.e; document.getElementById('storyPreviewBg').style.background=p.bg; }; g.appendChild(d); }); }
+function renderMusic(){ const list=document.getElementById('musicList'); const q=(document.getElementById('musicSearch')?.value||'').toLowerCase(); list.innerHTML=''; musics.filter(m=>m.cat===musicTab && (m.t.toLowerCase().includes(q)||m.a.toLowerCase().includes(q))).forEach(m=>{ const row=document.createElement('div'); row.className='music-row'+(selectedMusic&&selectedMusic.t===m.t?' active':''); row.innerHTML=`<div class="music-cover" style="background:${m.color}">${m.emoji}</div><div style="flex:1"><b>${m.t}</b><br><span style="font-size:13px;color:#777">${m.a} • ${m.n}</span></div><button style="border:0;background:none;font-size:18px">⋮</button><button class="music-play" onclick="event.stopPropagation();playMusic('${m.t}')">▶</button>`; row.onclick=()=>{ selectedMusic=m; document.getElementById('storyPreviewMusic').textContent='🎵 '+m.t+' - '+m.a; renderMusic(); }; list.appendChild(row); }); if(list.innerHTML==='') list.innerHTML='<p style="padding:14px;color:#777">Aucune musique trouvée.</p>'; }
+function filterMusic(v){ renderMusic(); }
+function setMusicTab(tab, el){ musicTab=tab; document.querySelectorAll('#storyStepMusic .text-style').forEach(b=>{b.classList.remove('active'); b.style.background='#f1f1f1'; b.style.color='#111';}); el.classList.add('active'); el.style.background='#111'; el.style.color='white'; const search=document.getElementById('musicSearch'); if(tab==='vous') search.placeholder='🔍 Recherchez des artistes'; if(tab==='pop') search.placeholder='🔍 Recherchez des humeurs'; if(tab==='save') search.placeholder='🔍 Recherchez vos enregistrés'; renderMusic(); }
+function playMusic(title){ alert('▶ Lecture : '+title+' 🎵\n(Sur TS, la musique joue pendant ta story)'); }
+function goMusicStep(){ if(selectedPhoto===null){ alert('Choisis d’abord ta photo 📸'); return; } document.getElementById('storyStepPhoto').classList.add('hidden'); document.getElementById('storyStepMusic').classList.remove('hidden'); document.getElementById('storyStepEdit').classList.add('hidden'); }
+function backPhotoStep(){ document.getElementById('storyStepPhoto').classList.remove('hidden'); document.getElementById('storyStepMusic').classList.add('hidden'); }
+function goEditStep(){ if(!selectedMusic){ if(!confirm('Tu veux continuer sans musique ?')) return; } document.getElementById('storyStepMusic').classList.add('hidden'); document.getElementById('storyStepEdit').classList.remove('hidden'); }
+function backMusicStep(){ document.getElementById('storyStepEdit').classList.add('hidden'); document.getElementById('storyStepMusic').classList.remove('hidden'); }
+function setTextStyle(style, el){ document.querySelectorAll('#storyStepEdit .text-style').forEach(b=>b.classList.remove('active')); el.classList.add('active'); const preview=document.getElementById('storyPreviewText'); if(style==='Meme') preview.style.fontFamily='Impact, sans-serif'; if(style==='Strong') preview.style.fontWeight='900'; if(style==='Poster') preview.style.letterSpacing='2px'; if(style==='Squeeze') preview.style.letterSpacing='-1px'; if(style==='Directional') preview.style.fontStyle='italic'; }
+function setStoryBg(bg){ document.getElementById('storyPreviewBg').style.background=bg; }
+function toggleBoomerangForce(on){ boomerangOn=on; const p=document.getElementById('storyPreview'); const b=document.getElementById('boomBtn'); const ind=document.getElementById('storyPreviewBoom'); if(on){ p.classList.add('boomerang-on'); b.textContent='∞ Boomerang : ON'; b.style.background='#f5273a'; b.style.color='white'; ind.style.display='block'; } else { p.classList.remove('boomerang-on'); b.textContent='∞ Boomerang : OFF'; b.style.background='white'; b.style.color='#111'; ind.style.display='none'; } }
+function toggleBoomerang(){ toggleBoomerangForce(!boomerangOn); }
+function publishStory(){ const txt=document.getElementById('storyTextInput').value||'Ma nouvelle story 💗'; const emoji=document.getElementById('storyPreviewEmoji').textContent; const musicTxt=selectedMusic?selectedMusic.t:'Sans musique'; alert('Story publiée ! 💗\n📸 '+emoji+' • 🎵 '+musicTxt+' • '+(boomerangOn?'∞ Boomerang':'')+'\nTexte : '+txt); closeStoryCreator(); }
+</script>
+
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
 
-</body></html>
+</div></body></html>
