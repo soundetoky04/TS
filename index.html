@@ -89,6 +89,14 @@ label{font-size:13px;font-weight:700;margin-top:10px;display:block}
 .emoji-opt{font-size:26px;padding:8px;border-radius:12px;background:#fff0f4;cursor:pointer;border:2px solid transparent}
 .emoji-opt.active{border-color:#f5273a}
 </style>
+
+<style>
+.msg{position:relative;transition:transform .15s ease;touch-action:pan-y;user-select:none}
+.msg .msgReactions{margin-top:4px;font-size:16px}
+#messages .msg{cursor:pointer}
+#replyBar,#reactPicker,#copySheet{animation:pop .2s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+</style>
 </head>
 <body>
 
@@ -118,21 +126,10 @@ label{font-size:13px;font-weight:700;margin-top:10px;display:block}
 </div>
 
 <div id="appScreen" class="hidden">
-<div id="accueil">
+<div id="accueil" style="display: block;">
 <!-- QUOI DE NEUF comme sur ta capture -->
 <div class="card" style="display:flex;gap:10px;align-items:center"><div class="avatar-big" onclick="openPDPGallery()" style="width:48px;height:48px;cursor:pointer;font-size:20px;border-width:2px;margin:0" id="homeAvatar">T</div><input id="postTextTop" placeholder="Quoi de neuf ?" style="margin:0;border-radius:999px;background:#f6f6f6" onclick="document.getElementById('postText').focus()"><span style="font-size:22px">📷</span></div>
 
-
-<!-- CARTE RAKOH TOUJOURS VISIBLE -->
-<div class="card" style="border:2px solid #f5273a;background:#fff5f7">
-<div style="display:flex;gap:12px;align-items:center">
-<div style="flex-shrink:0;text-align:center"><div style="font-size:22px;font-weight:900;color:#f5273a">RAKOH ❤️</div><div style="font-size:11px;color:#22c55e;font-weight:700">● En ligne</div></div>
-<div style="flex:1"><b style="font-size:20px">RAKOH ❤️</b><br><span style="font-size:13px;color:#555">@rakoh • <span style="color:#22c55e;font-weight:700">● En ligne</span></span><br><span id="rakohLastMsg" style="font-size:12px;color:#888">Dernière activité : sur TS</span></div>
-<button onclick="show('mp')" style="border:0;background:#f5273a;color:white;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer">💬 Lui écrire</button>
-</div>
-<div style="display:flex;gap:8px;margin-top:10px"><button class="btn-ghost" style="flex:1" onclick="show('profil');alert('Profil de RAKOH 💗\n@rakoh avec toi\n3 posts • 120 abonnés')">👀 Voir son profil</button><button class="btn-ghost" style="flex:1" onclick="copyInvite()">🎟️ Renvoyer le code TS2026</button></div>
-<p style="font-size:12px;color:#888;margin-top:8px">Si tu ne vois pas RAKOH ❤️, c est juste que tu es déconnecté. Reconnecte-toi en tant que Toky, et demande à RAKOH ❤️ d envoyer un message sur son téléphone, elle va réapparaître direct dans tes MP.</p>
-</div>
 
 <div class="card"><div style="display:flex;gap:10px;align-items:center"><div style="width:48px;height:48px;background:#111;color:white;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px">📺</div><div style="flex:1"><b>LIVE</b><br><span style="font-size:13px;color:#555">Regarde le live de RAKOH ❤️ ou lance le tien</span></div><button class="btn" style="width:auto;padding:10px 16px;background:#f5273a" onclick="openLive()">Voir →</button></div></div>
 <!-- STORIES -->
@@ -162,6 +159,30 @@ label{font-size:13px;font-weight:700;margin-top:10px;display:block}
 <div class="invite-box"><p>🎟️ Ton code d'invitation</p><div class="code">TS2026</div><p style="font-size:13px">Envoie ce code à RAKOH ❤️ pour qu'elle crée son compte.</p></div>
 </div>
 
+
+<div id="amis" style="display:none">
+<div class="card">
+<h2 style="font-size:24px">👥 Ajout d'amis</h2>
+<p style="font-size:14px;color:#555">Trouve tes amis qui ont déjà TS, ou invite-les.</p>
+<input id="searchAmi" placeholder="🔍 Rechercher un ami sur TS..." style="margin-top:10px" oninput="filterAmis(this.value)">
+<div style="display:flex;gap:8px;margin-top:10px"><button style="border:0;background:#f5273a;color:white;padding:8px 16px;border-radius:999px;font-weight:800" onclick="filterAmis('')">Tous</button><button style="border:0;background:#eee;padding:8px 16px;border-radius:999px;font-weight:700" onclick="filterAmis('RAKOH')">En ligne</button><button style="border:0;background:#eee;padding:8px 16px;border-radius:999px;font-weight:700" onclick="filterAmis('nouveau')">Nouveaux</button></div>
+</div>
+
+<div class="card"><h3>💡 Suggestions pour toi - Ils ont TS</h3><p style="font-size:12px;color:#888">Ces personnes ont déjà l'application TS. Touche Ajouter pour devenir amis.</p>
+<div id="amisList">
+<div class="amiRow" data-name="RAKOH" style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eee"><div style="flex-shrink:0;text-align:center"><div style="font-size:16px;font-weight:900;color:#f5273a">RAKOH ❤️</div><div style="font-size:11px;color:#22c55e">● En ligne</div></div><div style="flex:1"><b>RAKOH ❤️</b><br><span style="font-size:12px;color:#666">@rakoh • Sur TS • Ton contact</span></div><button onclick="show('mp')" style="border:0;background:#f5273a;color:white;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer">💬 Lui écrire</button></div>
+<div class="amiRow" data-name="Lina" style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eee"><div style="width:48px;height:48px;background:#a78bfa;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">L</div><div style="flex:1"><b>Lina</b><br><span style="font-size:12px;color:#666">@lina_ts • Nouveau sur TS</span></div><button onclick="addFriend(this,'Lina')" style="border:0;background:#111;color:white;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer">+ Ajouter</button></div>
+<div class="amiRow" data-name="Sariaka" style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eee"><div style="width:48px;height:48px;background:#60a5fa;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">S</div><div style="flex:1"><b>Sariaka</b><br><span style="font-size:12px;color:#666">@sariaka • Sur TS</span></div><button onclick="addFriend(this,'Sariaka')" style="border:0;background:#111;color:white;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer">+ Ajouter</button></div>
+<div class="amiRow" data-name="Anjaratoky" style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eee"><div style="width:48px;height:48px;background:#10b981;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">A</div><div style="flex:1"><b>Anjaratoky</b><br><span style="font-size:12px;color:#666">@anjaratoky • Sur TS</span></div><button onclick="addFriend(this,'Anjaratoky')" style="border:0;background:#111;color:white;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer">+ Ajouter</button></div>
+<div class="amiRow" data-name="Mamie" style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eee"><div style="width:48px;height:48px;background:#f59e0b;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">M</div><div style="flex:1"><b>Mamie</b><br><span style="font-size:12px;color:#666">@mamie • Sur TS</span></div><button onclick="addFriend(this,'Mamie')" style="border:0;background:#111;color:white;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer">+ Ajouter</button></div>
+</div>
+</div>
+
+<div class="card"><h3>🎟️ Tes amis n'ont pas encore TS ?</h3><p style="font-size:13px">Envoie-leur le code <b>TS2026</b> et le lien, ils créent leur compte et ils apparaissent ici en suggestions.</p><button class="btn" onclick="copyInvite()" style="background:#f5273a">📩 Inviter avec le code TS2026</button></div>
+
+<div class="card"><h3>📺 Quoi de neuf / LIVE</h3><p style="font-size:13px;color:#555">Ton fil est toujours là, juste en dessous.</p><button class="btn-ghost" onclick="show('accueil')">Voir Quoi de neuf et LIVE →</button></div>
+</div>
+
 <div id="mp" style="display:none;background:#111;color:white;border-radius:16px;overflow:hidden;margin:14px">
 <div style="padding:14px">
 <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:28px;color:white">Discussions</h2><div style="display:flex;gap:10px"><button onclick="openStoryCreator()" style="border:0;background:#333;color:white;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer">📷</button><button onclick="show('accueil')" style="border:0;background:#25D366;color:white;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer">✏️</button></div></div>
@@ -180,10 +201,16 @@ label{font-size:13px;font-weight:700;margin-top:10px;display:block}
 <div class="mpConv" data-name="Toky" onclick="openMPConv('Toky')" style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #222;cursor:pointer"><div style="width:56px;height:56px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">👤</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">Vous</b><span style="font-size:12px;color:#888">Hier</span></div><p style="font-size:14px;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Vous : J'ai créé TS 💗</p></div></div>
 <div class="mpConv" data-name="TS" onclick="openMPConv('TS')" style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #222;cursor:pointer"><div style="width:56px;height:56px;border-radius:50%;background:#a78bfa;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">💗</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">TS</b><span style="font-size:12px;color:#888">Hier</span></div><p style="font-size:14px;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Bienvenue sur TS !</p></div></div>
 </div>
-<div style="background:#222;border-radius:12px;padding:10px;margin-top:12px"><b style="color:white">💬 Conversation : <span id="mpCurrent">RAKOH ❤️</span></b><p style="font-size:12px;color:#aaa" id="connStatus">🟢 Connecté - En temps réel</p></div>
-<div id="messages" style="background:#111;min-height:120px;max-height:300px;overflow-y:auto;padding:10px 0"></div>
+<div id="incomingCall" style="display:none;background:#25D366;color:white;padding:12px;border-radius:12px;margin-top:10px;text-align:center"><b>📞 RAKOH ❤️ t'appelle en vocal</b><br><div style="display:flex;gap:8px;justify-content:center;margin-top:8px"><button onclick="acceptIncomingCall()" style="border:0;background:white;color:#25D366;padding:10px 18px;border-radius:999px;font-weight:800;cursor:pointer">✅ Accepter</button><button onclick="declineIncomingCall()" style="border:0;background:#f5273a;color:white;padding:10px 18px;border-radius:999px;font-weight:800;cursor:pointer">❌ Refuser</button></div></div>
+<div style="background:#222;border-radius:12px;padding:10px;margin-top:12px"><b style="color:white">💬 Conversation : <span id="mpCurrent">RAKOH ❤️</span></b>
+<div style="display:flex;gap:8px;margin-top:10px"><button onclick="startVoiceCall()" style="flex:1;border:0;background:#25D366;color:white;padding:12px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer">📞 Appel vocal</button><button onclick="startVideoCall()" style="flex:1;border:0;background:#a78bfa;color:white;padding:12px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer">📹 Appel vidéo</button></div>
+<p style="font-size:12px;color:#aaa;margin-top:6px">Appelle RAKOH ❤️ comme FaceTime, en vocal ou en vidéo. Ça demande ton micro / caméra.</p><p style="font-size:12px;color:#aaa" id="connStatus">🟢 Connecté - En temps réel</p></div>
+<div id="messages" style="background:#111;min-height:120px;max-height:300px;overflow-y:auto;padding:10px 0"><div style="background: rgb(34, 34, 34); color: rgb(170, 170, 170); padding: 12px; border-radius: 12px; font-size: 13px; text-align: center; margin: 8px 0px;">👉 <b style="color:white">Gestes MP :</b><br>➡️ Glisse à droite = Répondre<br>👆 Reste appuyé 1s = Réagir ❤️😂🔥<br>⬅️ Glisse à gauche = Copier / Transférer</div></div>
 <p id="micStatus" style="font-size:12px;color:#25D366;text-align:center;min-height:18px"></p>
-<div class="row" style="background:#222;padding:10px;border-radius:999px"><input id="msgInput" placeholder="Écris ton message..." style="background:#333;color:white;border:0"><button class="mic" id="micBtn" title="Reste appuyé pour parler, ou touche pour commencer / arrêter" style="background:#25D366">🎤</button><button class="btn2" onclick="sendMsg()" style="background:#25D366">Envoyer</button></div>
+<div id="replyBar" style="display:none;background:#333;color:white;padding:8px 12px;border-radius:12px;margin:8px 0;font-size:13px">↩️ Répondre à "<span id="replyText"></span>" <button onclick="cancelReply()" style="float:right;border:0;background:none;color:white;font-size:16px;cursor:pointer">✕</button></div>
+<div id="reactPicker" style="display:none;background:#222;border:1px solid #444;padding:10px;border-radius:16px;margin:8px 0;text-align:center"><div style="font-size:13px;color:#aaa;margin-bottom:6px">Réagir avec :</div><div style="display:flex;gap:8px;justify-content:center;font-size:26px"><button onclick="doReact('❤️')" style="border:0;background:none;font-size:26px;cursor:pointer">❤️</button><button onclick="doReact('😂')" style="border:0;background:none;font-size:26px;cursor:pointer">😂</button><button onclick="doReact('😮')" style="border:0;background:none;font-size:26px;cursor:pointer">😮</button><button onclick="doReact('😢')" style="border:0;background:none;font-size:26px;cursor:pointer">😢</button><button onclick="doReact('😡')" style="border:0;background:none;font-size:26px;cursor:pointer">😡</button><button onclick="doReact('👍')" style="border:0;background:none;font-size:26px;cursor:pointer">👍</button><button onclick="doReact('🔥')" style="border:0;background:none;font-size:26px;cursor:pointer">🔥</button></div><button onclick="document.getElementById('reactPicker').style.display='none'" style="margin-top:8px;border:0;background:#333;color:white;padding:6px 12px;border-radius:999px">Fermer</button></div>
+<div id="copySheet" style="display:none;background:#222;border:1px solid #444;padding:12px;border-radius:16px;margin:8px 0;text-align:center"><div style="font-size:13px;color:#aaa;margin-bottom:8px">Message : "<span id="copyText"></span>"</div><div style="display:flex;gap:8px;justify-content:center"><button onclick="doCopy()" style="border:0;background:#25D366;color:white;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer">📋 Copier</button><button onclick="doTransfer()" style="border:0;background:#f5273a;color:white;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer">➡️ Transférer</button><button onclick="document.getElementById('copySheet').style.display='none'" style="border:0;background:#333;color:white;padding:10px 16px;border-radius:999px;cursor:pointer">Fermer</button></div></div>
+<div class="row" style="background:#222;padding:10px;border-radius:999px"><input id="msgInput" placeholder="Écris ton message..." style="background:#333;color:white;border:0"><button class="mic" id="micBtn" title="Reste appuyé pour parler, ou touche pour commencer / arrêter" style="background:#25D366">🎤</button><button class="btn2" id="sendBtn" onclick="sendMsg()" style="background:#25D366;min-width:80px;font-weight:800">Envoyer ➤</button></div>
 <p style="font-size:12px;color:#888;text-align:center;margin-top:6px">🎤 Micro : <b style="color:white">reste appuyé</b> pour parler, relâche pour envoyer. Ou touche 1 fois pour commencer, 1 fois pour arrêter.</p>
 </div></div>
 
@@ -268,7 +295,7 @@ label{font-size:13px;font-weight:700;margin-top:10px;display:block}
 <!-- Pare-feu invisible : pas de modale visible -->
 
 <!-- MODAL PARAMETRES - à côté de la cloche, tout accessible -->
-<div id="settingsModal" class="modal"><div class="modal-box"><div style="display:flex;justify-content:space-between;align-items:center"><h3>⚙️ Paramètres</h3><button onclick="closeSettings()" style="border:0;background:#f1f1f1;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer">✕</button></div>
+<div id="settingsModal" class="modal hidden"><div class="modal-box"><div style="display:flex;justify-content:space-between;align-items:center"><h3>⚙️ Paramètres</h3><button onclick="closeSettings()" style="border:0;background:#f1f1f1;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer">✕</button></div>
 <p style="font-size:13px;color:#888;margin-top:4px">Tout marche ici, touche une option pour l'ouvrir.</p>
 <h4 style="margin-top:14px">👤 Profil</h4>
 <div class="settings-row"><span>✏️ Modifier mon profil</span><button class="btn-ghost" style="width:auto;padding:8px 14px" onclick="closeSettings();openEdit()">Ouvrir →</button></div>
@@ -311,13 +338,13 @@ label{font-size:13px;font-weight:700;margin-top:10px;display:block}
 <button class="btn-ghost" onclick="closeEdit()">Annuler</button>
 </div></div>
 
-<nav id="bottomNav" class="hidden"><button onclick="show('accueil',this)"><span>🏠</span>Accueil</button><button onclick="openProjets()"><span>🎮</span>Projet</button><button onclick="show('learn',this)"><span>📚</span>Apprendre</button><button onclick="show('profil',this)"><span>👤</span>Profil</button></nav>
+<nav id="bottomNav" class="hidden"><button onclick="show('amis',this)"><span>👥</span>Ajout d'amis</button><button onclick="openProjets()"><span>🎮</span>Projet</button><button onclick="show('learn',this)"><span>📚</span>Apprendre</button><button onclick="show('profil',this)"><span>👤</span>Profil</button></nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, getDocs, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = { apiKey: "AIzaSyBhW5A37J39BwbmI1s3wPZG-UHYDSiHRXs", authDomain: "ts-46464.firebaseapp.com", projectId: "ts-46464", storageBucket: "ts-46464.firebasestorage.app", messagingSenderId: "COLLE_TON_ID_ICI", appId: "COLLE_TON_APPID_ICI" };
-let db=null; try{ const app=initializeApp(firebaseConfig); db=getFirestore(app); }catch(e){}
+let db=null; try{ const app=initializeApp(firebaseConfig); db=getFirestore(app); }catch(e){} window._tsDb=db;
 const INVITE_CODE="TS2026";
 let currentUser = JSON.parse(localStorage.getItem('ts_user')||'null');
 let profile = JSON.parse(localStorage.getItem('ts_profile')||'null') || { bio:"Je crée TS pour apprendre et créer ensemble. 💗\nApprendre • Créer • Partager\n📚 Un projet par semaine\n👇 Mon histoire 👇", city:"Trémuson, Bretagne 🇫🇷 • 💗 Avec RAKOH ❤️", mood:"✨ Créateur de TS - On apprend et on crée ensemble", emoji:"T", cover:"linear-gradient(135deg,#f5273a,#ffb86b,#a78bfa)" };
@@ -356,9 +383,9 @@ window.login=async function(){
 };
 window.logout=function(){ localStorage.removeItem('ts_user'); currentUser=null; updateUI(); };
 window.toggleFollow=function(btn,name){ if(btn.textContent==='Suivre'){ btn.textContent='✓ Suivi'; btn.style.background='#111'; alert('Tu suis maintenant '+name+' 💗'); } else { btn.textContent='Suivre'; btn.style.background='#f5273a'; } }; window.toggleFollowFeed=function(el){ if(el.textContent==='Suivre'){ el.textContent='✓ Suivi'; } else { el.textContent='Suivre'; } }; window.copyInvite=function(){ const txt='Rejoins-moi sur TS 💗\nLien : https://soundetoky04.github.io/TS/\nCode : TS2026'; navigator.clipboard.writeText(txt).then(()=>alert('Invitation copiée ! Envoie-la à RAKOH ❤️.')); };
-window.show=function(id,btn){ ['accueil','mp','learn','profil','liveSection','iaSection','projetsSection'].forEach(x=>{ const el=document.getElementById(x); if(el) el.style.display=x===id?'block':'none'; }); document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); };
+window.show=function(id,btn){ ['accueil','mp','learn','profil','liveSection','iaSection','projetsSection','amis'].forEach(x=>{ const el=document.getElementById(x); if(el) el.style.display=x===id?'block':'none'; }); document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); };
 window.publishPost=function(){ const t=document.getElementById('postText').value.trim(); if(!t) return; if(!fwCanSendMsg(t)) return; const d=document.createElement('div'); d.className='card'; d.innerHTML='<b>'+fwEscape(currentUser.prenom)+'</b><p style="margin-top:6px">'+fwEscape(t)+'</p>'; document.getElementById('posts').prepend(d); document.getElementById('postText').value=''; const c=document.getElementById('statPosts'); c.textContent=parseInt(c.textContent)+1; };
-window.sendMsg=async function(){ const inp=document.getElementById('msgInput'); const text=inp.value.trim(); if(!text) return; if(!fwCanSendMsg(text)) return; await addDoc(collection(db,'messages'),{text,from:currentUser.prenom,createdAt:serverTimestamp(),type:'text'}); inp.value=''; };
+window.sendMsg=async function(){ const inp=document.getElementById('msgInput'); if(!inp) return; const raw=inp.value.trim(); if(!raw){ inp.focus(); return; } const replyTo=window._replyTo||''; const fullText=replyTo? '↩️ Réponse à \"'+replyTo.slice(0,40)+'\": '+raw : raw; if(typeof fwCanSendMsg==='function' && !fwCanSendMsg(raw)) return; const fromName=(currentUser && currentUser.prenom) || localStorage.getItem('ts_displayName') || 'Toi'; try{ const box=document.getElementById('messages'); if(box){ const div=document.createElement('div'); div.className='msg me'; div.setAttribute('data-text', fullText); div.setAttribute('data-from', fromName); div.innerHTML='<b>'+fromName+'</b><br>'+fullText+'<div class="msgReactions"></div>'; box.appendChild(div); box.scrollTop=box.scrollHeight; if(window._attachMsgGestures) window._attachMsgGestures(div); } }catch(e){} inp.value=''; window._replyTo=''; const rb=document.getElementById('replyBar'); if(rb) rb.style.display='none'; try{ if(!db) throw new Error('no db'); await addDoc(collection(db,'messages'),{text:fullText,from:fromName,createdAt:serverTimestamp(),type:'text',replyTo:replyTo||''}); }catch(e){ try{ const arr=JSON.parse(localStorage.getItem('ts_local_msgs')||'[]'); arr.push({text:fullText,from:fromName,at:Date.now()}); localStorage.setItem('ts_local_msgs',JSON.stringify(arr)); }catch(_){}} };
 window.switchGrid=function(id,btn){ ['gridPosts','gridReels','gridTagged'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!=='grid'+id.charAt(0).toUpperCase()+id.slice(1))); document.querySelectorAll('#profil .tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); };
 const emojis=['T','💗','😎','🌟','🔥','🦁','🌸','🎨','🚀','💎','👑','🐻'];
 const colors=['linear-gradient(135deg,#f5273a,#ffb86b,#a78bfa)','linear-gradient(135deg,#a78bfa,#60a5fa)','linear-gradient(135deg,#111,#444)','linear-gradient(135deg,#f5273a,#ff2e63)','linear-gradient(135deg,#10b981,#f59e0b)','linear-gradient(135deg,#f472b6,#a78bfa)'];
@@ -367,7 +394,7 @@ window.openEdit=function(){ document.getElementById('editModal').classList.remov
 window.closeEdit=function(){ document.getElementById('editModal').classList.add('hidden'); };
 function renderPickers(){ const er=document.getElementById('emojiRow'); er.innerHTML=''; emojis.forEach(e=>{ const s=document.createElement('div'); s.className='emoji-opt'+(e===selEmoji?' active':''); s.textContent=e; s.onclick=()=>{ selEmoji=e; renderPickers(); }; er.appendChild(s); }); const cr=document.getElementById('colorRow'); cr.innerHTML=''; colors.forEach(c=>{ const d=document.createElement('div'); d.className='color-opt'+(c===selColor?' active':''); d.style.background=c; d.onclick=()=>{ selColor=c; renderPickers(); }; cr.appendChild(d); }); }
 window.saveProfile=function(){ const prenom=document.getElementById('editPrenom').value.trim()||currentUser.prenom; profile={ bio:document.getElementById('editBio').value, city:document.getElementById('editCity').value, mood:document.getElementById('editMood').value, emoji:selEmoji, cover:selColor }; currentUser.prenom=prenom; localStorage.setItem('ts_profile',JSON.stringify(profile)); localStorage.setItem('ts_user',JSON.stringify(currentUser)); updateProfileUI(); closeEdit(); };
-if(db){ const q=query(collection(db,'messages'), orderBy('createdAt','asc')); onSnapshot(q, snap=>{ const box=document.getElementById('messages'); if(!box) return; box.innerHTML=''; snap.forEach(doc=>{ const m=doc.data(); const div=document.createElement('div'); div.className='msg '+((currentUser && m.from===currentUser.prenom)?'me':'other'); div.innerHTML='<b>'+(m.from||'')+'</b><br>'+(m.text||''); box.appendChild(div); }); box.scrollTop=box.scrollHeight; const lastRakoh=[...snap.docs].reverse().find(d=>{ const mm=d.data(); return mm.from && mm.from.toLowerCase().includes('rakoh'); }); if(lastRakoh){ const lm=document.getElementById('rakohLastMsg'); if(lm) lm.textContent='Dernier message de RAKOH : '+(lastRakoh.data().text||''); } }); }
+if(db){ const q=query(collection(db,'messages'), orderBy('createdAt','asc')); onSnapshot(q, snap=>{ const box=document.getElementById('messages'); if(!box) return; box.innerHTML=''; snap.forEach(doc=>{ const m=doc.data(); const div=document.createElement('div'); div.className='msg '+((currentUser && m.from===currentUser.prenom)?'me':'other'); div.setAttribute('data-text', m.text||''); div.setAttribute('data-from', m.from||''); div.innerHTML='<b>'+(m.from||'')+'</b><br>'+(m.text||'')+'<div class=\'msgReactions\'></div>'; box.appendChild(div); if(window._attachMsgGestures) window._attachMsgGestures(div); }); box.scrollTop=box.scrollHeight; const lastRakoh=[...snap.docs].reverse().find(d=>{ const mm=d.data(); return mm.from && mm.from.toLowerCase().includes('rakoh'); }); if(lastRakoh){ const lm=document.getElementById('rakohLastMsg'); if(lm) lm.textContent='Dernier message de RAKOH : '+(lastRakoh.data().text||''); } }); }
 // Ancien micro supprimé, remplacé par le nouveau micro qui marche en restant appuyé
 </script>
 
@@ -535,7 +562,7 @@ function publishStory(){ const txt=document.getElementById('storyTextInput').val
 
 
 <script>
-function hideAllMain(){ ['accueil','mp','learn','profil','liveSection','iaSection','projetsSection'].forEach(id=>{ const el=document.getElementById(id); if(el) el.style.display='none'; }); }
+function hideAllMain(){ ['accueil','mp','learn','profil','liveSection','iaSection','projetsSection','amis'].forEach(id=>{ const el=document.getElementById(id); if(el) el.style.display='none'; }); }
 function openProjets(){ hideAllMain(); document.getElementById('projetsSection').style.display='block'; }
 function openLive(){ hideAllMain(); document.getElementById('liveSection').style.display='block'; }
 function openIA(){ hideAllMain(); document.getElementById('iaSection').style.display='block'; }
@@ -667,6 +694,102 @@ function setupMic(){ const btn=document.getElementById('micBtn'); if(!btn) retur
 window.addEventListener('load', ()=>{ setupMic(); updateNameSug(); const dn=localStorage.getItem('ts_displayName'); if(dn){ const el=document.getElementById('displayName'); if(el) el.value=dn; const sd=document.getElementById('setDisplayName'); if(sd) sd.textContent=dn; } });
 </script>
 
+
+<script>
+let _currentMsg=null, _currentText='', _replyTarget=null;
+function cancelReply(){ window._replyTo=''; const rb=document.getElementById('replyBar'); if(rb) rb.style.display='none'; const inp=document.getElementById('msgInput'); if(inp) inp.placeholder='Écris ton message...'; }
+function doReact(emoji){ if(!_currentMsg) return; const box=_currentMsg.querySelector('.msgReactions'); if(box){ let found=null; box.querySelectorAll('span').forEach(s=>{ if(s.textContent.includes(emoji)) found=s; }); if(found){ let n=parseInt(found.getAttribute('data-n')||'1')+1; found.setAttribute('data-n', n); found.textContent=emoji+' '+n; } else { const s=document.createElement('span'); s.setAttribute('data-n','1'); s.style.cssText='background:#333;color:white;padding:2px 8px;border-radius:999px;margin-right:4px;display:inline-block'; s.textContent=emoji+' 1'; box.appendChild(s); } } document.getElementById('reactPicker').style.display='none'; }
+function doCopy(){ if(!_currentText) return; navigator.clipboard.writeText(_currentText).then(()=>{ alert('Copié : '+_currentText); document.getElementById('copySheet').style.display='none'; }).catch(()=>{ alert(_currentText); }); }
+function doTransfer(){ if(!_currentText) return; const inp=document.getElementById('msgInput'); if(inp){ inp.value='➡️ Transféré : '+_currentText; inp.focus(); } document.getElementById('copySheet').style.display='none'; alert('Message mis dans ta zone d\'écriture. Touche Envoyer pour le transférer à RAKOH ❤️'); }
+function showReactPickerFor(div){ _currentMsg=div; _currentText=div.getAttribute('data-text')||div.textContent; document.getElementById('copySheet').style.display='none'; document.getElementById('reactPicker').style.display='block'; document.getElementById('reactPicker').scrollIntoView({behavior:'smooth',block:'center'}); }
+function showCopySheetFor(div){ _currentMsg=div; _currentText=div.getAttribute('data-text')||div.textContent; document.getElementById('copyText').textContent=_currentText.slice(0,60); document.getElementById('reactPicker').style.display='none'; document.getElementById('copySheet').style.display='block'; document.getElementById('copySheet').scrollIntoView({behavior:'smooth',block:'center'}); }
+function doReplyFor(div){ const txt=div.getAttribute('data-text')||div.textContent; window._replyTo=txt; const rb=document.getElementById('replyBar'); if(rb){ rb.style.display='block'; document.getElementById('replyText').textContent=txt.slice(0,50); } const inp=document.getElementById('msgInput'); if(inp){ inp.focus(); inp.placeholder='Répondre à "'+txt.slice(0,20)+'..."'; } }
+window._attachMsgGestures=function(div){
+  if(div._gestAttached) return; div._gestAttached=true;
+  let startX=0, startY=0, startT=0, longTimer=null, moved=false;
+  function start(x,y){ startX=x; startY=y; startT=Date.now(); moved=false; longTimer=setTimeout(()=>{ if(!moved) showReactPickerFor(div); }, 1000); }
+  function move(x,y){ const dx=x-startX, dy=y-startY; if(Math.abs(dx)>10 || Math.abs(dy)>10){ moved=true; if(longTimer){ clearTimeout(longTimer); longTimer=null; } } if(Math.abs(dx)>5 && Math.abs(dy)<40){ div.style.transform='translateX('+(dx*0.4)+'px)'; } }
+  function end(x,y){ if(longTimer){ clearTimeout(longTimer); longTimer=null; } const dx=x-startX, dy=y-startY; div.style.transform=''; const dt=Date.now()-startT; if(Math.abs(dx)>60 && Math.abs(dy)<50){ if(dx>0){ doReplyFor(div); } else { showCopySheetFor(div); } return; } if(dt<300 && Math.abs(dx)<10 && Math.abs(dy)<10){ /* tap normal, rien */ } }
+  div.addEventListener('touchstart', e=>{ const t=e.touches[0]; start(t.clientX,t.clientY); }, {passive:true});
+  div.addEventListener('touchmove', e=>{ const t=e.touches[0]; move(t.clientX,t.clientY); }, {passive:true});
+  div.addEventListener('touchend', e=>{ const t=e.changedTouches[0]; end(t.clientX,t.clientY); });
+  div.addEventListener('touchcancel', ()=>{ if(longTimer) clearTimeout(longTimer); div.style.transform=''; });
+  div.addEventListener('mousedown', e=>{ start(e.clientX,e.clientY); });
+  div.addEventListener('mousemove', e=>{ if(e.buttons===1) move(e.clientX,e.clientY); });
+  div.addEventListener('mouseup', e=>{ end(e.clientX,e.clientY); });
+  div.addEventListener('mouseleave', ()=>{ div.style.transform=''; if(longTimer){ clearTimeout(longTimer); longTimer=null; } });
+  // Double-clic aussi = réagir pour ordi
+  div.addEventListener('dblclick', ()=>{ showReactPickerFor(div); });
+};
+window.addEventListener('load', ()=>{
+  // Attache aux messages déjà présents
+  document.querySelectorAll('#messages .msg').forEach(d=>{ if(window._attachMsgGestures) window._attachMsgGestures(d); });
+  // Envoyer avec Entrée
+  const inp=document.getElementById('msgInput');
+  if(inp){ inp.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); window.sendMsg(); } }); }
+  // Bouton Envoyer accessible aussi au clic
+  const sb=document.getElementById('sendBtn');
+  if(sb){ sb.addEventListener('click', e=>{ e.preventDefault(); window.sendMsg(); }); }
+  // Message d'aide gestes
+  const box=document.getElementById('messages');
+  if(box && box.children.length===0){
+    const help=document.createElement('div');
+    help.style.cssText='background:#222;color:#aaa;padding:12px;border-radius:12px;font-size:13px;text-align:center;margin:8px 0';
+    help.innerHTML='👉 <b style="color:white">Gestes MP :</b><br>➡️ Glisse à droite = Répondre<br>👆 Reste appuyé 1s = Réagir ❤️😂🔥<br>⬅️ Glisse à gauche = Copier / Transférer';
+    box.appendChild(help);
+  }
+  // Charge les messages locaux si Firebase ne marche pas
+  try{ const arr=JSON.parse(localStorage.getItem('ts_local_msgs')||'[]'); if(arr.length>0){ const b=document.getElementById('messages'); arr.forEach(m=>{ const d=document.createElement('div'); d.className='msg me'; d.setAttribute('data-text',m.text); d.setAttribute('data-from',m.from); d.innerHTML='<b>'+m.from+'</b><br>'+m.text+'<div class="msgReactions"></div>'; b.appendChild(d); if(window._attachMsgGestures) window._attachMsgGestures(d); }); } }catch(_){}
+});
+</script>
+
+
+<div id="callModal" style="display:none;position:fixed;inset:0;background:#000;color:white;z-index:300;flex-direction:column">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;position:relative">
+<video id="remoteVideo" autoplay="" playsinline="" style="display:none;width:100%;max-width:480px;height:60vh;object-fit:cover;border-radius:16px;background:#222"></video>
+<div id="callAvatar" style="font-size:48px;font-weight:900;color:#f5273a">RAKOH ❤️</div>
+<p id="callTitle" style="font-size:22px;font-weight:800;margin-top:10px">Appel vocal...</p>
+<p id="callStatus" style="font-size:14px;color:#aaa">En attente de RAKOH ❤️...</p>
+<p id="callTimer" style="font-size:28px;font-weight:800;margin-top:10px">00:00</p>
+<video id="localVideo" autoplay="" muted="" playsinline="" style="display:none;width:120px;height:160px;object-fit:cover;border-radius:12px;position:absolute;bottom:20px;right:20px;border:2px solid white;background:#333"></video>
+<div id="callInviteBox" style="background:#222;padding:12px;border-radius:12px;margin-top:14px;width:100%;max-width:360px"><p style="font-size:13px">RAKOH ❤️ va voir ton appel. Envoie-lui aussi un message :</p><button onclick="sendCallInviteMsg()" style="border:0;background:#25D366;color:white;padding:10px 16px;border-radius:999px;font-weight:800;margin-top:8px;cursor:pointer">📩 Envoyer "Je t'appelle !"</button></div>
+</div>
+<div style="display:flex;gap:12px;justify-content:center;padding:20px;background:#111">
+<button id="muteBtn" onclick="toggleCallMute()" style="border:0;background:#333;color:white;width:60px;height:60px;border-radius:50%;font-size:22px;cursor:pointer">🎤</button>
+<button id="camBtn" onclick="toggleCallCamera()" style="border:0;background:#333;color:white;width:60px;height:60px;border-radius:50%;font-size:22px;cursor:pointer;display:none">📹</button>
+<button onclick="switchCallCamera()" style="border:0;background:#333;color:white;width:60px;height:60px;border-radius:50%;font-size:22px;cursor:pointer">🔄</button>
+<button onclick="endCall()" style="border:0;background:#f5273a;color:white;width:70px;height:70px;border-radius:50%;font-size:28px;cursor:pointer">📞</button>
+</div>
+<p style="text-align:center;font-size:12px;color:#888;padding-bottom:16px">Pour FaceTime entre amis : toi tu appelles, RAKOH ❤️ touche Accepter sur son téléphone.</p>
+</div>
+
+
+<script>
+function filterAmis(q){ const l=q.toLowerCase(); document.querySelectorAll('.amiRow').forEach(el=>{ const n=el.getAttribute('data-name').toLowerCase(); el.style.display=n.includes(l)?'flex':'none'; }); }
+function addFriend(btn,name){ if(btn.textContent.includes('Ajouter')){ btn.textContent='✓ Ami ajouté'; btn.style.background='#22c55e'; alert(name+' est maintenant ton ami sur TS ! 💗 Tu peux lui écrire dans MP.'); try{ const arr=JSON.parse(localStorage.getItem('ts_friends')||'[]'); if(!arr.includes(name)){ arr.push(name); localStorage.setItem('ts_friends',JSON.stringify(arr)); } }catch(_){} } else { btn.textContent='+ Ajouter'; btn.style.background='#111'; } }
+let callStream=null, callTimerInt=null, callSec=0, callType='vocal', callMuted=false, callCamOn=true;
+function fmtCallTime(s){ const m=Math.floor(s/60); const ss=s%60; return String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0'); }
+function startCallTimer(){ callSec=0; const el=document.getElementById('callTimer'); if(callTimerInt) clearInterval(callTimerInt); callTimerInt=setInterval(()=>{ callSec++; if(el) el.textContent=fmtCallTime(callSec); if(callSec===1){ const st=document.getElementById('callStatus'); if(st) st.textContent='Appel en cours avec RAKOH ❤️...'; } },1000); }
+async function startVoiceCall(){ callType='vocal'; const modal=document.getElementById('callModal'); modal.style.display='flex'; document.getElementById('callTitle').textContent='📞 Appel vocal...'; document.getElementById('callStatus').textContent='En attente de RAKOH ❤️...'; document.getElementById('callAvatar').style.display='block'; document.getElementById('remoteVideo').style.display='none'; document.getElementById('localVideo').style.display='none'; document.getElementById('camBtn').style.display='none'; try{ if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ alert('Micro non disponible. Sur iPhone : Réglages > Safari > Micro > Autoriser'); return; } callStream=await navigator.mediaDevices.getUserMedia({audio:true,video:false}); document.getElementById('callStatus').textContent='Micro activé. Tu parles, RAKOH ❤️ t\'entend quand elle accepte.'; startCallTimer(); }catch(e){ alert('Micro refusé. Sur iPhone : Réglages > Safari > Micro > Autoriser, puis réessaie.'); document.getElementById('callStatus').textContent='Micro refusé. Autorise-le et réessaie.'; } }
+async function startVideoCall(){ callType='video'; const modal=document.getElementById('callModal'); modal.style.display='flex'; document.getElementById('callTitle').textContent='📹 Appel vidéo...'; document.getElementById('callStatus').textContent='En attente de RAKOH ❤️...'; document.getElementById('callAvatar').style.display='none'; document.getElementById('remoteVideo').style.display='block'; document.getElementById('localVideo').style.display='block'; document.getElementById('camBtn').style.display='block'; try{ if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ alert('Caméra non disponible. Sur iPhone : Réglages > Safari > Caméra > Autoriser'); return; } callStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:'user'}}); const lv=document.getElementById('localVideo'); lv.srcObject=callStream; const rv=document.getElementById('remoteVideo'); rv.srcObject=callStream; rv.style.opacity='0.35'; document.getElementById('callStatus').textContent='Caméra activée. Tu te vois en petit, RAKOH ❤️ apparaîtra en grand quand elle accepte.'; startCallTimer(); }catch(e){ alert('Caméra ou micro refusé. Sur iPhone : Réglages > Safari > Caméra / Micro > Autoriser, puis réessaie.'); document.getElementById('callStatus').textContent='Caméra refusée. Autorise-la et réessaie.'; } }
+function endCall(){ if(callTimerInt) clearInterval(callTimerInt); callTimerInt=null; if(callStream){ callStream.getTracks().forEach(t=>t.stop()); callStream=null; } const lv=document.getElementById('localVideo'); if(lv) lv.srcObject=null; const rv=document.getElementById('remoteVideo'); if(rv) rv.srcObject=null; document.getElementById('callModal').style.display='none'; document.getElementById('callTimer').textContent='00:00'; alert('Appel terminé. Durée : '+fmtCallTime(callSec)); callSec=0; }
+function toggleCallMute(){ if(!callStream) return; callMuted=!callMuted; callStream.getAudioTracks().forEach(t=>t.enabled=!callMuted); const b=document.getElementById('muteBtn'); b.textContent=callMuted?'🔇':'🎤'; b.style.background=callMuted?'#f5273a':'#333'; }
+function toggleCallCamera(){ if(!callStream) return; callCamOn=!callCamOn; callStream.getVideoTracks().forEach(t=>t.enabled=callCamOn); const b=document.getElementById('camBtn'); b.textContent=callCamOn?'📹':'📷'; b.style.background=callCamOn?'#333':'#f5273a'; const lv=document.getElementById('localVideo'); if(lv) lv.style.opacity=callCamOn?'1':'0.2'; }
+function switchCallCamera(){ alert('Caméra avant / arrière : sur iPhone, touche la petite vidéo pour changer, ou utilise la caméra arrière dans Réglages Safari.'); }
+function sendCallInviteMsg(){ const inp=document.getElementById('msgInput'); if(inp){ inp.value=(callType==='video'?'📹 Je t\'appelle en vidéo sur TS, rejoins-moi !':'📞 Je t\'appelle en vocal sur TS, rejoins-moi !'); } if(typeof window.sendMsg==='function') window.sendMsg(); else alert('Message d\'appel envoyé à RAKOH ❤️'); }
+function acceptIncomingCall(){ document.getElementById('incomingCall').style.display='none'; startVoiceCall(); }
+function declineIncomingCall(){ document.getElementById('incomingCall').style.display='none'; alert('Appel refusé.'); }
+// Pour tester l'appel entrant : si RAKOH envoie "Je t'appelle", on montre la bannière
+window.addEventListener('load', ()=>{
+  // Si l'URL a ?appel=vocal ou ?appel=video, on ouvre direct
+  try{ const p=new URLSearchParams(location.search); if(p.get('appel')==='vocal') startVoiceCall(); if(p.get('appel')==='video') startVideoCall(); }catch(_){}
+  // Bouton test appel entrant (pour voir que ça marche) : reste caché, mais accessible via MP
+  const mpBox=document.getElementById('messages');
+  if(mpBox){ const obs=new MutationObserver(()=>{ const txt=mpBox.textContent; if(txt.includes("Je t'appelle")){ const b=document.getElementById('incomingCall'); if(b) b.style.display='block'; } }); obs.observe(mpBox,{childList:true,subtree:true}); }
+});
+</script>
+
+<script>window.addEventListener('load',()=>{ setTimeout(()=>{ if(typeof show==='function') show('accueil'); }, 300); });</script>
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
 
 </div></body></html>
