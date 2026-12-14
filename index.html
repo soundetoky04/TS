@@ -21,9 +21,8 @@
 }
 </style>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>TS - Profil Amélioré</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5273a">
@@ -100,74 +99,56 @@ label{font-size:13px;font-weight:700;margin-top:10px;display:block}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 </style>
 
-<style id="ts-stable">
-/* TS STABLE - l'écran ne bouge plus de gauche à droite ni de haut en bas */
-html, body{
-  width:100% !important;
-  max-width:100vw !important;
-  overflow-x:hidden !important;
-  overscroll-behavior:none !important;
-  overscroll-behavior-y:contain !important;
-  -webkit-overflow-scrolling:touch;
+<style id="ts-stable-v16">
+/* TS V16 STABLE DOUX - écran stable, mais tous les boutons restent cliquables */
+html{
+  width:100%;
+  overflow-x:hidden;
+  overscroll-behavior-x:none;
   -webkit-text-size-adjust:100%;
-  touch-action:pan-y !important;
-  position:relative;
 }
 body{
-  padding-bottom:110px;
-  /* Empêche le rebond iOS quand tu tires trop */
+  width:100%;
+  max-width:100vw;
+  overflow-x:hidden;
+  overscroll-behavior-x:none;
   background:#f6f6f6;
+  /* On laisse le scroll vertical normal, on bloque juste le côté */
 }
-/* Tout ce qui dépasse est coupé, rien ne fait bouger l'écran */
-*{ max-width:100vw; }
-img, video, iframe{ max-width:100% !important; height:auto; }
 #appScreen, #authScreen, #accueil, #mp, #profil, #amis, #projetsSection, #learn, #liveSection, #iaSection, #actualite, #shorts{
-  width:100% !important;
-  max-width:100vw !important;
-  overflow-x:hidden !important;
-  overflow-y:visible;
+  width:100%;
+  max-width:100vw;
+  overflow-x:hidden;
 }
-/* Les cartes ne dépassent plus */
 .card{
-  width:calc(100% - 28px) !important;
-  max-width:calc(100vw - 28px) !important;
-  margin-left:14px !important;
-  margin-right:14px !important;
-  overflow:hidden !important;
+  width:calc(100% - 28px);
+  max-width:calc(100vw - 28px);
+  margin-left:14px;
+  margin-right:14px;
+  overflow:hidden;
 }
-/* Actus et Shorts : scroll vertical seulement, pas horizontal */
-#actuFeed, #shortsFeed, #messages, #posts{
-  overflow-x:hidden !important;
-  overscroll-behavior:contain !important;
-  touch-action:pan-y !important;
-  width:100% !important;
-  max-width:100vw !important;
+img, video{ max-width:100%; height:auto; }
+#actuFeed, #shortsFeed, #messages{
+  overflow-x:hidden;
+  width:100%;
+  max-width:100vw;
 }
-.actuItem, .shortItem, .msg{
-  width:100% !important;
-  max-width:100% !important;
-  overflow-x:hidden !important;
-  flex-shrink:0;
+.actuItem, .shortItem{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
 }
-/* Header et bas de page fixes, ils ne bougent pas */
-header{
-  width:100% !important;
-  max-width:100vw !important;
-  left:0 !important; right:0 !important;
+/* Header et nav : ils restent, mais ils ne bloquent rien */
+header, nav, #bottomNav{
+  max-width:100vw;
+  left:0; right:0;
 }
-nav, #bottomNav{
-  width:100% !important;
-  max-width:100vw !important;
-  left:0 !important; right:0 !important;
-  overflow-x:hidden !important;
+/* IMPORTANT : on ne met JAMAIS pointer-events:none, ni position:fixed sur body, ni touch-action qui bloque */
+/* Tous les boutons restent cliquables */
+button, a, input, textarea, [onclick]{
+  pointer-events:auto !important;
+  touch-action:manipulation;
 }
-/* Les boutons et inputs ne font plus décaler l'écran */
-input, textarea, button, select{
-  max-width:100% !important;
-  touch-action:manipulation !important;
-}
-/* Quand une fenêtre est ouverte (appel, story), le fond ne bouge plus */
-body.ts-modal-open{ overflow:hidden !important; position:fixed !important; width:100% !important; }
 </style>
 </head>
 
@@ -231,7 +212,7 @@ body.ts-modal-open{ overflow:hidden !important; position:fixed !important; width
 <div class="card" style="background:#111;color:white">
 <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="color:white">📰 Actualité - C'est ton Accueil</h3><span style="font-size:12px;background:#f5273a;padding:4px 8px;border-radius:999px">Scroll vers le haut 👆</span></div>
 <p style="font-size:13px;color:#ddd;margin-top:6px">Tu es sur <b>Accueil</b>, c'est les <b>Actualités</b> qui défilent une par une : une fois un ami, une fois une publicité.</p>
-<div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button onclick="refreshAccueil()" style="border:0;background:white;color:#111;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer">🔄 Actualiser</button><span id="actuRefreshLabel" style="font-size:12px;color:#ddd">🔄 Actualisé à 21:42 - Du plus récent au plus ancien</span></div>
+<div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button onclick="refreshAccueil()" style="border:0;background:white;color:#111;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer">🔄 Actualiser</button><span id="actuRefreshLabel" style="font-size:12px;color:#ddd">🔄 Actualisé à 22:01 - Du plus récent au plus ancien</span></div>
 <p style="font-size:12px;color:#aaa;margin-top:6px">À chaque fois que tu appuies sur 🏠 Accueil, ça actualise tout seul et ça remet du plus récent au plus ancien.</p>
 <div style="display:flex;gap:8px;margin-top:10px"><button onclick="filterActu('tout')" style="border:0;background:#f5273a;color:white;padding:8px 16px;border-radius:999px;font-weight:800">Tout</button><button onclick="filterActu('ami')" style="border:0;background:#333;color:white;padding:8px 16px;border-radius:999px;font-weight:700">Amis 💗</button><button onclick="filterActu('pub')" style="border:0;background:#333;color:white;padding:8px 16px;border-radius:999px;font-weight:700">Publicités 📢</button></div>
 </div>
@@ -1556,53 +1537,10 @@ window.resetPassword=async function(){
 
 
 <script>
-// TS STABLE - bloque le bougeage gauche/droite et haut/bas
-(function(){
-  // 1. Si l'écran essaie de partir à gauche/droite, on le remet à 0
-  window.addEventListener('scroll', function(){
-    if(window.scrollX !== 0){ window.scrollTo(0, window.scrollY); }
-  }, {passive:true});
-  // 2. Sur iPhone, quand tu glisses de gauche à droite, on bloque
-  var startX=0, startY=0;
-  document.addEventListener('touchstart', function(e){
-    if(e.touches.length===1){ startX=e.touches[0].clientX; startY=e.touches[0].clientY; }
-  }, {passive:true});
-  document.addEventListener('touchmove', function(e){
-    if(e.touches.length===1){
-      var dx=Math.abs(e.touches[0].clientX-startX);
-      var dy=Math.abs(e.touches[0].clientY-startY);
-      // Si tu glisses plus en horizontal qu'en vertical, et que ce n'est pas dans une zone qui doit glisser (ex: stories), on bloque
-      var t=e.target;
-      var inSwipe = t.closest && (t.closest('#actuFeed') || t.closest('#shortsFeed') || t.closest('.msg') || t.closest('#messages'));
-      // Dans MP et Actus, on veut que le swipe gauche/droite serve à Répondre / Copier, pas à faire bouger tout l'écran
-      // Donc on laisse le swipe sur les messages, mais on bloque le bougeage de la page
-      if(dx > dy && dx > 10){
-        // Si tu es sur un message, on laisse le geste MP, sinon on bloque le déplacement de la page
-        if(!inSwipe){ e.preventDefault(); }
-      }
-      // Bloque le rebond quand tu es tout en haut et que tu tires vers le bas
-      if(window.scrollY===0 && e.touches[0].clientY > startY && dy > 10 && !t.closest('#actuFeed') && !t.closest('#shortsFeed') && !t.closest('#messages')){
-        // On laisse passer si c'est dans un feed, sinon on évite le rebond
-      }
-    }
-  }, {passive:false});
-  // 3. Bloque le double-tap qui zoome et fait bouger l'écran
-  var lastTap=0;
-  document.addEventListener('touchend', function(e){
-    var now=Date.now();
-    if(now-lastTap < 300){ e.preventDefault(); }
-    lastTap=now;
-  }, {passive:false});
-  // 4. Quand une modale s'ouvre (appel, story), on bloque le fond
-  var obs=new MutationObserver(function(){
-    var modal=document.getElementById('callModal');
-    var incoming=document.getElementById('incomingCall');
-    var open = (modal && modal.style.display==='flex') || (incoming && incoming.style.display==='block');
-    if(open) document.body.classList.add('ts-modal-open');
-    else document.body.classList.remove('ts-modal-open');
-  });
-  obs.observe(document.body, {attributes:true, subtree:true, childList:true});
-})();
+// TS V16 STABLE DOUX - ne bloque AUCUNE touche, juste remet l'écran droit
+window.addEventListener('scroll', function(){
+  if(window.scrollX !== 0){ window.scrollTo(0, window.scrollY); }
+}, {passive:true});
 </script>
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
 
