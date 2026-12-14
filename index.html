@@ -21,7 +21,7 @@
 }
 </style>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>TS - Profil Amélioré</title>
 <link rel="manifest" href="manifest.json">
@@ -99,57 +99,82 @@ label{font-size:13px;font-weight:700;margin-top:10px;display:block}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 </style>
 
-<style id="ts-stable-v16">
-/* TS V16 STABLE DOUX - écran stable, mais tous les boutons restent cliquables */
-html{
-  width:100%;
-  overflow-x:hidden;
-  overscroll-behavior-x:none;
-  -webkit-text-size-adjust:100%;
-}
-body{
-  width:100%;
-  max-width:100vw;
-  overflow-x:hidden;
-  overscroll-behavior-x:none;
-  background:#f6f6f6;
-  /* On laisse le scroll vertical normal, on bloque juste le côté */
-}
-#appScreen, #authScreen, #accueil, #mp, #profil, #amis, #projetsSection, #learn, #liveSection, #iaSection, #actualite, #shorts{
-  width:100%;
-  max-width:100vw;
-  overflow-x:hidden;
-}
-.card{
-  width:calc(100% - 28px);
-  max-width:calc(100vw - 28px);
-  margin-left:14px;
-  margin-right:14px;
-  overflow:hidden;
-}
-img, video{ max-width:100%; height:auto; }
-#actuFeed, #shortsFeed, #messages{
-  overflow-x:hidden;
-  width:100%;
-  max-width:100vw;
-}
-.actuItem, .shortItem{
-  width:100%;
-  max-width:100%;
-  overflow-x:hidden;
-}
-/* Header et nav : ils restent, mais ils ne bloquent rien */
-header, nav, #bottomNav{
-  max-width:100vw;
-  left:0; right:0;
-}
-/* IMPORTANT : on ne met JAMAIS pointer-events:none, ni position:fixed sur body, ni touch-action qui bloque */
-/* Tous les boutons restent cliquables */
-button, a, input, textarea, [onclick]{
-  pointer-events:auto !important;
+<style id="ts-stable-v17">
+/* TS V17 - Ecran stable, pas de zoom double-clic, boutons toujours cliquables */
+html, body{
+  width:100%; max-width:100vw; overflow-x:hidden;
+  overscroll-behavior-x:none; -webkit-text-size-adjust:100%;
   touch-action:manipulation;
 }
+body{ background:#f6f6f6; }
+/* Images : elles ne bougent plus, ne s'agrandissent plus au double-clic */
+img, video{
+  max-width:100% !important; height:auto;
+  touch-action:manipulation !important;
+  -webkit-user-drag:none;
+  user-select:none; -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  display:block;
+}
+.actuItem img, #actuFeed img, #profil img, .cover img{ width:100% !important; object-fit:cover; }
+#appScreen, #authScreen, #accueil, #mp, #profil, #amis, #projetsSection, #learn, #liveSection, #iaSection, #actualite, #shorts{
+  width:100%; max-width:100vw; overflow-x:hidden;
+}
+.card{ width:calc(100% - 28px); max-width:calc(100vw - 28px); margin-left:14px; margin-right:14px; overflow:hidden; }
+#actuFeed, #shortsFeed, #messages{ overflow-x:hidden; width:100%; max-width:100vw; }
+.actuItem, .shortItem{ width:100%; max-width:100%; overflow-x:hidden; }
+header, nav, #bottomNav{ max-width:100vw; left:0; right:0; }
+button, a, input, textarea, [onclick]{ pointer-events:auto !important; touch-action:manipulation; }
+/* MP : messages plus grands pour voir le dernier message */
+#messages{ max-height:460px !important; min-height:260px !important; }
 </style>
+
+<style id="ts-fullscreen-v18">
+/* TS V18 - Chaque écran prend tout l'écran, on sort du fil d'actualité */
+.ts-fullscreen{
+  position:fixed !important; inset:0 !important; z-index:800 !important;
+  width:100vw !important; max-width:100vw !important; height:100dvh !important;
+  overflow-y:auto !important; overflow-x:hidden !important;
+  margin:0 !important; padding:0 0 90px 0 !important;
+  background:#f6f6f6 !important; border-radius:0 !important;
+}
+#mp.ts-fullscreen{ background:#111 !important; color:white; }
+#profil.ts-fullscreen, #shorts.ts-fullscreen, #learn.ts-fullscreen, #amis.ts-fullscreen, #projetsSection.ts-fullscreen, #liveSection.ts-fullscreen, #iaSection.ts-fullscreen{ background:#f6f6f6 !important; }
+.ts-back-bar{
+  position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:10px;
+  padding:12px 14px; background:inherit; border-bottom:1px solid #eee;
+}
+#mp.ts-fullscreen .ts-back-bar{ background:#111; border-bottom:1px solid #333; color:white; }
+.ts-back-bar button{ border:0; background:#111; color:white; width:38px; height:38px; border-radius:50%; font-size:18px; cursor:pointer; flex-shrink:0; }
+#mp.ts-fullscreen .ts-back-bar button{ background:#333; }
+.ts-back-bar b{ flex:1; font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ts-account-banner{
+  background:#fff3cd; color:#111; border:1px solid #ffe08a; border-radius:12px; padding:10px 12px; font-size:13px; margin:10px 14px 0;
+}
+#mp.ts-fullscreen .ts-account-banner{ background:#222; color:#ddd; border-color:#444; }
+</style>
+
+
+<style id="ts-active-v19">
+/* V19 - 1 SEUL bouton rouge à la fois */
+/* Barre du haut */
+.topnav button{
+  background:#f1f1f1 !important; color:#111 !important;
+  border:0; padding:10px 14px; border-radius:999px; font-weight:800; cursor:pointer; white-space:nowrap;
+}
+.topnav button.active{
+  background:#f5273a !important; color:white !important;
+}
+/* Barre du bas */
+#bottomNav button{
+  background:transparent !important; color:#555 !important;
+}
+#bottomNav button.active{
+  color:#f5273a !important; background:transparent !important;
+}
+#bottomNav button.active span{ filter:none; }
+</style>
+
 </head>
 
 <body>
@@ -164,7 +189,7 @@ button, a, input, textarea, [onclick]{
 <header style="flex-direction:column;align-items:stretch;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center"><div class="logo"><div class="logo-badge" style="background:#f5273a">TS</div> TS <span class="badge">Privé • Sur invitation</span><!-- Pare-feu invisible --></div><div style="display:flex;gap:10px;align-items:center"><button onclick="openNotif()" style="border:0;background:#f1f1f1;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;position:relative" title="Notifications">🔔<span style="position:absolute;top:6px;right:8px;width:10px;height:10px;background:#f5273a;border-radius:50%;border:2px solid white"></span></button><button onclick="openSettings()" style="border:0;background:#f1f1f1;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer" title="Paramètres">⚙️</button></div></div><div style="position:relative">
 <div style="display:flex;gap:8px;align-items:center;background:#f1f1f1;border-radius:999px;padding:6px 6px 6px 12px"><span style="font-size:18px">🔍</span><input id="tsSearchInput" placeholder="🤖 IA - Rechercher tout sur TS... Ex : Shorts, MP, RAKOH, Projet..." oninput="tsSearchIA()" onfocus="tsSearchIA()" style="flex:1;background:transparent;border:0;outline:none;margin:0;padding:8px 0;font-size:14px"><button onclick="tsSearchIA(); openIA()" style="border:0;background:#f5273a;color:white;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer;white-space:nowrap">🤖 IA</button></div>
 <div id="tsSearchResults" style="display:none;position:absolute;top:100%;left:0;right:0;background:white;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.15);z-index:999;overflow:hidden;margin-top:6px;max-height:320px;overflow-y:auto"></div>
-</div><div class="topnav"><button onclick="show('accueil',this)" class="active">🏠 Accueil</button><button onclick="show('shorts',this)">🎬 Shorts</button><button onclick="show('mp',this)">💬 MP</button><button onclick="openIA()">🤖 IA</button><button onclick="show('profil',this)">👤 Profil</button></div></header>
+</div><div class="topnav"><button data-tab="accueil" onclick="show('accueil',this)" class="active">🏠 Accueil</button><button data-tab="shorts" onclick="show('shorts',this)">🎬 Shorts</button><button data-tab="mp" onclick="show('mp',this)">💬 MP</button><button data-tab="iaSection" onclick="openIA()">🤖 IA</button><button data-tab="profil" onclick="show('profil',this)">👤 Profil</button></div></header>
 
 <div id="authScreen">
 <div class="card"><h3>Bienvenue sur TS 💗</h3><p style="font-size:14px;color:#555">TS est privé. Il faut un code d'invitation.</p>
@@ -206,14 +231,14 @@ button, a, input, textarea, [onclick]{
 <div class="card" style="display:flex;gap:10px;align-items:center"><div class="avatar-big" onclick="openPDPGallery()" style="width:48px;height:48px;cursor:pointer;font-size:20px;border-width:2px;margin:0" id="homeAvatar">T</div><input id="postTextTop" placeholder="Quoi de neuf ?" style="margin:0;border-radius:999px;background:#f6f6f6" onclick="document.getElementById('postText').focus()"><span style="font-size:22px">📷</span></div>
 
 
-<div class="card" style="background:#111;color:white;cursor:pointer" onclick="show('shorts')"><div style="display:flex;gap:10px;align-items:center"><div style="width:48px;height:48px;background:#f5273a;color:white;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px">🎬</div><div style="flex:1"><b>Shorts</b><br><span style="font-size:13px;color:#ddd">Scroll vers le haut, une vidéo après l'autre. Publie la tienne !</span></div><button class="btn" style="width:auto;padding:10px 16px;background:#f5273a">Voir →</button></div></div>
+<div class="card" style="background:#111;color:white;cursor:pointer" onclick="show('shorts')"><div style="display:flex;gap:10px;align-items:center"><div style="width:48px;height:48px;background:#f5273a;color:white;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px">🎬</div><div style="flex:1"><b>Shorts</b><br><span style="font-size:13px;color:#ddd">Vidéos courtes</span></div><button class="btn" style="width:auto;padding:10px 16px;background:#f5273a">Voir →</button></div></div>
 
 
 <div class="card" style="background:#111;color:white">
-<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="color:white">📰 Actualité - C'est ton Accueil</h3><span style="font-size:12px;background:#f5273a;padding:4px 8px;border-radius:999px">Scroll vers le haut 👆</span></div>
-<p style="font-size:13px;color:#ddd;margin-top:6px">Tu es sur <b>Accueil</b>, c'est les <b>Actualités</b> qui défilent une par une : une fois un ami, une fois une publicité.</p>
-<div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button onclick="refreshAccueil()" style="border:0;background:white;color:#111;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer">🔄 Actualiser</button><span id="actuRefreshLabel" style="font-size:12px;color:#ddd">🔄 Actualisé à 22:01 - Du plus récent au plus ancien</span></div>
-<p style="font-size:12px;color:#aaa;margin-top:6px">À chaque fois que tu appuies sur 🏠 Accueil, ça actualise tout seul et ça remet du plus récent au plus ancien.</p>
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="color:white">📰 Actualité</h3><button onclick="openUsageSettings()" style="border:0;background:#f5273a;color:white;padding:6px 12px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer">ℹ️ Comment ça marche ?</button></div>
+
+<div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button onclick="refreshAccueil()" style="border:0;background:white;color:#111;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer">🔄 Actualiser</button><span id="actuRefreshLabel" style="font-size:12px;color:#ddd">🔄 Actualisé à 22:57 - Du plus récent au plus ancien</span></div>
+<p style="font-size:12px;color:#aaa;margin-top:6px">Actualités du plus récent au plus ancien. <span onclick="openUsageSettings()" style="color:#fff;text-decoration:underline;cursor:pointer">Voir comment ça marche →</span></p>
 <div style="display:flex;gap:8px;margin-top:10px"><button onclick="filterActu('tout')" style="border:0;background:#f5273a;color:white;padding:8px 16px;border-radius:999px;font-weight:800">Tout</button><button onclick="filterActu('ami')" style="border:0;background:#333;color:white;padding:8px 16px;border-radius:999px;font-weight:700">Amis 💗</button><button onclick="filterActu('pub')" style="border:0;background:#333;color:white;padding:8px 16px;border-radius:999px;font-weight:700">Publicités 📢</button></div>
 </div>
 <div id="actuFeed" style="height:78vh;overflow-y:auto;scroll-snap-type:y mandatory;border-radius:16px;overflow-x:hidden"><div class="actuItem" data-type="ami" style="height:78vh;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;flex-direction:column;flex-shrink:0"><div style="display:flex;gap:10px;align-items:center;padding:12px"><div style="font-weight:900;color:#f5273a">RAKOH ❤️</div><span style="font-size:11px;background:#ffe0e6;color:#f5273a;padding:4px 8px;border-radius:999px;font-weight:800">AMI 💗</span><span style="font-size:11px;background:#22c55e;color:white;padding:4px 8px;border-radius:999px;font-weight:800">NOUVEAU ✨</span><span style="font-size:12px;color:#888;margin-left:auto">Il y a 2 min</span></div><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&amp;q=80" style="width: 100%; height: 52%; object-fit: cover; display: none;" onerror="this.style.display='none'"><div style="padding:12px;flex:1"><b>Bonne nuit piso 💗</b><p style="font-size:14px;color:#333;margin-top:4px">J'ai passé une bonne journée sur TS. Et toi ?</p><p style="font-size:12px;color:#888;margin-top:4px">@rakoh</p></div><div style="display:flex;gap:8px;padding:0 12px 12px"><button onclick="likeActu(this)" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">❤️ <span>24</span></button><button onclick="commentActu('RAKOH ❤️')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">💬 Commenter</button><button onclick="shareActu('Bonne nuit piso 💗')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">↗️ Partager</button></div><div style="text-align:center;font-size:12px;color:#aaa;padding-bottom:8px">👆 Scroll vers le haut pour la suivante</div></div><div class="actuItem" data-type="ami" style="height:78vh;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;flex-direction:column;flex-shrink:0"><div style="display:flex;gap:10px;align-items:center;padding:12px"><div style="font-weight:900;color:#f5273a">Toky ✅</div><span style="font-size:11px;background:#ffe0e6;color:#f5273a;padding:4px 8px;border-radius:999px;font-weight:800">AMI 💗</span><span style="font-size:12px;color:#888;margin-left:auto">Il y a 1h</span></div><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&amp;q=80" style="width: 100%; height: 52%; object-fit: cover; display: none;" onerror="this.style.display='none'"><div style="padding:12px;flex:1"><b>J'ai créé TS 💗</b><p style="font-size:14px;color:#333;margin-top:4px">On apprend et on crée ensemble. Prochain projet : l'actualité !</p><p style="font-size:12px;color:#888;margin-top:4px">@toky_raks</p></div><div style="display:flex;gap:8px;padding:0 12px 12px"><button onclick="likeActu(this)" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">❤️ <span>56</span></button><button onclick="commentActu('Toky ✅')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">💬 Commenter</button><button onclick="shareActu('J\'ai créé TS 💗')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">↗️ Partager</button></div><div style="text-align:center;font-size:12px;color:#aaa;padding-bottom:8px">👆 Scroll vers le haut pour la suivante</div></div><div class="actuItem" data-type="pub" style="height:78vh;scroll-snap-align:start;background:#111;color:white;border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;flex-direction:column;flex-shrink:0"><div style="display:flex;gap:10px;align-items:center;padding:12px"><div style="font-weight:900">PUBLICITÉ 📢 - TS</div><span style="font-size:11px;background:#f59e0b;color:white;padding:4px 8px;border-radius:999px;font-weight:800">PUBLICITÉ 📢</span><span style="font-size:12px;color:#aaa;margin-left:auto">Sponsorisé</span></div><div style="height:52%;background:linear-gradient(135deg,#f5273a,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:64px">💗</div><div style="padding:12px;flex:1"><b>TS, le réseau pour apprendre ensemble</b><p style="font-size:14px;color:#ddd;margin-top:4px">Crée, apprends, partage avec tes amis. Code : TS2026</p></div><div style="display:flex;gap:8px;padding:0 12px 12px"><button onclick="copyInvite()" style="flex:1;border:0;background:#f5273a;color:white;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">Voir TS →</button><button onclick="likeActu(this)" style="border:0;background:#333;color:white;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer">❤️ <span>120</span></button></div><div style="text-align:center;font-size:12px;color:#777;padding-bottom:8px">👆 Scroll vers le haut pour la suivante</div></div><div class="actuItem" data-type="ami" style="height:78vh;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;flex-direction:column;flex-shrink:0"><div style="display:flex;gap:10px;align-items:center;padding:12px"><div style="font-weight:900;color:#f5273a">RAKOH ❤️</div><span style="font-size:11px;background:#ffe0e6;color:#f5273a;padding:4px 8px;border-radius:999px;font-weight:800">AMI 💗</span><span style="font-size:12px;color:#888;margin-left:auto">Il y a 1j</span></div><div style="height:52%;background:linear-gradient(135deg,#ffb86b,#f5273a);display:flex;align-items:center;justify-content:center;font-size:64px">🎬</div><div style="padding:12px;flex:1"><b>Mon nouveau projet 🎬</b><p style="font-size:14px;color:#333;margin-top:4px">Regarde ma story, j'ai mis de la musique !</p><p style="font-size:12px;color:#888;margin-top:4px">@rakoh</p></div><div style="display:flex;gap:8px;padding:0 12px 12px"><button onclick="likeActu(this)" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">❤️ <span>89</span></button><button onclick="commentActu('RAKOH ❤️')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">💬 Commenter</button><button onclick="shareActu('Mon nouveau projet 🎬')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">↗️ Partager</button></div><div style="text-align:center;font-size:12px;color:#aaa;padding-bottom:8px">👆 Scroll vers le haut pour la suivante</div></div></div>
@@ -357,17 +382,25 @@ button, a, input, textarea, [onclick]{
 </div>
 <!-- LISTE DISCUSSIONS comme photos 2 et 3 -->
 <div id="mpList" style="margin-top:10px">
-<div class="mpConv" data-name="RAKOH" onclick="openMPConv('RAKOH')" style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #222;cursor:pointer"><div style="width:56px;height:56px;border-radius:50%;background:#f5273a;display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:12px;text-align:center;line-height:1.2;flex-shrink:0">RAKOH<br>❤️</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">RAKOH ❤️</b><span style="font-size:12px;color:#888" id="mpTimeRAKOH">Maint.</span></div><p style="font-size:14px;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="mpLastRAKOH">Coucou, tu es là ? 💗</p></div><span style="background:#25D366;color:white;font-size:12px;font-weight:800;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center">1</span></div>
+<div class="mpConv" data-name="RAKOH" onclick="openMPConv('RAKOH')" style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #222;cursor:pointer"><div style="width:56px;height:56px;border-radius:50%;background:#f5273a;display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:12px;text-align:center;line-height:1.2;flex-shrink:0">RAKOH<br>❤️</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">RAKOH ❤️</b><span style="font-size:12px;color:#888" id="mpTimeRAKOH">Maint.</span></div><p style="font-size:14px;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="mpLastRAKOH">Aucun message pour l'instant - Envoie le premier 💗</p></div><span id="mpBadgeRAKOH" style="display:none;background:#25D366;color:white;font-size:12px;font-weight:800;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center">1</span></div>
 <div class="mpConv" data-name="Toky" onclick="openMPConv('Toky')" style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #222;cursor:pointer"><div style="width:56px;height:56px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">👤</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">Vous</b><span style="font-size:12px;color:#888">Hier</span></div><p style="font-size:14px;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Vous : J'ai créé TS 💗</p></div></div>
 <div class="mpConv" data-name="TS" onclick="openMPConv('TS')" style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #222;cursor:pointer"><div style="width:56px;height:56px;border-radius:50%;background:#a78bfa;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">💗</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">TS</b><span style="font-size:12px;color:#888">Hier</span></div><p style="font-size:14px;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Bienvenue sur TS !</p></div></div>
 </div>
 <div id="incomingCall" style="display:none;background:#25D366;color:white;padding:12px;border-radius:12px;margin-top:10px;text-align:center"><b>📞 RAKOH ❤️ t'appelle en vocal</b><br><div style="display:flex;gap:8px;justify-content:center;margin-top:8px"><button onclick="acceptIncomingCall()" style="border:0;background:white;color:#25D366;padding:10px 18px;border-radius:999px;font-weight:800;cursor:pointer">✅ Accepter</button><button onclick="declineIncomingCall()" style="border:0;background:#f5273a;color:white;padding:10px 18px;border-radius:999px;font-weight:800;cursor:pointer">❌ Refuser</button></div></div>
 <div style="background:#222;border-radius:12px;padding:10px;margin-top:12px"><b style="color:white">💬 Conversation : <span id="mpCurrent">RAKOH ❤️</span></b>
 <div style="display:flex;gap:8px;margin-top:10px"><button onclick="startVoiceCall()" style="flex:1;border:0;background:#25D366;color:white;padding:12px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer">📞 Appel vocal</button><button onclick="startVideoCall()" style="flex:1;border:0;background:#a78bfa;color:white;padding:12px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer">📹 Appel vidéo</button></div>
-<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button id="mpSoundBtn" onclick="toggleMPSound()" style="flex:1;border:0;background:#222;color:white;padding:10px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer">🔊 Sons : ON</button><button onclick="testNewMessageSound()" style="border:0;background:#333;color:white;padding:10px 12px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer">🔔 Tester nouveau message</button><button onclick="testIncomingCall()" style="border:0;background:#333;color:white;padding:10px 12px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer">📞 Tester appel entrant</button></div>
-<p style="font-size:12px;color:#aaa;margin-top:6px">🔊 Sons MP : <b style="color:white">Appel en cours</b> • <b style="color:white">Appel rentrant</b> • <b style="color:white">Nouveau message</b>. Touche 🔊 pour couper / remettre.</p>
-<p style="font-size:12px;color:#aaa;margin-top:6px">Appelle RAKOH ❤️ comme FaceTime, en vocal ou en vidéo. Ça demande ton micro / caméra.</p><p style="font-size:12px;color:#aaa" id="connStatus">🟢 Connecté - En temps réel</p></div>
-<div id="messages" style="background:#111;min-height:120px;max-height:300px;overflow-y:auto;padding:10px 0"><div style="background: rgb(34, 34, 34); color: rgb(170, 170, 170); padding: 12px; border-radius: 12px; font-size: 13px; text-align: center; margin: 8px 0px;">👉 <b style="color:white">Gestes MP :</b><br>➡️ Glisse à droite = Répondre<br>👆 Reste appuyé 1s = Réagir ❤️😂🔥<br>⬅️ Glisse à gauche = Copier / Transférer</div></div>
+<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button id="mpSoundBtn" onclick="toggleMPSound()" style="flex:1;border:0;background:#222;color:white;padding:10px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer">🔊 Sons : ON</button><button onclick="openUsageSettings()" style="border:0;background:#333;color:white;padding:10px 12px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer">ℹ️ Comment utiliser MP ?</button></div>
+<p style="font-size:12px;color:#888;margin-top:6px">Toutes les explications sont dans <b style="color:white">⚙️ Paramètres d'utilisation</b>. Ici, c'est que les messages.</p><p style="font-size:12px;color:#aaa" id="connStatus">🟢 Connecté - En temps réel</p></div>
+<div class="ts-account-banner" id="mpAccountBanner" style="margin:10px 0;background:#222;color:#ddd;border:1px solid #444;border-radius:12px;padding:10px 12px;font-size:13px">
+  <b>👤 Tu es : <span id="mpMyName">Toi</span></b> <span id="mpMyPseudo" style="color:#aaa"></span><br>
+  <span style="font-size:12px;color:#aaa">Si tu te reçois toi-même tes messages, c'est que les 2 téléphones ont le même compte. Chacun doit avoir son compte.</span>
+  <div style="display:flex;gap:8px;margin-top:8px">
+    <button onclick="showMyAccount()" style="flex:1;border:0;background:#111;color:white;padding:10px;border-radius:999px;font-weight:800;font-size:12px;cursor:pointer">🔍 Voir mon compte</button>
+    <button onclick="switchAccount()" style="flex:1;border:0;background:#f5273a;color:white;padding:10px;border-radius:999px;font-weight:800;font-size:12px;cursor:pointer">🔄 Changer de compte</button>
+  </div>
+  <p id="mpAccountInfo" style="font-size:12px;color:#aaa;margin-top:8px"></p>
+</div>
+<div id="messages" style="background:#111;min-height:120px;max-height:300px;overflow-y:auto;padding:10px 0"><div style="background: rgb(34, 34, 34); color: rgb(170, 170, 170); padding: 12px; border-radius: 12px; font-size: 13px; text-align: center; margin: 8px 0px; display: none;"></div></div>
 <p id="micStatus" style="font-size:12px;color:#25D366;text-align:center;min-height:18px"></p>
 <div id="replyBar" style="display:none;background:#333;color:white;padding:8px 12px;border-radius:12px;margin:8px 0;font-size:13px">↩️ Répondre à "<span id="replyText"></span>" <button onclick="cancelReply()" style="float:right;border:0;background:none;color:white;font-size:16px;cursor:pointer">✕</button></div>
 <div id="reactPicker" style="display:none;background:#222;border:1px solid #444;padding:10px;border-radius:16px;margin:8px 0;text-align:center"><div style="font-size:13px;color:#aaa;margin-bottom:6px">Réagir avec :</div><div style="display:flex;gap:8px;justify-content:center;font-size:26px"><button onclick="doReact('❤️')" style="border:0;background:none;font-size:26px;cursor:pointer">❤️</button><button onclick="doReact('😂')" style="border:0;background:none;font-size:26px;cursor:pointer">😂</button><button onclick="doReact('😮')" style="border:0;background:none;font-size:26px;cursor:pointer">😮</button><button onclick="doReact('😢')" style="border:0;background:none;font-size:26px;cursor:pointer">😢</button><button onclick="doReact('😡')" style="border:0;background:none;font-size:26px;cursor:pointer">😡</button><button onclick="doReact('👍')" style="border:0;background:none;font-size:26px;cursor:pointer">👍</button><button onclick="doReact('🔥')" style="border:0;background:none;font-size:26px;cursor:pointer">🔥</button></div><button onclick="document.getElementById('reactPicker').style.display='none'" style="margin-top:8px;border:0;background:#333;color:white;padding:6px 12px;border-radius:999px">Fermer</button></div>
@@ -500,13 +533,52 @@ button, a, input, textarea, [onclick]{
 <button class="btn-ghost" onclick="closeEdit()">Annuler</button>
 </div></div>
 
-<nav id="bottomNav" class="hidden"><button onclick="show('amis',this)"><span>👥</span>Ajout d'amis</button><button onclick="openProjets()"><span>🎮</span>Projet</button><button onclick="show('learn',this)"><span>📚</span>Apprendre</button><button onclick="show('profil',this)"><span>👤</span>Profil</button></nav>
+<nav id="bottomNav" class=""><button data-tab="amis" onclick="show('amis',this)"><span>👥</span>Ajout d'amis</button><button data-tab="projetsSection" onclick="openProjets()"><span>🎮</span>Projet</button><button data-tab="learn" onclick="show('learn',this)"><span>📚</span>Apprendre</button><button data-tab="profil" onclick="show('profil',this)"><span>👤</span>Profil</button></nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, getDocs, where, updateDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = { apiKey: "AIzaSyBhW5A37J39BwbmI1s3wPZG-UHYDSiHRXs", authDomain: "ts-46464.firebaseapp.com", projectId: "ts-46464", storageBucket: "ts-46464.firebasestorage.app", messagingSenderId: "COLLE_TON_ID_ICI", appId: "COLLE_TON_APPID_ICI" };
 let db=null; try{ const app=initializeApp(firebaseConfig); db=getFirestore(app); }catch(e){} window._tsDb=db;
+if(!localStorage.getItem('ts_device_id')){ localStorage.setItem('ts_device_id','dev-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)); }
+window._tsDeviceId = function(){ return localStorage.getItem('ts_device_id')||'dev-unknown'; };
+window._tsMyName = function(){ try{ var u=JSON.parse(localStorage.getItem('ts_user')||'null'); if(u && u.prenom) return u.prenom; }catch(e){} return localStorage.getItem('ts_displayName')||'Toi'; };
+window._tsIsMe = function(m){ if(!m) return false; if(m.deviceId && m.deviceId===window._tsDeviceId()) return true; if(m.deviceId && m.deviceId!==window._tsDeviceId()) return false; return m.from===window._tsMyName(); };
+// 🔥 FIX MP V17 : cette fonction envoie VRAIMENT le message en Firebase, pour que l'autre téléphone le reçoive
+window._tsSendToFirebase = async function(text, fromName, replyTo, mid){
+  if(!db) return false;
+  try{
+    await addDoc(collection(db,'messages'), {text: text, from: fromName, createdAt: serverTimestamp(), type:'text', replyTo: replyTo||'', mid: mid||('m-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)), deviceId: window._tsDeviceId()});
+    return true;
+  }catch(e){ console.log('MP Firebase erreur', e); return false; }
+};
+window._tsReloadMessages = async function(){
+  if(!db) return;
+  try{
+    const q2=query(collection(db,'messages'), orderBy('createdAt','asc'));
+    const snap=await getDocs(q2);
+    const box=document.getElementById('messages'); if(!box) return;
+    box.innerHTML='';
+    snap.forEach(function(docSnap){
+      const m=docSnap.data(); if(!m.text) return;
+      const div=document.createElement('div');
+      const me = (JSON.parse(localStorage.getItem('ts_user')||'null')||{}).prenom;
+      div.className='msg '+((me && m.from===me)?'me':'other');
+      div.setAttribute('data-text', m.text||''); div.setAttribute('data-from', m.from||'');
+      var esc=String(m.text||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      div.innerHTML='<b>'+(m.from||'')+'</b><br>'+esc+'<div class="msgReactions"></div>';
+      box.appendChild(div); if(window._attachMsgGestures) window._attachMsgGestures(div);
+    });
+    box.scrollTop=box.scrollHeight;
+    // Met à jour Discussions avec le VRAI dernier message, pas un faux exemple
+    if(snap.docs.length>0){
+      const last=snap.docs[snap.docs.length-1].data();
+      const lm=document.getElementById('mpLastRAKOH'); if(lm) lm.textContent=last.text||'';
+      const lt=document.getElementById('mpTimeRAKOH'); if(lt) lt.textContent='Maint.';
+    }
+  }catch(e){}
+};
+
 const INVITE_CODE="TS2026";
 let currentUser = JSON.parse(localStorage.getItem('ts_user')||'null');
 let profile = JSON.parse(localStorage.getItem('ts_profile')||'null') || { bio:"Je crée TS pour apprendre et créer ensemble. 💗\nApprendre • Créer • Partager\n📚 Un projet par semaine\n👇 Mon histoire 👇", city:"Trémuson, Bretagne 🇫🇷 • 💗 Avec RAKOH ❤️", mood:"✨ Créateur de TS - On apprend et on crée ensemble", emoji:"T", cover:"linear-gradient(135deg,#f5273a,#ffb86b,#a78bfa)" };
@@ -574,7 +646,14 @@ window.openEdit=function(){ document.getElementById('editModal').classList.remov
 window.closeEdit=function(){ document.getElementById('editModal').classList.add('hidden'); };
 function renderPickers(){ const er=document.getElementById('emojiRow'); er.innerHTML=''; emojis.forEach(e=>{ const s=document.createElement('div'); s.className='emoji-opt'+(e===selEmoji?' active':''); s.textContent=e; s.onclick=()=>{ selEmoji=e; renderPickers(); }; er.appendChild(s); }); const cr=document.getElementById('colorRow'); cr.innerHTML=''; colors.forEach(c=>{ const d=document.createElement('div'); d.className='color-opt'+(c===selColor?' active':''); d.style.background=c; d.onclick=()=>{ selColor=c; renderPickers(); }; cr.appendChild(d); }); }
 window.saveProfile=function(){ const prenom=document.getElementById('editPrenom').value.trim()||currentUser.prenom; profile={ bio:document.getElementById('editBio').value, city:document.getElementById('editCity').value, mood:document.getElementById('editMood').value, emoji:selEmoji, cover:selColor }; currentUser.prenom=prenom; localStorage.setItem('ts_profile',JSON.stringify(profile)); localStorage.setItem('ts_user',JSON.stringify(currentUser)); updateProfileUI(); closeEdit(); };
-if(db){ const q=query(collection(db,'messages'), orderBy('createdAt','asc')); onSnapshot(q, snap=>{ const box=document.getElementById('messages'); if(!box) return; box.innerHTML=''; snap.forEach(doc=>{ const m=doc.data(); const div=document.createElement('div'); div.className='msg '+((currentUser && m.from===currentUser.prenom)?'me':'other'); div.setAttribute('data-text', m.text||''); div.setAttribute('data-from', m.from||''); div.innerHTML='<b>'+(m.from||'')+'</b><br>'+(m.text||'')+'<div class=\'msgReactions\'></div>'; box.appendChild(div); if(window._attachMsgGestures) window._attachMsgGestures(div); }); box.scrollTop=box.scrollHeight; const lastRakoh=[...snap.docs].reverse().find(d=>{ const mm=d.data(); return mm.from && mm.from.toLowerCase().includes('rakoh'); }); if(lastRakoh){ const lm=document.getElementById('rakohLastMsg'); if(lm) lm.textContent='Dernier message de RAKOH : '+(lastRakoh.data().text||''); } }); }
+if(db){ const q=query(collection(db,'messages'), orderBy('createdAt','asc')); onSnapshot(q, snap=>{ const box=document.getElementById('messages'); if(!box) return; if(snap.empty) return; 
+  // V18 - MERGE : on n'efface plus tout, on n'ajoute que les nouveaux. Ça évite le doublon "je me reçois moi-même".
+  var existing = new Set(); box.querySelectorAll('.msg').forEach(function(el){ var mid=el.getAttribute('data-mid'); if(mid) existing.add(mid); });
+  var added=false;
+  snap.forEach(doc=>{ const m=doc.data(); if(!m.text) return; var mid=m.mid||('old-'+doc.id); if(existing.has(mid)) return; 
+    // Si un message local avec le même texte + même appareil existe déjà, on le remplace par la version Firebase (même mid)
+    const div=document.createElement('div'); var isMe = window._tsIsMe ? window._tsIsMe(m) : ((currentUser && m.from===currentUser.prenom)); div.className='msg '+(isMe?'me':'other'); div.setAttribute('data-text', m.text||''); div.setAttribute('data-from', m.from||''); div.setAttribute('data-mid', mid); div.setAttribute('data-device', m.deviceId||''); var esc2=String(m.text||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); var label = isMe ? (m.from||'') : (m.from||''); div.innerHTML='<b>'+label+'</b><br>'+esc2+'<div class=\'msgReactions\'></div>'; box.appendChild(div); if(window._attachMsgGestures) window._attachMsgGestures(div); added=true; });
+  if(added) box.scrollTop=box.scrollHeight; const lastDoc=snap.docs[snap.docs.length-1]; if(lastDoc){ const lastM=lastDoc.data(); const lm=document.getElementById('mpLastRAKOH'); if(lm) lm.textContent=lastM.text||''; const lt=document.getElementById('mpTimeRAKOH'); if(lt) lt.textContent='Maint.'; const lm2=document.getElementById('rakohLastMsg'); if(lm2) lm2.textContent='Dernier message : '+(lastM.text||''); } }); }
 // Ancien micro supprimé, remplacé par le nouveau micro qui marche en restant appuyé
 </script>
 
@@ -915,11 +994,11 @@ window.addEventListener('load', ()=>{
   if(box && box.children.length===0){
     const help=document.createElement('div');
     help.style.cssText='background:#222;color:#aaa;padding:12px;border-radius:12px;font-size:13px;text-align:center;margin:8px 0';
-    help.innerHTML='👉 <b style="color:white">Gestes MP :</b><br>➡️ Glisse à droite = Répondre<br>👆 Reste appuyé 1s = Réagir ❤️😂🔥<br>⬅️ Glisse à gauche = Copier / Transférer';
+    help.innerHTML=''; help.style.display='none';
     box.appendChild(help);
   }
   // Charge les messages locaux si Firebase ne marche pas
-  try{ const arr=JSON.parse(localStorage.getItem('ts_local_msgs')||'[]'); if(arr.length>0){ const b=document.getElementById('messages'); arr.forEach(m=>{ const d=document.createElement('div'); d.className='msg me'; d.setAttribute('data-text',m.text); d.setAttribute('data-from',m.from); d.innerHTML='<b>'+m.from+'</b><br>'+m.text+'<div class="msgReactions"></div>'; b.appendChild(d); if(window._attachMsgGestures) window._attachMsgGestures(d); }); } }catch(_){}
+  try{ const arr=JSON.parse(localStorage.getItem('ts_local_msgs')||'[]'); if(arr.length>0){ const b=document.getElementById('messages'); var seen=new Set(); b.querySelectorAll('.msg').forEach(function(e){ var mm=e.getAttribute('data-mid'); if(mm) seen.add(mm); }); arr.forEach(m=>{ if(m.mid && seen.has(m.mid)) return; const d=document.createElement('div'); d.className='msg me'; d.setAttribute('data-text',m.text); d.setAttribute('data-from',m.from); if(m.mid) d.setAttribute('data-mid',m.mid); if(m.deviceId) d.setAttribute('data-device',m.deviceId); d.innerHTML='<b>'+m.from+'</b><br>'+m.text+'<div class="msgReactions"></div>'; b.appendChild(d); if(window._attachMsgGestures) window._attachMsgGestures(d); }); } }catch(_){}
 });
 </script>
 
@@ -978,21 +1057,24 @@ function __sendMsgFixed(){
   if(!inp) return;
   var raw=inp.value.trim();
   if(!raw){ inp.focus(); return; }
+  // Anti-double-clic : si tu touches 2 fois très vite, on n'envoie qu'une fois
+  var now=Date.now(); if(window._lastSend && (now-window._lastSend)<600) return; window._lastSend=now;
   var replyTo=window._replyTo||'';
   var fullText=replyTo? '↩️ Réponse à "'+replyTo.slice(0,40)+'": '+raw : raw;
   var fromName='Toi';
   try{ var u=JSON.parse(localStorage.getItem('ts_user')||'null'); if(u && u.prenom) fromName=u.prenom; else { var dn=localStorage.getItem('ts_displayName'); if(dn) fromName=dn; } }catch(e){}
-  // Affiche tout de suite, sans attendre Firebase, sans pare-feu
+  // V18 : un seul ID pour ce message. Le local et Firebase ont le MEME ID, donc pas de doublon.
+  var mid='m-'+Date.now()+'-'+(localStorage.getItem('ts_device_id')||'dev')+'-'+Math.random().toString(36).slice(2,6);
+  var myDev = localStorage.getItem('ts_device_id')||'';
   var box=document.getElementById('messages');
   if(box){
-    // Enlève l'aide Gestes si elle est là
-    var helps=box.querySelectorAll('div');
-    helps.forEach(function(h){ if(h.textContent && h.textContent.includes('Gestes MP')) h.remove(); });
     var nowTs=Date.now();
     var div=document.createElement('div');
     div.className='msg me';
     div.setAttribute('data-text', fullText);
     div.setAttribute('data-from', fromName);
+    div.setAttribute('data-mid', mid);
+    div.setAttribute('data-device', myDev);
     div.setAttribute('data-time', String(nowTs));
     var esc=fullText.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     var _hh=String(new Date(nowTs).getHours()).padStart(2,'0'); var _mm=String(new Date(nowTs).getMinutes()).padStart(2,'0');
@@ -1005,16 +1087,20 @@ function __sendMsgFixed(){
   inp.value='';
   window._replyTo='';
   var rb=document.getElementById('replyBar'); if(rb) rb.style.display='none';
+  // On met à jour Discussions tout de suite, mais on ne sauvegarde en local que si Firebase échoue (sinon doublon local + Firebase)
+  try{ var lm=document.getElementById('mpLastRAKOH'); if(lm) lm.textContent=fullText.slice(0,50); var lt=document.getElementById('mpTimeRAKOH'); if(lt) lt.textContent='Maint.'; }catch(e){}
+  // Envoie VRAIMENT en Firebase avec le même mid + deviceId
   try{
-    var arr=JSON.parse(localStorage.getItem('ts_local_msgs')||'[]');
-    arr.push({text:fullText,from:fromName,at:Date.now()});
-    localStorage.setItem('ts_local_msgs',JSON.stringify(arr));
-    var lm=document.getElementById('mpLastRAKOH'); if(lm) lm.textContent=fullText.slice(0,50);
-    var lt=document.getElementById('mpTimeRAKOH'); if(lt) lt.textContent='Maint.';
-  }catch(e){}
-  // Essaie Firebase en fond, mais ne bloque jamais
-  try{
-    if(window._tsDb && window._tsSendToFirebase) window._tsSendToFirebase(fullText,fromName,replyTo);
+    if(window._tsDb && window._tsSendToFirebase){
+      window._tsSendToFirebase(fullText,fromName,replyTo,mid).then(function(ok){
+        if(!ok){
+          // Firebase a échoué -> on garde en local seulement dans ce cas
+          try{ var arr=JSON.parse(localStorage.getItem('ts_local_msgs')||'[]'); arr.push({text:fullText,from:fromName,at:Date.now(),mid:mid,deviceId:myDev}); localStorage.setItem('ts_local_msgs',JSON.stringify(arr)); }catch(e){}
+        }
+      });
+    } else {
+      try{ var arr2=JSON.parse(localStorage.getItem('ts_local_msgs')||'[]'); arr2.push({text:fullText,from:fromName,at:Date.now(),mid:mid,deviceId:myDev}); localStorage.setItem('ts_local_msgs',JSON.stringify(arr2)); }catch(e){}
+    }
   }catch(e){}
   try{ if(navigator.vibrate) navigator.vibrate(10); }catch(e){}
 }
@@ -1542,7 +1628,248 @@ window.addEventListener('scroll', function(){
   if(window.scrollX !== 0){ window.scrollTo(0, window.scrollY); }
 }, {passive:true});
 </script>
+
+<!-- ⚙️ PARAMÈTRES D'UTILISATION - toutes les explications sont ici, pas sur Accueil ni MP -->
+<div id="usageSettings" style="display:none;position:fixed;inset:0;background:#f6f6f6;z-index:999;overflow-y:auto;padding:14px;padding-bottom:120px">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h2 style="font-size:22px">⚙️ Paramètres d'utilisation</h2>
+    <button onclick="closeUsageSettings()" style="border:0;background:#111;color:white;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer">✕</button>
+  </div>
+  <p style="font-size:13px;color:#666;margin-top:6px">Ici, tu trouves <b>tout ce qu'il faut pour utiliser TS</b>. Sur Accueil et MP, on ne montre que l'essentiel, pour que ce soit propre.</p>
+
+  <div style="background:white;border-radius:16px;padding:14px;margin-top:14px">
+    <h3>🏠 Accueil / Actualités</h3>
+    <p style="font-size:13px;color:#444;margin-top:6px">Tu es sur <b>Accueil</b>, c'est les <b>Actualités</b> qui défilent une par une : une fois un ami, une fois une publicité.<br>Scroll <b>vers le haut</b> pour la suivante.<br>À chaque fois que tu appuies sur <b>Accueil</b>, ça actualise tout seul et ça remet du plus récent au plus ancien.<br>Boutons : <b>Tout / Amis / Publicités</b> pour filtrer, <b>Actualiser</b> pour forcer.</p>
+  </div>
+
+  <div style="background:white;border-radius:16px;padding:14px;margin-top:12px">
+    <h3>💬 MP - Comment utiliser</h3>
+    <p style="font-size:13px;color:#444;margin-top:6px"><b>Envoyer :</b> Écris en bas, touche <b>Envoyer</b>.<br><b>Gestes :</b><br>➡️ Glisse à droite = <b>Répondre</b><br>👆 Reste appuyé 1s = <b>Réagir</b> ❤️😂🔥<br>⬅️ Glisse à gauche = <b>Copier / Transférer</b><br><b>Micro :</b> Reste appuyé sur 🎤 pour parler, relâche pour envoyer.<br><b>Appels :</b> Appelle RAKOH comme FaceTime, en vocal ou vidéo. Ça demande ton micro / caméra.<br><b>Date / Heure :</b> Moins de 5 min = pas d'heure. Après 5 min = heure affichée. Le lendemain = <b>Hier</b>.</p>
+  </div>
+
+  <div style="background:white;border-radius:16px;padding:14px;margin-top:12px">
+    <h3>🔊 Sons MP</h3>
+    <p style="font-size:13px;color:#444;margin-top:6px">3 sons : <b>Appel en cours</b> (Tuuut), <b>Appel rentrant</b> (Tu-Tu-Tu), <b>Nouveau message</b> (Ding-Ding). Touche 🔊 pour couper / remettre.<br>Sur iPhone, touche l'écran 1 fois avant pour que le son marche.</p>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button onclick="toggleMPSound()" style="flex:1;border:0;background:#111;color:white;padding:12px;border-radius:999px;font-weight:800">🔊 Sons ON / OFF</button>
+      <button onclick="testNewMessageSound()" style="border:0;background:#eee;padding:12px;border-radius:999px;font-weight:700">🔔 Tester nouveau message</button>
+      <button onclick="testIncomingCall()" style="border:0;background:#eee;padding:12px;border-radius:999px;font-weight:700">📞 Tester appel entrant</button>
+    </div>
+  </div>
+
+  <div style="background:white;border-radius:16px;padding:14px;margin-top:12px">
+    <h3>🎬 Shorts &amp; Stories</h3>
+    <p style="font-size:13px;color:#444;margin-top:6px"><b>Shorts :</b> Scroll vers le haut, une vidéo après l'autre. Publie la tienne.<br><b>Stories :</b> Toujours dans cet ordre : <b>1. Photo → 2. Musique → 3. Personnalisation</b> (texte, emoji, Boomerang, style).<br>Musique : choisis dans la liste ou colle un lien YouTube / Spotify / TikTok.</p>
+  </div>
+
+  <div style="background:white;border-radius:16px;padding:14px;margin-top:12px">
+    <h3>📱 Écran stable</h3>
+    <p style="font-size:13px;color:#444;margin-top:6px">Écran <b>bloqué</b> : pas de bougeage gauche / droite, pas de zoom au double-clic sur les photos.<br>Si ça bouge encore sur une photo, dis-moi laquelle.<br>Les boutons restent tous cliquables.</p>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button onclick="alert('Écran stable : ON. Double-clic zoom : OFF. Si ça bouge encore, fais une capture et envoie-la.')" style="flex:1;border:0;background:#25D366;color:white;padding:12px;border-radius:999px;font-weight:800">✅ Écran stable : ON</button>
+    </div>
+  </div>
+
+  <div style="background:white;border-radius:16px;padding:14px;margin-top:12px">
+    <h3>💬 MP ne reçoit pas ? Vérifie ici</h3>
+    <p style="font-size:13px;color:#444;margin-top:6px">Si RAKOH envoie mais que tu ne reçois pas :<br>1. Vous devez avoir <b>la même version</b> (V17).<br>2. Vous devez être connectés avec <b>vos propres comptes</b> (Toky sur son téléphone, RAKOH sur le sien). Pas le même compte sur les 2 téléphones.<br>3. Vérifiez que vous avez mis <b>la même clé Firebase</b> dans les 2 fichiers.<br>4. Touchez <b>Vérifier ma connexion MP</b> ci-dessous.</p>
+    <p id="mpDiag" style="font-size:13px;color:#f5273a;margin-top:8px"></p>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button onclick="checkMPConnection()" style="flex:1;border:0;background:#f5273a;color:white;padding:12px;border-radius:999px;font-weight:800">🔍 Vérifier ma connexion MP</button>
+      <button onclick="forceReloadMessages()" style="border:0;background:#111;color:white;padding:12px;border-radius:999px;font-weight:800">🔄 Recharger les messages</button>
+    </div>
+  </div>
+
+  <div style="background:white;border-radius:16px;padding:14px;margin-top:12px">
+    <h3>ℹ️ Infos des modifications</h3>
+    <p style="font-size:13px;color:#444;margin-top:6px"><b>V19 :</b><br>• Boutons : 1 seul rouge à la fois. Quand tu touches MP, seul MP est rouge. Quand tu reviens sur Accueil, seul Accueil est rouge. Les autres redeviennent blancs.<br><br><b>V18 :</b><br>• Chaque écran prend tout l'écran (MP, Profil, Shorts...) - on sort du fil<br>• MP réparé : 1 seul message, pas de doublon, on ne se reçoit plus soi-même. Chaque téléphone a son ID.<br>• Si tu te reçois toi-même : les 2 téléphones ont le même compte. Chacun son compte (Toky / RAKOH) + bouton Changer de compte dans MP.<br><br><b>V17 :</b><br>• Écran stable + pas de zoom double-clic<br>• Textes d'explications déplacés ici (Accueil + MP nettoyés)<br>• MP réparé : les messages partent vraiment en Firebase, les 2 téléphones reçoivent<br>• Discussions : la liste montre le vrai dernier message, pas un faux exemple<br>• Messages : boîte plus grande pour voir le dernier message</p>
+  </div>
+</div>
+
+
+<script>
+// ⚙️ PARAMÈTRES D'UTILISATION
+window.openUsageSettings = function(){
+  var el=document.getElementById('usageSettings'); if(el) el.style.display='block';
+  // Cache les autres pages pour ne pas que ça bouge derrière
+  ['accueil','mp','profil','learn','projetsSection','liveSection','iaSection','amis','actualite','shorts'].forEach(function(id){ var e=document.getElementById(id); if(e) e.style.display='none'; });
+};
+window.closeUsageSettings = function(){
+  var el=document.getElementById('usageSettings'); if(el) el.style.display='none';
+  if(typeof show==='function') show('accueil');
+};
+// Bloque le zoom double-clic SEULEMENT sur les photos/vidéos, pas sur les boutons
+document.addEventListener('dblclick', function(e){
+  if(e.target && (e.target.tagName==='IMG' || e.target.tagName==='VIDEO')){ e.preventDefault(); e.stopPropagation(); }
+}, {passive:false});
+document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, {passive:false});
+// Écran stable : remet à 0 si il part sur le côté, sans bloquer les touches
+window.addEventListener('scroll', function(){ if(window.scrollX!==0) window.scrollTo(0, window.scrollY); }, {passive:true});
+
+// 🔍 DIAGNOSTIC MP
+window.checkMPConnection = function(){
+  var d=document.getElementById('mpDiag'); if(!d) return;
+  var user=null; try{ user=JSON.parse(localStorage.getItem('ts_user')||'null'); }catch(e){}
+  var dbOk = !!window._tsDb;
+  var txt = '';
+  if(!user) txt += '❌ Tu n\'es pas connecté. Connecte-toi avec ton compte.<br>';
+  else txt += '✅ Connecté en tant que : <b>'+(user.prenom||'')+' ('+(user.pseudo||'')+')</b><br>';
+  txt += dbOk ? '✅ Firebase connecté.<br>' : '❌ Firebase PAS connecté. Vérifie ta clé Firebase dans index.html (apiKey).<br>';
+  txt += '📱 Version : V17 - Si RAKOH n\'a pas V17, elle n\'envoie pas au même endroit.<br>';
+  txt += '💡 Astuce : Envoie un message test et regarde si l\'autre téléphone le reçoit en 2 secondes.';
+  d.innerHTML = txt;
+};
+window.forceReloadMessages = function(){
+  // Force le rechargement en rechargeant la page sur MP
+  localStorage.setItem('ts_force_reload','1');
+  location.reload();
+};
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  // Le bouton ⚙️ en haut à droite ouvre Paramètres d'utilisation
+  var gears = document.querySelectorAll('button');
+  gears.forEach(function(b){
+    if(b.textContent && b.textContent.includes('⚙')){
+      b.addEventListener('click', function(){ openUsageSettings(); });
+    }
+  });
+});
+</script>
+
+<script>
+// ===== TS V18 - PLEIN ÉCRAN =====
+// Quand tu rentres dans MP, tu sors du fil d'actualité, MP prend tout l'écran. Pareil pour Profil, Shorts, etc.
+(function(){
+  var _origShowFinal = window.show;
+  var FULLSCREENS = ['mp','profil','shorts','learn','amis','projetsSection','liveSection','iaSection','actualite'];
+  var TITLES = {mp:'💬 MP', profil:'👤 Profil', shorts:'🎬 Shorts', learn:'📚 Apprendre', amis:'👥 Ajout d\'amis', projetsSection:'🎮 Projet', liveSection:'📺 LIVE', iaSection:'🤖 IA', actualite:'📰 Actualité'};
+  function ensureBackBar(el, id){
+    if(!el) return;
+    var old = el.querySelector(':scope > .ts-back-bar');
+    if(old) return;
+    var bar = document.createElement('div');
+    bar.className='ts-back-bar';
+    bar.innerHTML = '<button onclick="goBackToAccueil()" title="Retour Accueil">←</button><b>'+(TITLES[id]||'TS')+'</b><button onclick="openUsageSettings()" title="Paramètres">⚙️</button>';
+    el.insertBefore(bar, el.firstChild);
+  }
+  window.goBackToAccueil = function(){
+    // On sort du plein écran, on retourne au fil d'actualité
+    var hdr = document.querySelector('header'); if(hdr) hdr.style.display='';
+    var bn = document.getElementById('bottomNav'); if(bn) bn.classList.remove('hidden');
+    FULLSCREENS.forEach(function(x){ var e=document.getElementById(x); if(e) e.classList.remove('ts-fullscreen'); });
+    if(_origShowFinal) _origShowFinal('accueil');
+    window.scrollTo(0,0);
+  };
+  window.show = function(id, btn){
+    if(id==='actualite') id='accueil';
+    // Si c'est Accueil : on sort du plein écran, on re-affiche le header + bas
+    if(id==='accueil'){
+      var hdr=document.querySelector('header'); if(hdr) hdr.style.display='';
+      var bn2=document.getElementById('bottomNav'); if(bn2) bn2.classList.remove('hidden');
+      FULLSCREENS.forEach(function(x){ var e=document.getElementById(x); if(e) e.classList.remove('ts-fullscreen'); });
+      if(_origShowFinal) _origShowFinal('accueil', btn);
+      window.scrollTo(0,0);
+      return;
+    }
+    // Sinon : plein écran, on cache le header et le bas, on sort du fil
+    if(FULLSCREENS.indexOf(id)!==-1){
+      var hdr2=document.querySelector('header'); if(hdr2) hdr2.style.display='none';
+      var bn3=document.getElementById('bottomNav'); if(bn3) bn3.classList.add('hidden');
+      if(_origShowFinal) _origShowFinal(id, btn);
+      var el=document.getElementById(id); if(el){ el.classList.add('ts-fullscreen'); ensureBackBar(el, id); el.scrollTop=0; }
+      window.scrollTo(0,0);
+      return;
+    }
+    // Autre écran : laisse l'ancien show faire
+    if(_origShowFinal) _origShowFinal(id, btn);
+  };
+})();
+</script>
+
+
+<script>
+// 👤 COMPTE - V18 : savoir qui tu es, et changer si les 2 téléphones ont le même compte
+function refreshMPAccountBanner(){
+  var name='Toi', pseudo='';
+  try{ var u=JSON.parse(localStorage.getItem('ts_user')||'null'); if(u){ name=u.prenom||'Toi'; pseudo=u.pseudo?('@'+u.pseudo):''; } }catch(e){}
+  var n=document.getElementById('mpMyName'); if(n) n.textContent=name;
+  var p=document.getElementById('mpMyPseudo'); if(p) p.textContent=pseudo;
+}
+window.showMyAccount = function(){
+  refreshMPAccountBanner();
+  var info=document.getElementById('mpAccountInfo'); if(!info) return;
+  var u=null; try{ u=JSON.parse(localStorage.getItem('ts_user')||'null'); }catch(e){}
+  var dev=localStorage.getItem('ts_device_id')||'';
+  if(!u){ info.innerHTML='❌ Tu n\'es pas connecté. Connecte-toi avec ton compte.'; return; }
+  info.innerHTML='✅ Connecté : <b>'+u.prenom+' ('+(u.pseudo||'')+')</b><br>📧 Mail : '+(u.email||'pas de mail')+'<br>📱 Cet appareil : '+dev.slice(0,14)+'...<br><br>✔️ <b>Normal :</b> Toi = Toky sur ton téléphone, RAKOH sur son téléphone.<br>❌ <b>Pas normal :</b> Toky sur les 2 téléphones = tu te reçois toi-même. Dans ce cas, sur le téléphone de RAKOH, touche <b>Changer de compte</b> et connecte-toi en RAKOH.';
+};
+window.switchAccount = function(){
+  if(!confirm('Changer de compte ?\nTu vas te déconnecter et te reconnecter avec le bon compte.\n\nSur ton téléphone : Toky\nSur le téléphone de RAKOH : RAKOH')) return;
+  try{ localStorage.removeItem('ts_user'); localStorage.removeItem('ts_displayName'); }catch(e){}
+  location.reload();
+};
+// Met à jour la bannière à chaque fois qu'on ouvre MP
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(refreshMPAccountBanner, 500); });
+var _origShowForAccount = window.show;
+</script>
+
+
+<script>
+// ===== V19 - 1 SEUL ROUGE =====
+// Avant, chaque bouton devenait rouge mais ne redevenait jamais blanc, parce que le code ne nettoyait que la barre du bas.
+// Maintenant on nettoie les 2 barres à chaque fois.
+window.tsSetActive = function(id){
+  if(!id) return;
+  if(id==='actualite') id='accueil';
+  // Map pour les boutons qui n'ont pas le même nom que l'écran
+  var map = {iaSection:'iaSection', projetsSection:'projetsSection', amis:'amis', learn:'learn'};
+  var target = map[id] || id;
+  // 1. On enlève le rouge de TOUS les boutons du haut et du bas
+  document.querySelectorAll('.topnav button, #bottomNav button').forEach(function(b){ b.classList.remove('active'); });
+  // 2. On met le rouge SEULEMENT sur celui où tu es
+  var found = false;
+  document.querySelectorAll('.topnav button[data-tab="'+target+'"], #bottomNav button[data-tab="'+target+'"]').forEach(function(b){ b.classList.add('active'); found=true; });
+  // Si c'est IA ou Projet, ils n'ont pas de show() direct, on les gère aussi par onclick
+  if(!found){
+    if(target==='iaSection'){
+      var iaBtn=document.querySelector('.topnav button[data-tab="iaSection"]'); if(iaBtn) iaBtn.classList.add('active');
+    }
+    if(target==='projetsSection'){
+      var pBtn=document.querySelector('#bottomNav button[data-tab="projetsSection"]'); if(pBtn) pBtn.classList.add('active');
+    }
+  }
+};
+// On enveloppe show() pour que le rouge suive toujours l'écran, même si on appelle show('mp') sans bouton
+(function(){
+  var _prevShow = window.show;
+  window.show = function(id, btn){
+    var realId = id;
+    if(realId==='actualite') realId='accueil';
+    if(_prevShow) _prevShow(id, btn);
+    // On met le rouge après, pour être sûr que c'est le dernier qui parle
+    setTimeout(function(){ window.tsSetActive(realId); }, 10);
+  };
+  // Sécurité : si tu touches un bouton, il devient rouge tout de suite, et les autres redeviennent blancs
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('.topnav button, #bottomNav button') : null;
+    if(!b) return;
+    var tab = b.getAttribute('data-tab');
+    if(tab) window.tsSetActive(tab);
+  });
+})();
+// Quand on revient à Accueil avec ←, Accueil redevient rouge tout seul
+var _origGoBack = window.goBackToAccueil;
+window.goBackToAccueil = function(){
+  if(_origGoBack) _origGoBack();
+  setTimeout(function(){ window.tsSetActive('accueil'); }, 20);
+};
+// Au démarrage, seul Accueil est rouge
+window.addEventListener('load', function(){ setTimeout(function(){ window.tsSetActive('accueil'); }, 500); });
+</script>
+
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
+
 
 
 </div></body></html>
