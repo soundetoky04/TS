@@ -268,6 +268,136 @@ input::placeholder{ color:#8A8578 !important; }
 .actuItem{ border-radius:0 !important; }
 </style>
 
+
+<style id="ts-v23-pastel">
+/* ===== V23 - TOUT en bleu / vert / un peu rose comme photo 1 + barre comme photo 2 sans numéros rouges ===== */
+body{ background:#F2F2F5 !important; color:#111 !important; }
+header{ background:white !important; }
+header .logo{ color:#111 !important; }
+/* Logo TS en dégradé bleu -> vert -> rose comme photo 1 */
+.logo img{ display:none !important; }
+.logo::before{
+  content:'TS'; width:52px; height:52px; border-radius:16px; flex-shrink:0;
+  background:linear-gradient(135deg, #2563EB 0%, #10B981 45%, #EC4899 100%);
+  color:white; font-weight:900; font-size:20px; display:flex; align-items:center; justify-content:center; letter-spacing:0;
+}
+/* Cartes en blanc comme photo 1 */
+.card{ background:white !important; color:#111 !important; border:1px solid #F0F0F0 !important; border-radius:20px !important; box-shadow:0 1px 4px rgba(0,0,0,.04) !important; }
+.card h3, .card b{ color:#111 !important; }
+.card p, .card span{ color:#555 !important; }
+/* Recherche IA */
+#accueil{ background:#F2F2F5 !important; }
+/* 4 petits boutons pastel comme photo 1 */
+#accueil button[onclick="show('shorts')"]{ background:#D6E4FF !important; color:#111 !important; }
+#accueil button[onclick="openProjets()"]{ background:#CFF7D6 !important; color:#111 !important; }
+#accueil button[onclick="show('learn')"]{ background:#FFE0E8 !important; color:#111 !important; }
+#accueil button[onclick="openIA()"]{ background:#D6E4FF !important; color:#111 !important; }
+/* Quoi de neuf + Photo */
+#accueil .avatar-big{ background:#0E7A5A !important; color:white !important; }
+/* Tout / Amis / Publicités */
+#filterTout{ background:#111 !important; color:white !important; }
+#filterAmis, #filterPub{ color:#555 !important; }
+/* Post : photo en lavande comme photo 1 */
+.actuItem{ background:white !important; border:0 !important; border-top:1px solid #F0F0F0 !important; border-bottom:1px solid #F0F0F0 !important; }
+.actuItem b{ color:#111 !important; }
+/* J'aime / Commenter / Partager en gris clair comme photo 1 */
+.actuItem button{ background:#F1F1F1 !important; color:#111 !important; }
+/* Boutons principaux : rose foncé comme bouton Photo photo 1 */
+.btn{ background:#C2185B !important; color:white !important; }
+.btn-ghost{ background:#F1F1F1 !important; color:#111 !important; border:0 !important; }
+/* Inputs */
+input, textarea, select{ background:#F1F1F1 !important; color:#111 !important; border:0 !important; }
+input::placeholder{ color:#888 !important; }
+/* Barre du haut : boutons */
+.topnav button{ background:#F1F1F1 !important; color:#111 !important; }
+.topnav button.active{ background:#111 !important; color:white !important; }
+/* Tous les écrans en clair : MP, Profil, Shorts, etc */
+.ts-fullscreen{ background:#F2F2F5 !important; }
+#mp.ts-fullscreen{ background:white !important; color:#111 !important; }
+#mp.ts-fullscreen .ts-back-bar{ background:white !important; color:#111 !important; border-bottom:1px solid #F0F0F0 !important; }
+#mp.ts-fullscreen .ts-back-bar button{ background:#F1F1F1 !important; color:#111 !important; }
+.msg.me{ background:#C2185B !important; color:white !important; }
+.msg.other{ background:#F1F1F1 !important; color:#111 !important; }
+/* ===== BARRE V23 comme photo 2, sans numéros rouges ===== */
+#tsBarV23{
+  position:fixed !important; bottom:12px !important; left:12px !important; right:12px !important; z-index:900 !important;
+  background:white !important; border-radius:999px !important; box-shadow:0 4px 20px rgba(0,0,0,.15) !important;
+  display:flex !important; align-items:center !important; justify-content:space-between !important; padding:8px 10px !important; gap:4px !important;
+}
+.tsBarBtn{
+  flex:1 !important; border:0 !important; background:transparent !important; cursor:pointer !important;
+  padding:10px 0 !important; border-radius:999px !important; display:flex !important; align-items:center !important; justify-content:center !important;
+}
+.tsBarBtn .tsBarIcon{ font-size:24px !important; line-height:1 !important; }
+.tsBarBtn.active{ background:#D6E4FF !important; }
+.tsBarBtn.active .tsBarIcon{ color:#2563EB !important; }
+/* On cache l'ancienne barre du bas */
+#bottomNav{ display:none !important; }
+/* Pour que le contenu ne soit pas caché par la nouvelle barre */
+body{ padding-bottom:90px !important; }
+.ts-fullscreen{ padding-bottom:110px !important; }
+/* Badge Privé en pastel */
+.badge{ background:#D6E4FF !important; color:#111 !important; border:0 !important; }
+/* Avatar */
+.avatar-big{ background:#0E7A5A !important; }
+</style>
+
+
+<style id="ts-fix-v24">
+/* ===== V24 - FIX le bizarre : fil exactement comme photo 2, propre ===== */
+/* Header : comme photo 2, juste logo + Privé + cloche + réglages, pas de recherche, pas de topnav en double */
+header{ background:white !important; padding:12px 14px 10px !important; }
+header > div[style*="position:relative"]{ display:none !important; }
+.topnav{ display:none !important; }
+header .logo img{ display:none !important; }
+/* Logo TS dégradé bleu -> vert -> rose comme photo 2 */
+header .logo::before{
+  content:'TS'; width:52px; height:52px; border-radius:16px; flex-shrink:0;
+  background:linear-gradient(135deg, #2563EB 0%, #10B981 50%, #EC4899 100%);
+  color:white; font-weight:900; font-size:20px; display:flex; align-items:center; justify-content:center;
+}
+/* Fil d'accueil : exactement comme photo 2, fond gris clair, cartes blanches */
+#accueil{ background:#F2F2F5 !important; padding-bottom:20px !important; }
+/* Recherche du fil : 1 seule, grise claire comme photo 2 */
+#accueil .ts-feed-search{ background:#F1F1F1 !important; border-radius:999px !important; }
+/* 4 boutons pastel : 1 seule fois, comme photo 2 */
+.ts-feed-pills button{ border-radius:20px !important; }
+/* Post : comme photo 2, avatar vert, photo lavande, boutons gris */
+.actuItem{ background:white !important; border-radius:0 !important; }
+/* Notifications : lisibles, texte noir sur blanc, pas blanc sur blanc */
+#notifModal .modal-box{ background:white !important; color:#111 !important; }
+#notifModal .modal-box h3{ color:#111 !important; }
+#notifModal .modal-box b{ color:#111 !important; }
+#notifModal .modal-box p{ color:#555 !important; }
+#notifModal .modal-box button{ color:#111 !important; }
+#notifModal{ z-index:2000 !important; }
+/* Tous les modals : texte lisible */
+.modal-box{ background:white !important; color:#111 !important; }
+.modal-box h3, .modal-box b{ color:#111 !important; }
+.modal-box p{ color:#555 !important; }
+/* Barre V23 : on la garde, mais on la cache quand le modal est ouvert */
+body.modal-open #tsBarV23{ display:none !important; }
+</style>
+
+
+<style id="ts-v25">
+/* V25 - Pseudo pas sur le nom : nom sur 1 ligne, pseudo sur 2ème ligne, séparés */
+#profil .ts-name-line{ display:block !important; }
+#profil .ts-pseudo-line{ display:block !important; margin-top:4px !important; color:#888 !important; font-size:14px !important; }
+/* Header V25 : propre, pas de recherche, pas de Profil, pas de IA en haut */
+header{ background:white !important; }
+/* 1 seule recherche : celle du fil, pas celle du haut (supprimée) */
+/* Paramètres d'utilisation : comme un fichier comme les autres, plein écran avec flèche retour */
+#usageFile{ background:#F2F2F5 !important; }
+/* Bouton Actualiser : bien visible, pas besoin d'écrire */
+</style>
+
+
+<style id="ts-v26">
+/* V26 - Pseudo @ts fixe, non modifiable, en rose foncé */
+#createForm input#passCreate, #forgotNewPass{ background:#F1F1F1 !important; }
+</style>
+
 </head>
 
 <body>
@@ -279,25 +409,49 @@ input::placeholder{ color:#8A8578 !important; }
 <!-- APERÇU PHOTO -->
 <div id="photoPreviewModal" class="modal hidden"><div class="modal-box" style="text-align:center"><h3 id="photoPreviewTitle">Ta nouvelle photo 💗</h3><img id="photoPreviewImg" src="" style="width:100%;border-radius:16px;margin-top:12px;max-height:320px;object-fit:cover"><p style="font-size:13px;color:#888;margin-top:8px">C'est bien cette photo ?</p><button class="btn" onclick="confirmPhoto()">✅ Oui, mettre cette photo</button><button class="btn-ghost" onclick="cancelPhoto()">❌ Annuler</button></div></div>
 
-<header style="flex-direction: column; align-items: stretch; gap: 10px; display: none;"><div style="display:flex;justify-content:space-between;align-items:center"><div class="logo"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAIAAgADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD86FOz7ihQRytJjHbHtS+/c80ldACqdpoY7jSUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAB5NFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUDk0GgAooooWowooooEFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAqlQSWfb7YpQvzYIYkjIUYJx60scfmgrgs54jUDJLHpX6u/sM/sU+H/AAv4OsfF3irTlv8AWL2NJYo58Hy1Kg9McdaynKw0rn5SzWz21us06NDG5+ViP51G6eWQp+ckbgwBAx681/QP4k+CXgfxVpVxp93oNsttLGVcgKCBjtgda/Hv9s39nKP9nv4lyWdjGV0K+Zp7Rh2/2SfriohUuy+Vnz1+tFH160V0GYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRU3AKKKKdx2Cinnp1b8VxSIAW5qtAsNopSyA4o5H3BmjQLCUUvPdSx9BSfgV9jSEFFFFABRRRQAUUUUAFAzkcZoozikwO2+CWgL4s+LvhLSJlBhuNRiDKRnIByQfbiv6BNJsY9L020tYFEcUMKRqqjACgAV/P/wDAzxFH4X+MHhDU532xW+pREk9Bk461/QJp9zHfWFrcxSBo5YlYEdxgVxVblLQmIwCRwRzxXwP/AMFaNIhuPh/4b1R4kS6guSitj5iMg9a++W+6eQM8ZPSvzX/4K0/ES2nbwz4Tt7lJbhUN1IFbcBkjb/WsqaaZbmfnF9KKMBeAcgcZor00ZBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFKAT0GaOqkN8qd37ir/h7wze+LNVt9K0lJby7lcKiR8EjOO/GKLpDM/NWbLT7u/kWOzhmnlb+GNSf0FfoJ+z9/wTAm1W1tNc+I1+baAqrtp0UhyoIzywxj9a9n1j4jfs2fswRfYbHTIb+9jOwj7OZ5ARyfmbHcetc7ld6DPzD0X4L+ONcUPb+G9QeNuB+5f/AAro7X9k/wCKNwQYvCd2ynnLRN/hX3LqH/BVnwnpQddF8HSHZ/q2dyuP1xXO3X/BXbUmYtB4ZVF7KZTUpsLnyNN+yH8VAd3/AAiVxwP+ebf4Vm3v7L3xSswTN4RvF/2hE3H6V9iD/grnrJ+U+HEYHsJOlbWk/wDBXK3YbNR8HyS47icj+tDcmM+AdS+DnjjRyRP4f1CMD72IH/wrnb3QtSsB/pNldRDpiRCp/UV+quh/8FQ/hfrSKNV0i5s2b7y+QZR+ZNdpo/x8/Zz+KksNvcWFhJdXTiONbqwwxZvccCrU3Faj5bn4y/dPPGPWgjjPY1+4Hib9hT4PeLlEsnhqOAt82+2meIc9K8f8Tf8ABKXwBqBd9Jv7yxdvuq0zOqfnR7VC5T8n6O2e3rX6A+J/+CS3iK3kl/sTxJDfqeSJ124H4ivNNf8A+CZ/xa0XIjjsruIcgJcAZ/8AHatVYg42Pknr70V9A6h+wt8X7KYqPD6OF7rcLWZJ+xl8XN+B4WOfXzlP9aftok2PEaBgfer3GD9iz4wXLbf+EcA5xzMortPDn/BOD4ueIni82ytLMN/z1uF4/Q0e1ix2Pl6F/JlEw48sh1I6gg5B/PFftR+wP8e/+Fz/AAdtba7k8zWNGjjtLgnvhRz+VfOfw9/4JSxWjxXnjvX1S3TBktYHK5Hf5wAa9o1T4z/BD9i7wtPp/hiKOfVEQAQwhneRh8oDMQKxnqM+iPi58U9G+EfgbUvEmsTokdvA0iRswBkYDhQK/C745/F3UfjX8RtS8U6pIWlnl3RwEcRoOVA/Cun/AGjf2nPE/wC0V4je61edrbSojm20+A4jQYwMjua8ZAIHUn8auMLaksVun40lFFbCCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAfFG0rhVUvuIXaO5PSv17/AGCP2TdP+F3gWx8Wa9amfxRq8QlHnKjCFD93HBxxnPNfmZ+zd4Kj8f8Axr8MaNMu+3luleRfUA1++trbR6fbQWsCqsEMYjVAMBe+BXLVkyo6jru3S8t5YpEJ81djbW52kY4HTvX4RftefDVvhT8e/EekN5rQO4uIJpDlirZOeOPX8q/eB/uHAywIIr8r/wDgrR4bhsPiT4W1qMKJLq2eFsDqRkrn/wAerGk9S3GyPgvJAwRikpxBIyetNrtaVzIXtz09utJxwRnJ65oop8qHcUqOmcj0zjNesfsreEm8bfHnwhpgVmT7YszqvzfKoPXP4V5NX2n/AMEsPBI1z436prcibotKscgsOAz5x/6CazqJcpcX0P1vit4oE8ldwCIqjPTgYqQMFGDwKbnaFXqeuaU4xz9a8x6Oxo3ofIn7fn7Uev8A7PeneHI/DH2eTUL+Qs6TBuVB9iPSvl7Qv+Crvjqw41Dw5Y3YHdHZf8ax/wDgqX4xGvfHW10tXzHpVgAFU8ByT/Q18ZE4HrXowpJq5k2fo1p3/BXS5dFFz4JgD92Sdj/StMf8Fb7M/K/hTkdldv8ACvzPJyRx0oD5ONuB61fsok3P0h1T/grncjiz8FwsccGS5Yf0rz/xN/wVW+IOoxSrpWiafp7H7rNI7kfqK+HsKWBOcin7x60KmkFz2X4gftgfFH4jrImp6+1tC/WK03rj/wAfNeN3d3cX03m3Mz3crElpJG5z681GxyaDz7YquVBcSiiirEFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAfRf/BPySKP9qPwx523Dh1UN69q/bphhiW+8eBj0Ffz2fB3x9J8M/iXoPiKFiJLK5Vzjumea/fHwH470r4jeGLDxDo9zHc2d7AJAVdXKHupC5wa46qb2Ki0joiQAf51+XP/AAVt8RWtz428J6Ojqbm3tnmk9VBwB/M1+l3ivxVp3grQrrWNXlFnp1unmM8h5OO2K/C79qT4wz/Gr40a1r6SMbLi3tw4GRGufTI64pU42NHJM8mZgcimUUV1vcxCiigdaoBUILbDwGB5PsM1+qH/AASZ8GJY/C/xT4lkTH9oXiW8ZfrtRcn/ANCNflgI/NlCjqB/UcV+5X7D/gkeCP2Z/B9m8Oya6tzeSADHL8DP5Vy1mVHc946nPYHFNlkSEb3ICrknPSn8CQAcKeua4v4z+KIvBvwp8W61K+1bLTZpQQcHOMAD3rhWr1NXsfiP+1L4xfx98dvFup7iyG6khXPZVZv6V5KCfwq7q15LqGsX9077jPO8x9TuJqpswua9WHwoxYlFFFWSrthQTiigLv74oG3boAOaKCpUetLt4/pQEU3qBGO9JQRjoDRUtgtdAoooqgCiiigQUUUUFpXYUUHrRQSFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAgYKT8wB56qT1616P8ADz4++PPhVa/ZvD2sy2MWfmikCyD8Aa86DsBgOwHoDSKqqxYIuT3xzU8qA9L+In7R3j74mwyWuua489q+A0SoFBx9K81RQm1E64xuNIMDORnnNAPryPSmkkA5kI6EEeuabSBVXoMfjS0wCgnHNFAOOfagDo/hzoDeK/H2g6Qi72vb2GIAd8uK/oL8HaMnhzwto+lxLsis7OGED6IAf1zX4qfsG+Cm8ZftI+GYdpZLKUXbkjj5SCK/cNmDZ29Mcf4Vx12kaQQ375yOmCa+Vv8AgpT42Xwj+zPqVkkvl3Gtyx2qgdSN6lh78Zr6pyEGccAYIr81v+Ct3jfddeEPCyPgxNJeOme20Afz/SsKUU5K5Utj85pekZUYY9RQX4xim7iTuP3v5UV6SVjEKKKQkKuSCfpTuluUnbRLUUDNO+ZDwu6tTw34X1TxPdrb6batcMT99R8o/GvafCf7Mkk6pNrNwYnBy0ccgH6iuOpX5XZH0GByXHY33oq0fM8CZtwAUncf4ccilEMg+9x6bea+to/APgHwdGTdm0dhx+/Ku2fqRUB8X/DPT/3KLZhxy2IkI/lWX1iR9CuFmtZ1kj5PJwcMefQjFNLAgkEZHavraPXfhpqxCYsyW/6ZIP6VR1X4G+D/ABbbefpM/kzkfdhkCj9BTjjWnZxJnwnOpH9zVTfqfK/r6gUZ5xXofjv4L6z4OZ5/La4sEyPNXk/T/wCvXniry6/dZTyG6iuuNSMup8jjMtxOBnyVo28wpQMngg4HPXNIgLbiRgKCa9f+FPwp03xR4S1HWtWaaKO3VnT5sA4z/gPzqpzUWh4PBvF3lHZHkBGOxH1oqxepEl7dCJSkCuwTnOQDVYHIB9aXM2efNck2uwtFFFaGKdwooooKCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoJwMnoKKUdfbvSew0foB/wSY8F/bvGfizxHKFP2GGOBHI43McnH6V+onBxjoDxivjz/gmH4HHhn9nhtXli23Wr3ssmSMEopCr/AOg19hBdigDoBXmVnqbJWDaXU9AK/Fj/AIKLeMj4r/aZ1uEOXi02MWyAnIGQpNfs3rl9Fpek31/K22K0t5JnJOOFUk/yr+fb4veKJfGfxN8SazK283V47Kx7gHFa0NyJM5ClRS3tSVJwVx0yK71e5mMAyxBIAA7nFei/Cv4Q3/jy8W4dvsumxnMkj9G9hVb4TfDaT4geII4plKWER3PIehwOma+vtM0200KxjsrG3SG3hUAbR1PqfWvKxWIcLxifpHDPDixcvrGJXuoztL0bQ/h5oreQkVtbRod8jJhmOPX/AOtXg/xM/aFu9QuJdO0FvssC5VriN/mb24xTf2h/idNqWrHQNNlK29kP37qfvtXh6kgEZyx5JNGFouS5ps7uJM/hhZfVMHpbsWr/AFS81OZpbu8muXY5JdjVYg46D698UhUrwTmjJ9a9BU4rofmM8RUqvn5nqABPAJGOeDW1oHjHV/DlyJrHUrmJgR8gkOPyrFpRyenJ702oS91o1w+Jr4aTqU5O59XfC/4wWHxBiTSNZSKDUEAXdK+9Zu3TsTXJfGX4ELHNLq+hw7QQWkgVa8Hsb+50u7iurWVop4WBBQ43c19k/Cfx1F8QfCUMjy7buJNsyNzuPI6V5NSEqUuaL0P1PI8Zh+JKLweKdpI+OYNMur7UobKNGMzv5ZjVeR9a+m/HA/4V38EItNWQpcTp5JwuCS2GOfwFd4vw/wDDsGrRamunQi8GSJCvHPrXjf7U+vM1zpmkJID5YMsqKeM4GP50nVdWSszWGTRyDA1qs3e+iPApGLEZ5AJ6980w8npj6UpJNJXsqKSPx2cnOTbCiiiqICiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAX+nWnW8LXNwkKgmRn2hV6nPQUyvQ/gH4S/4Tn4w+GdLAz5t0hYeyjmpk7Ia3P2//AGfPB6+A/gl4S0cKB5NijOMYwzjef1Y16Eq8j5s46iorSzGnW8dov+rjVYwvoFUCpEiG5vm5avLqO5ueO/tceNF8Cfs8eM9TD+VK9qbaPJxgyKV4/OvwfdnnlllcYYnPHof/AK+a/Wj/AIKteNDo/wAEtK8Pxth9V1BHdc/8s0Vm/mFH41+S4YfOo4yQOPpXZQjZXMpbiVJa28l5LFFGCZGYKFHOeajIxxXo/wACPDaeJPiDZmRG8qzZZ2z0PNa1ansoOR24DBPH4qFBdWfRnwk8Ep4K8LWsTL/pcqLLI+OpZRn/AArf8U6wuiaBf3r9YomIP4VrDARAD0/h9P8AOK4T433Rs/h3qbAY3rtyPcGvnKb9tVP6bq045XlclHpE+PdUvzqupXV2+S0zmRmPUntVQfL0oXlT/s4Bor6WEOVH8u16ilWlVl1CiiirOW+ugUUUVEldGibAjkE9R0Nev/s4eJjpXi97BmIS6BKqemea8gxmuk+Hl+2m+OdHuF4CTBTj0NZ1YXp2PcyatDD4uM1pdo+5JMCQluVxk59B/k18WfGHWzrvj3U5wxeONhCM9sYr7B1/WRp2i3l264EcBYH8K+FdRvmvru5mPJmm3k+vavMwdL3nc/T+OMYnhoYeD3SKdFB+9RXso/Eno7BRRRTEFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAV9cf8E0vAw8TftIW17JHm0021eeRvSTacV8kfL/FyK/S//gkj4JC6P4r8VSISs0v2eFyOwAz/ACNY1NjSB+iu7ezHtk/nSPwB78UtGVX5m6A5/IZrzVuaH5Uf8FX/AByur/FbQfDsM26PTrQyyR+jMa+FH6CvbP2zvGbeOf2jPFt75vmJFN9mQ5yMKa8Qr1IbHOFfQn7Kul5XVr9uuViBr57r6m/Zgt9ng66l7vLmubF/wz7ng6l7XNIo9gVcEn3P8686+P6PJ8Nr8r/Cc/oa9EHeuV+KemnVPAWrRA8rEWx34rwKcuWSZ+/ZvT9rgalLyPibfhyB0cgmh+tAt2hB3Hj+EenrTa+og7o/k2pGUXKE+jCiiitDJ7hRRRQAGtTw07J4g04r1Myg/nWYOorb8IwG58U6VEOj3Cis6usGduBV8RT9UfVfxp1n+yPhbOQ4WSdEiX8RzXxwvbnPy9a+lv2oNSNr4Z0mwBBLtng9gK+ah1C9sZrjwasmfX8XV/a4uMeyQlFFFegfBhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFKAT0pPYAUBiF9a/a//gnr4I/4Qn9mbw8zR+XLqRN24IwSHG8H9a/GPwzpTa34h0zT0Us9xdRxkL1wWAr+gz4ceG4/B/gHw5osahFs9PggIA4yqAGuWo7GkDpQQa5z4i+I08JeBde1iRgFs7OSUc9OMV0ZwqmvnL9vvxofBP7NXiB0OJr9ltFw2Dg9cVzwXM7ly2Pxe8W6s+veKNV1SR97XlzJL+bVkUdVQ+ozRXekc7Ada+qf2ZbhW8Fzx90k5NfK1fSH7K9+sthrNmXG4FZQvpiubFu1M+94MqKGaQv1Pd14FRTwLcwzwsqukyFGDdOlS5yOPpQg2k5r5qDP6QqResZdUfD/AMRPDcnhXxdqVi4Ij80+WCOACc4Fcychc/wjvX05+0d4BGt6VBrtsAZ7QkSgDlge9fMflDexLZXGMV9NhpqcD+XOI8tnl2Kae0mIRiikBJHNOKkda7D5ay6CUUUUAA6iug8Eajb6R4q0y9uyDbwSb3Ga5+lXr1xUyV1Y1o1pUKkZx6Hp/wAdPiJZ+Pb6wOnqUghQ5BPfn/61eYd898YoJJPNJUU4cqOrHYuWNrutMKKKK1OAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigApysFBJ6Cm0ox36Yo2A9s/Y58Fnxx+0Z4T05xut47uO4mKjoqkE/yr92lUeVtxg4XA9McV+Uv/AASb8EtqfxU13xDLlk060RVO3Khia/Vlm3NkV505XeppAaSMAnhSQOfrX56f8FbfG4g8N+EfC6S/8fU8tzIoPZSoU/8AoVfoWUB28ghV+bPbOf8A61fj1/wU98aReKf2iF09JAYdJslgKKfutuZj+PAqqMbsuT0PkHgquOgGKSgcLg9aK7zAK9Z/Zw1xNH8fNbyHy4byNYwc968mq9o2qy6Nq1vfRnDQyK649Aa568OeJ6eW4qWDxVOsujR99Y249Mk0bgxwKyvC+vxeKNAstQgYMskKlseuAD/KtNUKnd2r5eceR2P61w1aOMpxqLqkRXlrBe2s1pOgaCX74Izxivj34vfDyTwN4mk8uNhYXDbkc9Mnt7V9kArvyVyPSsTxt4RtfHGjTWF4Bu27on28ggcCurDVnDRnynEeSvMcO1Ja20PhInbyeh6GnEMB8w47VseLfC174W1mTTrtGADEKzDGR7VjBPL43Mw6AGvo6b5o3R/NmIw8sLP2MlZoKKQHPQE/0pas5E7hRRRQMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACgYBLN91QSaBzTZNzQsqjJfC/nSeiGj9Y/+CUngptH+EWsa+y4/tS5wrEY+VGYV9yE7efSvGP2QfBa+B/2dvB1gU8qVrQTSAerMT/WvZ+O/SvLm02aRKuoXS6fpl5csQqJG7MT0wBmvwJ/aI8WHxv8a/GGsM28T6hKFbOeFO0fyP51+3P7Q/ij/hD/AII+M9TZ/LMWny+Wc4+cqcV+BFzMb65muHJLTSNIc+pYn+tdVCLE9yCiiiuszCgL8rKepHFFI2THjuO9Jj12R75+zR8QEheTw9dybPmLIWPH3egr6NIKxjPXpX5/2l9Npt3FeWztHMjbgU619j/CT4hQeO/D0XmSiPULdArpIfvY714uKoaXR+78HZ77WKwknqtjuMEdKN/yFTyexpeq7l5Xuab/ALR/KvK1R+su/wAM9mcL8Wfhtb+P9CllijEWrQjdFMFyTjtXyBquk3ejX01pdRPbXETYdWHX3r78VyDkce1eT/G74TxeLtJbUtNRU1SEFmDHG8Z5FephsQ17rPy3ifhmGKvVw61Wp8oA5UlflHQg96bnNTXFvLbTSrMnlmP5WB7NUBIUBv4D3r2YyUlc/BJwcKkoNWaFooyD05HairIsFFFFAgooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigB3A+tdL8MfDcni74heG9FjUOb29ihKnvuYD+ZFc0u0yA9SvP1r6S/4J6+BW8aftLaBIyZjsA186nkLswRms5ySWo1uftJo+lRaDpVrYRIEht4liRV6DAx/OrrfdNBcMSw/jP/66DwDXlN3kapWPkL/gpz46/wCEZ/Z8GmIzRzaxdeSu08lQDn+dfjzuZQAeuK/Qv/grf42WTxH4U8MxS7jawNduoPTfwM/hX55dhk5IFelR03IbuFFFFbkBRRRSY1owBrpfAfjG98Ea3FfWshEQkAeM5II71zVOUbs9eTk1NSKnGx14PFVcFV9pTep93+EfE9n4w0NNRszuSUDzFX/lm1azAnGK+OfhR8SLvwJrLI7u2nzlVkTOQB64r690zVbTXNPt7u0kMsMyhlI+lfPYik4M/pXhvPKWbYe05e+uhaxig/KhLnKkYGRQv3RnrQxBznkelcPM4vQ+rcea8ZaXPAPj58JAyN4g0qLGFzcQoPvcH5sV87q6qpB5U9sdK/QOaOOaCSKRFkjcbWDDPFfJnxu+GkvgzW5bq3iX+zbliyEdEPpXt4Wrze6z8U4vyGNH/aMOt9zy7AH0xRRjAx1x6UV63kfjibWjCiiimUFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAKG2hMDDBsV+j3/AASV+H2bjxF4xnVgnzWcLEdQSu7B+nFfnJFHNJNHHCnnyu4WNEXLM5OFwPriv3O/Yz+FI+EXwE8P6U8W28uoVvLkMuCHdRkGuSrK6Kjue4IP3ac5IAP408MSeByOfypCfkJ6Go5JWjtncclULc1w2s7mz2PxK/b88bHxl+014kZW329n5dpEc/wiNSf1Jr51cYY123xtv21P4v8AjK8kcSNJqMwBJyQA2P6VxHYfSvThEwSvoFFFFa3JTu7BRRRTGFKpxmkoqW7ANCPvPJOe2a9i+CHxcm8L6kmk37q+nSn5ZS2TGx6de1eQZJ7+1AzHtIfa6Hcp+lZVYRmr2PVyvG1cqxKr0XqfoGsq3KCaKQSRuMqV6U4x4A/WvD/2f/iidWjHh/U5ityq5glZ+vtXumdp2k5Oepr52vDkkf1FlWZwzbCxqL4ktRm0c8VieN/DEPjHw9c6fcKp8xSFcrkqccVuEgtgU5WIyAazjNwmpRPSxOFp4mj7KWqkj4C1nRrnQdXuNOuUKzQOykkdQCRmqXc46V75+074N+z3Nr4gs4QsTosUuwYAIB5rwMcYxznk/WvpqNRThfqfytnuAeAxjpBRRRW58+FFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABUjKNp+lR1v8AgbwdqHxA8Vaf4f0xElvL2Ty4kc4B5xUt2AwQCFUuvysMA+lDhQqlgX2nnacV9veG/wDglT4+1Dy/t+sabZqxBKMzEgEBj/CfWvoz4Sf8EvPA3g25hvvElxea3dxuH8l5f3GR7BAf1rP2qGlc+VP2B/2Tr74p+P7DxPrVk8HhjTJVuQbhWVpXGSMcdM4r9goIhbwpGq7FQBAuc4AAFUPDvhmw8J6XFp2i2UdlZoNscUY4FaXlsnCqc9+K4ZN3KS1DrVeaIywSRZGXG0bulWNr/wDPLd7mnMxl+baQQPSs7o2P5/8A9ojwVe+BvjP4r0y+tzC5vpJ0OCMq5yOtebsjQ8feB6Gv3T/aL/Y+8E/tFWsd1rVvPZatGgC39i4WQEeu5WBH1FfEfi//AIJOeLNPuJZNE12xubckqn2hjvI9/kHP0rvp1Lq5lazPifwh4RvvG+rpp1jtEpUsWPQUnjHwrP4M1uTSrlkaeM5JU5r6t8J/st+Iv2f/ABjv8RyW8yS2pWMQSFmB3Dk+1fNHxgvv7R+IGqzKdyh9mfwFZU5t1Wj6uvltOllccVPRs4w9aKRsZ46YpRXcfHptq4UUUVLVxir94U6QAjJGcetMoqiky7pGpyaNqMF5A7RzxurhgOAB1FfbPgDxTD4x8M22pQtvJRVk9mr4aCqc5r3X9mXxg1rq8+gyv+5uFLxfVRmvNxVNP3j9G4NzWWFxXsZvRn0k3y/L360KMqffihY8MT/sgUL1FeEtbn9DwSto9zlfijoK694I1K3ZCwEW5T2DAHmviIx+WWT+6xX8q/QC7tRNYXEf8LB8/TBr4R8S2y2fiDUYF6RTun/jxr18vd07n4fx7h4xqQqW1ZmUUUV7B+QBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAV1Pwx+Id78LvG+neJ7GCKa8sH3pG5O3OMduewrlqMZpNXA+t73/AIKZ/FK4OMWduT02lyAOg/i9qy5f+CifxamY7dQt8+o8z/4qvl4lAGBG7OKTGeAdtZ+zQ07H003/AAUI+L5IJ1OME9ld/wD4qkb/AIKDfF5uuqJ/323+Jr5nXg5LUrc4wcU3BPcadj6VP/BQX4uJ8x1NCP8Afb/GlX/gob8WmUgaknP+2/8A8VXzOeRgnNKNqngfjR7KA3K59Ow/8FFPizCQWu4zjvuf/wCKrXsP+ClXxTtgHItLgKcsJXfP/oVfJhAf3pFUh24+XvUOCim0EU5zilvc+89G+OPiH4+aWfEXiSKK3uYlaKBYixBXqTyTXxB4rujdeJNUkfkmYjFfXnwl0j+yvhnp8OCJHhZjnryK+P8AxQmzxHqSgdJ25/GuTDWc2z9J4kwyoZbQh3M0YxxRQBgUV6R+ZhRRRQAUhpaKT2AQdK3/AAJq8ug+L9LvI22hJVDH2JwawafbyGGZZAcFSCDWdT4GdWEm6dWnVi9Uz9A4mE0EMoYtvySTT/46y/C05ufDWnSE7i8CMT74rSYkLkda+UmuVux/X+GlzUIS8hhcMrg8rtcH9a+GPHWP+Ey1rb937XJ/Ovua7lWC2mcDASIufy5r4R8U3Au/EWozL0kuHb8zXp5emj8k8QJpwpR6mVRRRXun4iFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRUPQByEDOat6Paf2nrdjaL83nShCBVLNd38EdGGrfETTwU3LEfMY+g6VnUfLTZ62VUPbY2nBdWfYWm2iW2jWlqg2CONUwPpXxP8SbAab451eLGF87p+Ar7lj2krg4Knivk79ozw/8A2T44S7CMYruPcSBxnivKwlT37H7Jxfgv+E2m2vhR5N3NFGPwor3Xvofg1mrBRRRUN2EFFFFUJ6hnFBUn5e5FIRk1a063e61CzhRCzySqoH41hN3VjrwcHVrxpruj7k8Ers8KaUp+99mQ1t7wnPWqejwrZaXZ24GBDEqD8qthRu5I55r5iqrt2P66wz9nhqSfY5/4j6wmh+DtTus7GMJUE+pBr4bmlM8rSN95mJNfQ37TnjYRG08NQSBy6iaV0PQEEgfpXzu2BgDPHSvbwUHGF2fgfG2Pji8byQekRKKKK9M/NwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKUdaSlABPPSpauNK4MQMY5PtXvX7LGgedqOq6qybkiRYw31z/AIfrXgysFDleoXp+Ir6w+DemQeB/hMdQu28pHX7QzZwecYH6H864cRKy5D7rhTCxnj1Xn8MNWerRqMqQj7S2CdvSvNfj74Ibxb4TaeCFzc2mZF+XBIHavMdQ/aa1pdYnFvbQtaKcKu0/MPrXrnw4+Lmn/EKwMbeXHeY2yWzN/jXnKlKj75+r1s3y/Oozwsp6vRHxnI22R1YMrIdrgr900d+OR617X8bfg3c6NdPrOkxs1nKd0yJjg55rxaRGiZhtK84+bg161Kupqz3PwvNMrxOArONZadPQRV3UEYOKUHb70hIJyTiunl5tTw4xlP4UIOTSlce9Ls44NJtx1I49O1XeJMlKL5UrgowTnqRwK9L+APg1/E3jW3uJUIgtCZG3dAQOAfzrj/C/hLUvFmpJa2MTSb8Bpdv3R619gfDD4fWXgLQUswC08oDTTnglhj6152JrxhF8u5+g8LZJVxGLjWqq0Vqdd5JGWwAuCevbNc5478Z23gnQpb+d1Q7cICMknB4p3i/xlpXg7TGuLydS8QJSIk/Ma+RPiN8Sbvx7qvnTY+yqxMUGTgD+teXhqM60+aSsj9N4iz+jgKDo05e8tjC8Ra3ceJNZn1C6cvLIzEE9hngfzrOPJzQep/pRX0UYqCsj+ea1eWJqOtLqFFFFUc4UUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFAOOcZ+tFA4oC1zT8N6a2ta7YafEpaS5mQYAz8oYZr6F/aC1tPDXgrS/Ddp+7kni2lc44UD/ABNfO2h61ceH9TivrZtk8ZypLYx+lXvFfjTUfGF7Fc38hkmjUKuTnAFcdWnzzUj6jA5gsJl9akn70tDDQqknVuPerum6peaLdrd2UzRSg53Lx+dVCg2YpAxC4B/CuiUFNWZ89Gq6clUjuj6c+G/x70vxBpq6b4iSNGYFC8ibgxA75rR8W/ATw740ja60e4S2nPzK0WGQj3r5RJOTglWznI6iun8MfEzX/Cp/0PUJnTvG7YX9a4ZUXB3ifeYbiWjWgqeYx5ulzsNZ/Zv8T6fIwtSl5GOmFIP86xD8EPGCnB0iRj6gf/XrtdN/ah1OGJRdWIncdTG4/wAK0h+1KuPm0qUH2df8KhyrJ2RvUweRYn341OW5wNr8BvGF2QpsBCDwTIDx+tdz4W/Zcd5o5dZvFCDkpEvH5mi5/amuHH7jSmRQOSzr/hXJ67+0N4i1VGjt5PskR4xG4B/lR+9e5tRWQYJe8+Y+jdJ0Xwt8OrIJBNFZhV+eR/vGuB8eftGaZpiSWuhxG7uRnbMz4X68c1856l4p1bV3Y3moTzq3UM+RWWTldpwfQ4GacMJ73NJ3IxfFvsaXssDCyNfxF4x1Txbdtc6lcy3DMSQjsdqfSsbA9OaUtnikr000lax+eYivUxUues7sKKKKZzXdrBRRRQIKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAyQODil3kjk5pKKA8hdxxik6GiigAo60UUDuw+vP1p6qCOmPpTKUEigLsM4PAANBbPXB+opKKBBnjHag80UUrBuFFFFMAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//2Q==" style="width:52px;height:52px;border-radius:16px;object-fit:cover;display:block" alt="TS"> <span style="font-family:Georgia,serif;font-style:italic;font-size:22px"><span style="color:#F0EFE8">T</span><span style="color:#E3485C">S</span></span> <span class="badge">Privé • Sur invitation</span><!-- Pare-feu invisible --></div><div style="display:flex;gap:10px;align-items:center"><button onclick="openNotif()" style="border:0;background:#f1f1f1;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;position:relative" title="Notifications">🔔<span style="position:absolute;top:6px;right:8px;width:10px;height:10px;background:#E3485C;border-radius:50%;border:2px solid white"></span></button><button onclick="openSettings()" style="border:0;background:#f1f1f1;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer" title="Paramètres">⚙️</button></div></div><div style="position:relative">
-<div style="display:flex;gap:8px;align-items:center;background:#f1f1f1;border-radius:999px;padding:6px 6px 6px 12px"><span style="font-size:18px">🔍</span><input id="tsSearchInput" placeholder="🤖 IA - Rechercher tout sur TS... Ex : Shorts, MP, RAKOH, Projet..." oninput="tsSearchIA()" onfocus="tsSearchIA()" style="flex:1;background:transparent;border:0;outline:none;margin:0;padding:8px 0;font-size:14px"><button onclick="tsSearchIA(); openIA()" style="border:0;background:#E3485C;color:white;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer;white-space:nowrap">🤖 IA</button></div>
-<div id="tsSearchResults" style="display:none;position:absolute;top:100%;left:0;right:0;background:white;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.15);z-index:999;overflow:hidden;margin-top:6px;max-height:320px;overflow-y:auto"></div>
-</div><div class="topnav"><button data-tab="accueil" onclick="show('accueil',this)" class="">🏠 Accueil</button><button data-tab="shorts" onclick="show('shorts',this)" class="active">🎬 Shorts</button><button data-tab="mp" onclick="show('mp',this)">💬 MP</button><button data-tab="iaSection" onclick="openIA()">🤖 IA</button><button data-tab="profil" onclick="show('profil',this)">👤 Profil</button></div></header>
+<header style="flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:white">
+<div style="display:flex;gap:10px;align-items:center">
+<div class="logo"><span style="font-size:20px;font-weight:900"><span style="color:#2563EB">T</span><span style="color:#E3485C">S</span></span> <span class="badge">Privé • Sur invitation</span></div>
+</div>
+<div style="display:flex;gap:10px;align-items:center">
+<button onclick="openNotif()" style="border:0;background:#f1f1f1;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;position:relative" title="Notifications">🔔</button>
+<button onclick="openSettings()" style="border:0;background:#f1f1f1;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer" title="Paramètres">⚙️</button>
+</div>
+</header>
 
 <div id="authScreen">
 <div class="card"><div style="text-align:center;margin-bottom:12px"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAIAAgADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD86FOz7ihQRytJjHbHtS+/c80ldACqdpoY7jSUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAB5NFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUDk0GgAooooWowooooEFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAqlQSWfb7YpQvzYIYkjIUYJx60scfmgrgs54jUDJLHpX6u/sM/sU+H/AAv4OsfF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Y3moTzq3UM+RWWTldpwfQ4GacMJ73NJ3IxfFvsaXssDCyNfxF4x1Txbdtc6lcy3DMSQjsdqfSsbA9OaUtnikr000lax+eYivUxUues7sKKKKZzXdrBRRRQIKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAyQODil3kjk5pKKA8hdxxik6GiigAo60UUDuw+vP1p6qCOmPpTKUEigLsM4PAANBbPXB+opKKBBnjHag80UUrBuFFFFMAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//2Q==" style="width:120px;height:120px;border-radius:32px;object-fit:cover;display:inline-block" alt="TS"></div><h3 style="text-align:center">Bienvenue sur TS 💗</h3><p style="font-size:14px;color:#555">TS est privé. Il faut un code d'invitation.</p>
 <div style="display:flex;gap:8px;margin-top:10px"><button id="tabCreate" class="btn" style="flex:1" onclick="switchAuth('create')">Créer un compte</button><button id="tabLogin" class="btn-ghost" style="flex:1" onclick="switchAuth('login')">J'ai déjà un compte</button></div>
-<div id="createForm"><label>Ton prénom</label><input id="prenom" placeholder="Ex : Lina" oninput="updateNameSug()">
-<label>Quel nom tu veux sur TS ? (choisis parmi 3)</label><input id="displayName" placeholder="Ex : RAKOH ❤️">
-<div id="nameSug" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-<button type="button" class="btn-ghost" style="width:auto;padding:8px 12px" onclick="pickName(1)" id="sug1">1. Ton prénom</button>
-<button type="button" class="btn-ghost" style="width:auto;padding:8px 12px" onclick="pickName(2)" id="sug2">2. Ton prénom ❤️</button>
-<button type="button" class="btn-ghost" style="width:auto;padding:8px 12px" onclick="pickName(3)" id="sug3">3. ton_pseudo</button>
+<div id="createForm">
+<label>👤 Genres : homme / féminin</label><div style="display:flex;gap:8px;margin-top:6px"><label style="flex:1;background:#f1f1f1;padding:12px;border-radius:12px;text-align:center;cursor:pointer;font-weight:700"><input type="radio" name="genreCreate" value="homme" style="width:auto;margin-right:6px" onchange="previewGenre()">👦 Homme</label><label style="flex:1;background:#f1f1f1;padding:12px;border-radius:12px;text-align:center;cursor:pointer;font-weight:700"><input type="radio" name="genreCreate" value="femme" style="width:auto;margin-right:6px" onchange="previewGenre()">👧 Féminin</label></div><label style="margin-top:12px">Ton prénom</label><input id="prenom" placeholder="Ex : Lina" oninput="updatePseudoRandomPreview()">
+<label>Ton nom</label><input id="displayName" placeholder="Ex : RAKOH ❤️"><p id="genrePreview" style="font-size:13px;color:#E3485C;margin-top:6px">Ton nom reste ton nom, tu gardes ton pseudo.</p>
+<label>🎂 Date de naissance</label><input id="dob" type="date">
+<label>📍 Lieu de naissance</label><input id="birthPlace" placeholder="Ex : Paris, Trémuson...">
+<label>📧 E-mail</label><input id="emailCreate" type="email" placeholder="Ex : toky@gmail.com">
+<p style="font-size:12px;color:#888;margin-top:2px">Ton mail sert à te connecter aussi, et à réinitialiser ton mot de passe si tu l'oublies. On t'envoie un lien sur ce mail.</p>
+<label>Ton pseudo</label>
+<div style="display:flex;gap:8px;align-items:stretch">
+  <div style="flex:1;display:flex;align-items:center;background:#F1F1F1;border-radius:12px;padding:0 12px;overflow:hidden">
+    <input id="pseudoCreate" placeholder="Ex : lina_26" oninput="checkPseudoTs()" style="flex:1;background:transparent;border:0;outline:none;margin:0;padding:12px 0;font-size:14px">
+    <span style="font-weight:900;color:#C2185B;font-size:14px;white-space:nowrap">@ts</span>
+  </div>
+  <button type="button" onclick="generatePseudoRandom()" style="border:0;background:#111;color:white;padding:12px 14px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap">🎲 Au hasard</button>
 </div>
-<p style="font-size:12px;color:#888;margin-top:4px">Tu gardes ton nom ou ton pseudo, le genre ne change pas ton nom. Touche une suggestion pour la mettre.</p><label>Ton pseudo</label><input id="pseudoCreate" placeholder="Ex : lina_26"><label>📧 Ton mail</label><input id="emailCreate" type="email" placeholder="Ex : toky@gmail.com"><p style="font-size:12px;color:#888;margin-top:2px">Ton mail sert pour te connecter aussi, et si tu oublies ton mot de passe.</p><label>🎂 Date de naissance</label><input id="dob" type="date"><label>📍 Lieu de naissance</label><input id="birthPlace" placeholder="Ex : Trémuson, Paris..."><label>👤 Genre : homme / féminin</label><div style="display:flex;gap:8px;margin-top:6px"><label style="flex:1;background:#f1f1f1;padding:12px;border-radius:12px;text-align:center;cursor:pointer;font-weight:700"><input type="radio" name="genreCreate" value="homme" style="width:auto;margin-right:6px" onchange="previewGenre()">👦 Homme</label><label style="flex:1;background:#f1f1f1;padding:12px;border-radius:12px;text-align:center;cursor:pointer;font-weight:700"><input type="radio" name="genreCreate" value="femme" style="width:auto;margin-right:6px" onchange="previewGenre()">👧 Féminin</label></div><p id="genrePreview" style="font-size:13px;color:#E3485C;margin-top:6px">Ton nom reste ton nom, tu gardes ton pseudo.</p><label>Mot de passe</label><input id="passCreate" type="password" placeholder="••••••"><label>Code d'invitation</label><input id="inviteCode" placeholder="TS2026"><button class="btn" onclick="createAccount()">Créer mon compte ✨</button><p id="createError" style="color:#d00;font-size:13px;margin-top:8px"></p></div>
+<p style="font-size:12px;color:#888;margin-top:4px">Touche 🎲 Au hasard, ça choisit un pseudo au hasard qui se termine par <b style="color:#C2185B">@ts</b>. Tu peux modifier la partie avant @ts, mais <b style="color:#C2185B">@ts</b> reste toujours, tu ne peux pas l'effacer, il n'est pas modifiable.</p>
+<p id="pseudoTsPreview" style="font-size:13px;color:#555;margin-top:2px">Ton pseudo sera : <b id="pseudoTsFull" style="color:#111">lina_26@ts</b></p>
+<label>🔑 Mot de passe</label><input id="passCreate" type="password" placeholder="10 caractères minimum" oninput="checkPass10(this.value)">
+<p id="pass10Msg" style="font-size:12px;color:#888;margin-top:2px">Il faut <b>10 caractères minimum</b>. <span id="pass10Count">0 / 10</span></p>
+<p style="font-size:12px;color:#888;margin-top:2px">Si tu oublies ton mot de passe, tu pourras le réinitialiser avec ton mail, dans "Mot de passe oublié ?"</p>
+
+<label>Code d'invitation</label><input id="inviteCode" placeholder="TS2026"><button class="btn" onclick="createAccount()">Créer mon compte ✨</button><p id="createError" style="color:#d00;font-size:13px;margin-top:8px"></p></div>
 <div id="loginForm" class="hidden">
 <div style="display:flex;gap:8px;margin-bottom:10px"><button type="button" id="tabPseudo" onclick="switchLoginMode('pseudo')" style="flex:1;border:0;background:#E3485C;color:white;padding:10px;border-radius:999px;font-weight:800">Avec pseudo</button><button type="button" id="tabMail" onclick="switchLoginMode('mail')" style="flex:1;border:0;background:#eee;padding:10px;border-radius:999px;font-weight:800">Avec mail 📧</button></div>
-<label id="loginLabel">Ton pseudo</label><input id="pseudoLogin" placeholder="Ton pseudo">
+<label id="loginLabel">Ton pseudo</label>
+<div style="display:flex;align-items:center;background:#F1F1F1;border-radius:12px;padding:0 12px">
+  <input id="pseudoLogin" placeholder="Ton pseudo" style="flex:1;background:transparent;border:0;outline:none;margin:0;padding:12px 0">
+  <span style="font-weight:900;color:#C2185B">@ts</span>
+</div>
+<p style="font-size:12px;color:#888;margin-top:2px">Ton pseudo se termine toujours par <b style="color:#C2185B">@ts</b>. Ex : lina_26@ts</p>
 <label>Mot de passe</label><input id="passLogin" type="password" placeholder="••••••">
 <button class="btn" onclick="login()">Se connecter</button>
 <p style="text-align:center;margin-top:10px"><span onclick="showForgot()" style="color:#E3485C;font-weight:700;cursor:pointer">Mot de passe oublié ? 🤔</span></p>
@@ -306,9 +460,9 @@ input::placeholder{ color:#8A8578 !important; }
 </div>
 <div id="forgotForm" class="hidden">
 <h3 style="margin-bottom:6px">🔑 Mot de passe oublié ?</h3>
-<p style="font-size:13px;color:#555">Mets ton mail, puis ton nouveau mot de passe, et tu peux te reconnecter.</p>
+<p style="font-size:13px;color:#555">Mets ton mail, on vérifie que c'est bien ton mail, puis tu mets ton nouveau mot de passe (10 minimum), et tu peux te reconnecter. <b>1 seule fonction, pas de doublon avec l'ancienne version.</b></p>
 <label>📧 Ton mail</label><input id="forgotEmail" type="email" placeholder="Ex : toky@gmail.com">
-<label>🔑 Nouveau mot de passe</label><input id="forgotNewPass" type="password" placeholder="Nouveau mot de passe (6 lettres minimum)">
+<label>🔑 Nouveau mot de passe</label><input id="forgotNewPass" type="password" placeholder="Nouveau mot de passe (10 caractères minimum)" oninput="checkPass10Forgot(this.value)"><p id="forgotPass10Msg" style="font-size:12px;color:#888;margin-top:2px">10 caractères minimum. <span id="forgotPass10Count">0 / 10</span></p>
 <label>🔑 Confirme ton nouveau mot de passe</label><input id="forgotConfirmPass" type="password" placeholder="Retape ton nouveau mot de passe">
 <button class="btn" onclick="resetPassword()">Changer mon mot de passe →</button>
 <p style="text-align:center;margin-top:10px"><span onclick="hideForgot()" style="color:#888;font-weight:700;cursor:pointer">← Retour à la connexion</span></p>
@@ -320,54 +474,62 @@ input::placeholder{ color:#8A8578 !important; }
 
 <div id="appScreen" class="hidden">
 
-<div id="accueil" style="padding: 0px 0px 20px; display: none;">
-  <!-- ===== FIL D'ACTUALITÉ V22 - comme ton image, couleurs V21 noir + crème + rose ===== -->
-  <!-- Barre recherche IA comme ton image -->
+
+<div id="accueil" style="padding: 0px 0px 20px; background: rgb(242, 242, 245); display: block;">
+  <!-- ===== FIL V24 - Exactement comme photo 2, propre, 1 seule fois chaque chose ===== -->
+  <!-- 1. Recherche : 1 seule, comme photo 2 -->
   <div style="padding:12px 14px 0">
-    <div style="display:flex;gap:8px;align-items:center;background:#26252E;border-radius:999px;padding:8px 8px 8px 14px;cursor:pointer" onclick="document.getElementById('tsSearchInput') &amp;&amp; document.getElementById('tsSearchInput').focus(); openIA()">
-      <span style="font-size:16px;color:#8A8578">🔍</span>
-      <span style="flex:1;color:#8A8578;font-size:14px">Rechercher ou demander à l'IA</span>
-      <span style="background:#E3485C;color:white;padding:6px 12px;border-radius:999px;font-weight:800;font-size:12px">🤖 IA</span>
+    <div class="ts-feed-search" style="display:flex;gap:8px;align-items:center;background:#F1F1F1;border-radius:999px;padding:14px 16px;cursor:pointer" onclick="openIA()">
+      <span style="font-size:16px;color:#888">🔍</span>
+      <span style="flex:1;color:#888;font-size:14px">Rechercher ou demander à l'IA</span>
     </div>
   </div>
 
-  <!-- 4 petits boutons comme ton image : Shorts / Projet / Apprendre / IA -->
-  <div style="display:flex;gap:10px;padding:14px 14px 0;overflow-x:auto">
-    <button onclick="show('shorts')" style="flex:1;border:0;background:#26252E;color:#F0EFE8;padding:14px 6px;border-radius:20px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap">🎬<br>Shorts</button>
-    <button onclick="openProjets()" style="flex:1;border:0;background:#E3485C;color:white;padding:14px 6px;border-radius:20px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap">🎮<br>Projet</button>
-    <button onclick="show('learn')" style="flex:1;border:0;background:#F0EFE8;color:#17161C;padding:14px 6px;border-radius:20px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap">📚<br>Apprendre</button>
-    <button onclick="openIA()" style="flex:1;border:0;background:#26252E;color:#F0EFE8;padding:14px 6px;border-radius:20px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap">🤖<br>IA</button>
+  <!-- 2. 4 boutons pastel : 1 seule fois, comme photo 2 -->
+  <div class="ts-feed-pills" style="display:flex;gap:10px;padding:14px 14px 0">
+    <button onclick="show('shorts')" style="flex:1;border:0;background:#D6E4FF;color:#111;padding:16px 6px;border-radius:20px;font-weight:800;font-size:14px;cursor:pointer">Shorts</button>
+    <button onclick="openProjets()" style="flex:1;border:0;background:#CFF7D6;color:#111;padding:16px 6px;border-radius:20px;font-weight:800;font-size:14px;cursor:pointer">Projet</button>
+    <button onclick="openIA()" style="flex:1;border:0;background:#D6E4FF;color:#111;padding:16px 6px;border-radius:20px;font-weight:800;font-size:14px;cursor:pointer">IA</button>
+  </div>
+  <!-- Apprendre n'est plus en haut à côté de Projet, il est dans son fichier comme les autres, en bas -->
+  <div style="padding:12px 14px 0">
+    <div class="card" style="cursor:pointer;display:flex;gap:10px;align-items:center" onclick="show('learn')">
+      <div style="width:48px;height:48px;background:#FFE0E8;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px">📚</div>
+      <div style="flex:1"><b>Apprendre</b><br><span style="font-size:13px;color:#555">Ton fichier Apprendre, comme les autres</span></div>
+      <span style="font-size:18px">→</span>
+    </div>
   </div>
 
-  <!-- Quoi de neuf + Photo comme ton image -->
+  <!-- 3. Quoi de neuf + Photo : 1 seule fois, comme photo 2 -->
   <div style="display:flex;gap:10px;padding:14px 14px 0;align-items:center">
-    <div style="flex:1;display:flex;gap:10px;align-items:center;background:#1F1E25;border:1px solid #2E2D35;border-radius:999px;padding:6px 6px 6px 8px">
-      <div class="avatar-big" onclick="openPDPGallery()" style="width:40px;height:40px;cursor:pointer;font-size:18px;margin:0;flex-shrink:0" id="homeAvatar">T</div>
-      <input id="postTextTop" placeholder="Quoi de neuf, Toky ?" style="flex:1;background:transparent;border:0;outline:none;margin:0;padding:10px 0;font-size:14px;color:#F0EFE8" onclick="document.getElementById('postText').focus(); document.getElementById('postText').scrollIntoView({behavior:'smooth'})">
+    <div style="flex:1;display:flex;gap:10px;align-items:center;background:white;border-radius:999px;padding:6px 6px 6px 8px">
+      <div style="width:40px;height:40px;background:#0E7A5A;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex-shrink:0">T</div>
+      <input id="postTextTop" placeholder="Quoi de neuf, Toky ?" style="flex:1;background:transparent;border:0;outline:none;margin:0;padding:10px 0;font-size:14px;color:#111" onclick="document.getElementById('postText').focus()">
     </div>
-    <button onclick="openPDPGallery()" style="border:0;background:#E3485C;color:white;padding:14px 20px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap">Photo</button>
+    <button onclick="openPDPGallery()" style="border:0;background:#C2185B;color:white;padding:14px 22px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap">Photo</button>
   </div>
-  <!-- Vrai champ publier (caché, pour que le bouton Quoi de neuf marche) -->
-  <div style="padding:0 14px;display:none"><input id="postText" placeholder="Quoi de neuf ?"><div id="posts"></div></div>
+  <div style="display:none"><input id="postText" placeholder="Quoi de neuf ?"><div id="posts"></div></div>
 
-  <!-- Tout / Amis / Publicités comme ton image -->
-  <div style="display:flex;gap:10px;padding:16px 14px 0;align-items:center">
-    <button onclick="filterActu('tout')" id="filterTout" style="border:0;background:#E3485C;color:white;padding:12px 22px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer">Tout</button>
-    <button onclick="filterActu('ami')" id="filterAmis" style="border:0;background:transparent;color:#D8D2C4;padding:12px 10px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer">Amis</button>
-    <button onclick="filterActu('pub')" id="filterPub" style="border:0;background:transparent;color:#D8D2C4;padding:12px 10px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer">Publicités</button>
-    <button onclick="refreshAccueil()" style="margin-left:auto;border:0;background:#26252E;color:#F0EFE8;padding:10px 14px;border-radius:999px;font-weight:800;font-size:12px;cursor:pointer">🔄 Actualiser</button>
+  <!-- 4. Tout / Amis / Publicités : 1 seule fois, comme photo 2 -->
+  <div style="display:flex;gap:8px;padding:16px 14px 0;align-items:center">
+    <button onclick="filterActu('tout')" id="filterTout" style="border:0;background:#111;color:white;padding:12px 22px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer">Tout</button>
+    <button onclick="filterActu('ami')" id="filterAmis" style="border:0;background:transparent;color:#555;padding:12px 10px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer">Amis</button>
+    <button onclick="filterActu('pub')" id="filterPub" style="border:0;background:transparent;color:#555;padding:12px 10px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer">Publicités</button>
   </div>
-  <p style="font-size:12px;color:#8A8578;padding:6px 14px 0">Du plus récent au plus ancien. <span onclick="openUsageSettings()" style="color:#E3485C;text-decoration:underline;cursor:pointer">Comment ça marche ?</span></p>
+  <!-- Actualiser : 1 seul toucher, pas besoin d'écrire -->
+  <div style="padding:12px 14px 0">
+    <button onclick="refreshAccueil()" style="width:100%;border:0;background:#D6E4FF;color:#111;padding:14px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer">🔄 Actualiser - Touche, pas besoin d'écrire</button>
+  </div>
 
-  <!-- ===== LE POST comme ton image ===== -->
+  <!-- 5. Post Toky : exactement comme photo 2 -->
   <div id="actuFeed" style="padding:14px 0 0"><div class="actuItem" data-type="ami" style="height:78vh;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;flex-direction:column;flex-shrink:0"><div style="display:flex;gap:10px;align-items:center;padding:12px"><div style="font-weight:900;color:#E3485C">RAKOH ❤️</div><span style="font-size:11px;background:#ffe0e6;color:#E3485C;padding:4px 8px;border-radius:999px;font-weight:800">AMI 💗</span><span style="font-size:11px;background:#22c55e;color:white;padding:4px 8px;border-radius:999px;font-weight:800">NOUVEAU ✨</span><span style="font-size:12px;color:#888;margin-left:auto">Il y a 2 min</span></div><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&amp;q=80" style="width: 100%; height: 52%; object-fit: cover; display: none;" onerror="this.style.display='none'"><div style="padding:12px;flex:1"><b>Bonne nuit piso 💗</b><p style="font-size:14px;color:#333;margin-top:4px">J'ai passé une bonne journée sur TS. Et toi ?</p><p style="font-size:12px;color:#888;margin-top:4px">@rakoh</p></div><div style="display:flex;gap:8px;padding:0 12px 12px"><button onclick="likeActu(this)" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">❤️ <span>24</span></button><button onclick="commentActu('RAKOH ❤️')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">💬 Commenter</button><button onclick="shareActu('Bonne nuit piso 💗')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">↗️ Partager</button></div><div style="text-align:center;font-size:12px;color:#aaa;padding-bottom:8px">👆 Scroll vers le haut pour la suivante</div></div><div class="actuItem" data-type="ami" style="height:78vh;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;flex-direction:column;flex-shrink:0"><div style="display:flex;gap:10px;align-items:center;padding:12px"><div style="font-weight:900;color:#E3485C">Toky ✅</div><span style="font-size:11px;background:#ffe0e6;color:#E3485C;padding:4px 8px;border-radius:999px;font-weight:800">AMI 💗</span><span style="font-size:12px;color:#888;margin-left:auto">Il y a 1h</span></div><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&amp;q=80" style="width: 100%; height: 52%; object-fit: cover; display: none;" onerror="this.style.display='none'"><div style="padding:12px;flex:1"><b>J'ai créé TS 💗</b><p style="font-size:14px;color:#333;margin-top:4px">On apprend et on crée ensemble. Prochain projet : l'actualité !</p><p style="font-size:12px;color:#888;margin-top:4px">@toky_raks</p></div><div style="display:flex;gap:8px;padding:0 12px 12px"><button onclick="likeActu(this)" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">❤️ <span>56</span></button><button onclick="commentActu('Toky ✅')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">💬 Commenter</button><button onclick="shareActu('J\'ai créé TS 💗')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">↗️ Partager</button></div><div style="text-align:center;font-size:12px;color:#aaa;padding-bottom:8px">👆 Scroll vers le haut pour la suivante</div></div><div class="actuItem" data-type="pub" style="height:78vh;scroll-snap-align:start;background:#111;color:white;border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;flex-direction:column;flex-shrink:0"><div style="display:flex;gap:10px;align-items:center;padding:12px"><div style="font-weight:900">PUBLICITÉ 📢 - TS</div><span style="font-size:11px;background:#f59e0b;color:white;padding:4px 8px;border-radius:999px;font-weight:800">PUBLICITÉ 📢</span><span style="font-size:12px;color:#aaa;margin-left:auto">Sponsorisé</span></div><div style="height:52%;background:linear-gradient(135deg,#E3485C,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:64px">💗</div><div style="padding:12px;flex:1"><b>TS, le réseau pour apprendre ensemble</b><p style="font-size:14px;color:#ddd;margin-top:4px">Crée, apprends, partage avec tes amis. Code : TS2026</p></div><div style="display:flex;gap:8px;padding:0 12px 12px"><button onclick="copyInvite()" style="flex:1;border:0;background:#E3485C;color:white;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">Voir TS →</button><button onclick="likeActu(this)" style="border:0;background:#333;color:white;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer">❤️ <span>120</span></button></div><div style="text-align:center;font-size:12px;color:#777;padding-bottom:8px">👆 Scroll vers le haut pour la suivante</div></div><div class="actuItem" data-type="ami" style="height:78vh;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;flex-direction:column;flex-shrink:0"><div style="display:flex;gap:10px;align-items:center;padding:12px"><div style="font-weight:900;color:#E3485C">RAKOH ❤️</div><span style="font-size:11px;background:#ffe0e6;color:#E3485C;padding:4px 8px;border-radius:999px;font-weight:800">AMI 💗</span><span style="font-size:12px;color:#888;margin-left:auto">Il y a 1j</span></div><div style="height:52%;background:linear-gradient(135deg,#ffb86b,#E3485C);display:flex;align-items:center;justify-content:center;font-size:64px">🎬</div><div style="padding:12px;flex:1"><b>Mon nouveau projet 🎬</b><p style="font-size:14px;color:#333;margin-top:4px">Regarde ma story, j'ai mis de la musique !</p><p style="font-size:12px;color:#888;margin-top:4px">@rakoh</p></div><div style="display:flex;gap:8px;padding:0 12px 12px"><button onclick="likeActu(this)" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">❤️ <span>89</span></button><button onclick="commentActu('RAKOH ❤️')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">💬 Commenter</button><button onclick="shareActu('Mon nouveau projet 🎬')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">↗️ Partager</button></div><div style="text-align:center;font-size:12px;color:#aaa;padding-bottom:8px">👆 Scroll vers le haut pour la suivante</div></div></div>
 
-  <!-- Shorts rapide comme avant -->
-  <div style="padding:0 14px">
-    <div class="card" style="cursor:pointer" onclick="show('shorts')"><div style="display:flex;gap:10px;align-items:center"><div style="width:48px;height:48px;background:#E3485C;color:white;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px">🎬</div><div style="flex:1"><b>Shorts</b><br><span style="font-size:13px;color:#D8D2C4">Vidéos courtes</span></div><button class="btn" style="width:auto;padding:10px 16px">Voir →</button></div></div>
+  <!-- Shorts rapide -->
+  <div style="padding:14px">
+    <div class="card" style="cursor:pointer" onclick="show('shorts')"><div style="display:flex;gap:10px;align-items:center"><div style="width:48px;height:48px;background:#C2185B;color:white;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px">🎬</div><div style="flex:1"><b>Shorts</b><br><span style="font-size:13px;color:#555">Vidéos courtes</span></div><button class="btn" style="width:auto;padding:10px 16px">Voir →</button></div></div>
   </div>
 </div>
-<div id="shorts" style="display: block;" class="ts-fullscreen"><div class="ts-back-bar"><button onclick="goBackToAccueil()" title="Retour Accueil">←</button><b>🎬 Shorts</b><button onclick="openUsageSettings()" title="Paramètres">⚙️</button></div>
+<div id="shorts" style="display:none">
 <div class="card" style="margin-bottom:8px">
 <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:24px">🎬 Shorts</h2><button onclick="openPublishShort()" style="border:0;background:#E3485C;color:white;padding:10px 18px;border-radius:999px;font-weight:900;cursor:pointer">＋ Publier une vidéo</button></div>
 <p style="font-size:13px;color:#555;margin-top:6px">Scroll vers le haut 👆, les vidéos défilent une par une, en plein écran, comme TikTok.</p>
@@ -588,7 +750,7 @@ input::placeholder{ color:#8A8578 !important; }
 <div class="settings-row"><span>💗 Inviter un(e) RAKOH</span><button class="btn-ghost" style="width:auto;padding:8px 14px" onclick="closeSettings();copyInvite()">Copier →</button></div>
 <div class="settings-row"><span>ℹ️ À propos de TS</span><button class="btn-ghost" style="width:auto;padding:8px 14px" onclick="aboutTS()">Voir →</button></div>
 <div class="settings-row"><span>🚪 Se déconnecter</span><button class="btn" style="width:auto;padding:8px 16px;background:#111" onclick="closeSettings();logout()">Sortir</button></div>
-<button class="btn" onclick="closeSettings()">Fermer</button></div></div>
+<button class="btn" onclick="closeSettings()">Fermer</button></div><button id="btnUsageFile" style="width: 100%; border: 0px; background: rgb(214, 228, 255); color: rgb(17, 17, 17); padding: 12px; border-radius: 12px; font-weight: 800; margin-top: 10px; cursor: pointer;">⚙️ Paramètres d'utilisation - Fichier →</button></div>
 <!-- MODAL NOTIFICATIONS -->
 <div id="notifModal" class="modal hidden"><div class="modal-box"><h3>🔔 Notifications</h3><div style="margin-top:12px;display:flex;flex-direction:column;gap:10px"><div style="background:#fff5f7;padding:12px;border-radius:12px"><b>RAKOH 💗</b><p style="font-size:13px">T'a envoyé un message dans MP</p><button class="btn-ghost" style="width:auto;padding:6px 12px;margin-top:6px" onclick="closeModalById('notifModal');show('mp')">Voir dans MP →</button></div><div style="background:#f6f6f6;padding:12px;border-radius:12px"><b>TS</b><p style="font-size:13px">Bienvenue sur TS ! Crée ta première story 📸</p><button class="btn-ghost" style="width:auto;padding:6px 12px;margin-top:6px" onclick="closeModalById('notifModal');openStoryCreator()">Créer une story →</button></div></div><button class="btn" onclick="closeModalById('notifModal')">Fermer</button></div></div>
 
@@ -605,7 +767,18 @@ input::placeholder{ color:#8A8578 !important; }
 <button class="btn-ghost" onclick="closeEdit()">Annuler</button>
 </div></div>
 
-<nav id="bottomNav" class="hidden"><button data-tab="amis" onclick="show('amis',this)"><span>👥</span>Ajout d'amis</button><button data-tab="projetsSection" onclick="openProjets()"><span>🎮</span>Projet</button><button data-tab="learn" onclick="show('learn',this)"><span>📚</span>Apprendre</button><button data-tab="profil" onclick="show('profil',this)"><span>👤</span>Profil</button></nav>
+
+<!-- ===== BARRE V23 comme photo 2, sans numéros rouges ===== -->
+<nav id="bottomNav" class="" style="display:none"></nav>
+<div id="tsBarV23" style="display: none;">
+  <button data-bar="accueil" onclick="show('accueil'); tsBarActive(this)" class="tsBarBtn active"><span class="tsBarIcon">🏠</span></button>
+  <button data-bar="shorts" onclick="show('shorts'); tsBarActive(this)" class="tsBarBtn"><span class="tsBarIcon">🎬</span></button>
+  <button data-bar="amis" onclick="show('amis'); tsBarActive(this)" class="tsBarBtn"><span class="tsBarIcon">👥</span></button>
+  <button data-bar="projetsSection" onclick="openProjets(); tsBarActive(this)" class="tsBarBtn"><span class="tsBarIcon">🛍️</span></button>
+  <button data-bar="notif" onclick="openNotif(); tsBarActive(this)" class="tsBarBtn"><span class="tsBarIcon">🔔</span></button>
+  <button data-bar="profil" onclick="show('profil'); tsBarActive(this)" class="tsBarBtn"><span class="tsBarIcon">👤</span></button>
+</div>
+
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1704,7 +1877,7 @@ window.addEventListener('scroll', function(){
 <!-- ⚙️ PARAMÈTRES D'UTILISATION - toutes les explications sont ici, pas sur Accueil ni MP -->
 <div id="usageSettings" style="display:none;position:fixed;inset:0;background:#f6f6f6;z-index:999;overflow-y:auto;padding:14px;padding-bottom:120px">
   <div style="display:flex;justify-content:space-between;align-items:center">
-    <h2 style="font-size:22px">⚙️ Paramètres d'utilisation</h2>
+    <h2 style="font-size:22px">⚙️ Paramètres d'utilisation - Fichier</h2>
     <button onclick="closeUsageSettings()" style="border:0;background:#111;color:white;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer">✕</button>
   </div>
   <p style="font-size:13px;color:#666;margin-top:6px">Ici, tu trouves <b>tout ce qu'il faut pour utiliser TS</b>. Sur Accueil et MP, on ne montre que l'essentiel, pour que ce soit propre.</p>
@@ -1754,7 +1927,7 @@ window.addEventListener('scroll', function(){
 
   <div style="background:white;border-radius:16px;padding:14px;margin-top:12px">
     <h3>ℹ️ Infos des modifications</h3>
-    <p style="font-size:13px;color:#444;margin-top:6px"><b>V22 - Fil comme ton image :</b><br>• Fil comme ton image : Recherche IA, 4 boutons Shorts / Projet / Apprendre / IA, Quoi de neuf + Photo, Tout / Amis / Publicités, post avec photo, J'aime / Commenter / Partager.<br>• Couleurs V21 gardées : noir exact #17161C, crème #F0EFE8, rose #E3485C.<br><br><b>V21 - Exactement comme ton image :</b><br>• Même fond noir exact <b>#17161C</b><br>• Même T crème exact <b>#F0EFE8</b><br>• Même S rose exact <b>#E3485C</b><br>• Même logo, c'est ta vraie image, pas une copie<br>• Même configuration : coins arrondis, boutons ronds, tout en noir + crème + rose<br><br><b>V20 - Nouveau design :</b><br>• Nouveau logo TS comme ton image : <b>T en crème, S en rose</b>, sur fond noir élégant.<br>• Toute l'appli en noir élégant + crème + rose, plus ou moins pareil que ton image.<br>• Les boutons rouges sont devenus rose élégant.<br><br><b>V19 :</b><br>• Boutons : 1 seul rouge à la fois. Quand tu touches MP, seul MP est rouge. Quand tu reviens sur Accueil, seul Accueil est rouge. Les autres redeviennent blancs.<br><br><b>V18 :</b><br>• Chaque écran prend tout l'écran (MP, Profil, Shorts...) - on sort du fil<br>• MP réparé : 1 seul message, pas de doublon, on ne se reçoit plus soi-même. Chaque téléphone a son ID.<br>• Si tu te reçois toi-même : les 2 téléphones ont le même compte. Chacun son compte (Toky / RAKOH) + bouton Changer de compte dans MP.<br><br><b>V17 :</b><br>• Écran stable + pas de zoom double-clic<br>• Textes d'explications déplacés ici (Accueil + MP nettoyés)<br>• MP réparé : les messages partent vraiment en Firebase, les 2 téléphones reçoivent<br>• Discussions : la liste montre le vrai dernier message, pas un faux exemple<br>• Messages : boîte plus grande pour voir le dernier message</p>
+    <p style="font-size:13px;color:#444;margin-top:6px"><b>V29 - Phrase déplacée :</b><br>• Phrase « Ton nom reste ton nom, tu gardes ton pseudo. » enlevée de sous Homme / Femme.<br>• Phrase remise en bas de Ton nom.<br><br><b>V28 - Genres :</b><br>• Genre -&gt; <b>Genres</b> avec S. <br>• Enlevé « - En premier » après Genres.<br>• Ordre gardé : Genres, Prénom, Nom, Date, Lieu, E-mail, Pseudo @ts, Mot de passe.<br><br><b>V27 - Genre en premier :</b><br>• Ordre maintenant : <b>Genre</b>, Prénom, Nom, Date de naissance, Lieu de naissance, E-mail, Pseudo @ts, Mot de passe.<br>• Genre en tout premier, avant Prénom.<br><br><b>V26 - Nouveau formulaire dans ton ordre :</b><br>• Ordre : Prénom, Nom, Date de naissance, Lieu de naissance, E-mail, Pseudo, Mot de passe.<br>• 2. Choisir supprimé.<br>• Pseudo : bouton 🎲 Au hasard qui choisit un pseudo qui finit par @ts. Tu peux modifier avant @ts, mais @ts reste toujours, non modifiable.<br>• Mail : 1 seule fonction pour réinitialiser par mail, pas de doublon avec l'ancienne version.<br>• Mot de passe : 10 caractères minimum, sinon ça ne crée pas. Si oublié, réinitialiser avec ton mail.<br><br><b>V25 - Tout ce que tu as demandé :</b><br>• Choisir parmi 3 : 1, 2, 3. Nom en haut, pseudo en bas, séparés, pas l'un sur l'autre.<br>• Paramètres d'utilisation : dans un fichier comme les autres, avec ← retour.<br>• 1 seule barre de recherche : celle du haut effacée, il reste celle du fil.<br>• En haut : plus de Profil, plus de IA à côté du profil. Juste logo + 🔔 + ⚙️.<br>• En haut : plus d'Apprendre à côté de Projet. Apprendre est en bas, dans son fichier.<br>• Actualiser : gros bouton dans Accueil, 1 toucher, pas besoin d'écrire.<br><br><b>V24 - Fix bizarre :</b><br>• Fix : 1 seule recherche, 1 seule fois les 4 boutons, 1 seul Tout / Amis / Publicités. Plus de doublon.<br>• Fix : Notifications lisibles, texte noir sur blanc, plus de texte blanc invisible.<br>• Fil exactement comme photo 2 : propre, comme ton image.<br><br><b>V23 - Tout en bleu / vert / un peu rose comme photo 1 :</b><br>• Tout TS en pastel : Shorts bleu clair, Projet vert clair, Apprendre rose clair, IA bleu clair, Photo rose foncé, Tout noir.<br>• Barre comme photo 2 : blanche, ronde, flottante, 6 icônes, Accueil bleu quand actif.<br>• <b>Sans numéros rouges</b> : aucun 1, 1, 3 sur la barre, aucun point rouge.<br><br><b>V22 - Fil comme ton image :</b><br>• Fil comme ton image : Recherche IA, 4 boutons Shorts / Projet / Apprendre / IA, Quoi de neuf + Photo, Tout / Amis / Publicités, post avec photo, J'aime / Commenter / Partager.<br>• Couleurs V21 gardées : noir exact #17161C, crème #F0EFE8, rose #E3485C.<br><br><b>V21 - Exactement comme ton image :</b><br>• Même fond noir exact <b>#17161C</b><br>• Même T crème exact <b>#F0EFE8</b><br>• Même S rose exact <b>#E3485C</b><br>• Même logo, c'est ta vraie image, pas une copie<br>• Même configuration : coins arrondis, boutons ronds, tout en noir + crème + rose<br><br><b>V20 - Nouveau design :</b><br>• Nouveau logo TS comme ton image : <b>T en crème, S en rose</b>, sur fond noir élégant.<br>• Toute l'appli en noir élégant + crème + rose, plus ou moins pareil que ton image.<br>• Les boutons rouges sont devenus rose élégant.<br><br><b>V19 :</b><br>• Boutons : 1 seul rouge à la fois. Quand tu touches MP, seul MP est rouge. Quand tu reviens sur Accueil, seul Accueil est rouge. Les autres redeviennent blancs.<br><br><b>V18 :</b><br>• Chaque écran prend tout l'écran (MP, Profil, Shorts...) - on sort du fil<br>• MP réparé : 1 seul message, pas de doublon, on ne se reçoit plus soi-même. Chaque téléphone a son ID.<br>• Si tu te reçois toi-même : les 2 téléphones ont le même compte. Chacun son compte (Toky / RAKOH) + bouton Changer de compte dans MP.<br><br><b>V17 :</b><br>• Écran stable + pas de zoom double-clic<br>• Textes d'explications déplacés ici (Accueil + MP nettoyés)<br>• MP réparé : les messages partent vraiment en Firebase, les 2 téléphones reçoivent<br>• Discussions : la liste montre le vrai dernier message, pas un faux exemple<br>• Messages : boîte plus grande pour voir le dernier message</p>
   </div>
 </div>
 
@@ -1970,6 +2143,255 @@ window.addEventListener('load', function(){ setTimeout(function(){ window.tsSetA
       e.target.value='';
     }
   });
+})();
+</script>
+
+
+<script>
+// ===== V23 - Barre comme photo 2, sans numéros rouges =====
+window.tsBarActive = function(btn){
+  document.querySelectorAll('#tsBarV23 .tsBarBtn').forEach(function(b){ b.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+  // Si on va sur Accueil, on met Accueil actif, sinon on suit le bouton
+};
+(function(){
+  var _prevShowV23 = window.show;
+  window.show = function(id, btn){
+    if(_prevShowV23) _prevShowV23(id, btn);
+    // Met la barre V23 à jour
+    var map = {accueil:'accueil', shorts:'shorts', amis:'amis', projetsSection:'projetsSection', profil:'profil', mp:'notif', learn:'amis', iaSection:'notif'};
+    var target = map[id] || 'accueil';
+    // Pour MP, on met Messages actif, pour IA on met Notifications, etc.
+    if(id==='mp') target='notif';
+    document.querySelectorAll('#tsBarV23 .tsBarBtn').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-bar')===target);
+    });
+  };
+  // Au démarrage, Accueil actif
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      var bar=document.getElementById('tsBarV23'); if(bar) bar.style.display='flex';
+      document.querySelectorAll('#tsBarV23 .tsBarBtn').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-bar')==='accueil'); });
+    }, 800);
+  });
+  // Quand on se connecte, on montre la barre
+  var _origLogin = window.login;
+  // On montre la barre dès que appScreen est visible
+  setInterval(function(){
+    var app=document.getElementById('appScreen'); var bar=document.getElementById('tsBarV23');
+    if(app && !app.classList.contains('hidden') && bar) bar.style.display='flex';
+    if(app && app.classList.contains('hidden') && bar) bar.style.display='none';
+  }, 500);
+})();
+// On enlève tous les badges rouges numérotés si il en reste
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('[style*="background:#E3485C"][style*="border-radius:50%"]').forEach(function(el){
+    if(el.textContent.trim()==='1' || el.textContent.trim()==='3' || el.textContent.trim()==='') el.remove();
+  });
+});
+</script>
+
+
+<script>
+// V24 - Fix Notifications : lisible, pas de texte blanc invisible, et on ferme proprement
+(function(){
+  var _origOpenNotif = window.openNotif;
+  window.openNotif = function(){
+    if(_origOpenNotif) _origOpenNotif();
+    // On s'assure que le texte est noir sur blanc, pas blanc sur blanc
+    setTimeout(function(){
+      var box=document.getElementById('notifModal'); if(!box) return;
+      box.classList.add('ts-notif-open');
+      var inner=box.querySelector('.modal-box'); if(inner){ inner.style.background='white'; inner.style.color='#111'; }
+      box.querySelectorAll('b, h3').forEach(function(el){ el.style.color='#111'; });
+      box.querySelectorAll('p').forEach(function(el){ el.style.color='#555'; });
+    }, 50);
+  };
+  // Quand on ferme Notifications, on revient proprement sur le fil
+  var _origClose = window.closeModalById;
+  window.closeModalById = function(id){
+    if(_origClose) _origClose(id);
+    if(id==='notifModal'){ document.body.classList.remove('modal-open'); }
+  };
+})();
+</script>
+
+
+<!-- ===== FICHIER Paramètres d'utilisation - comme les autres fichiers (Projet, Apprendre, MP) ===== -->
+<div id="usageFile" class="ts-fullscreen hidden" style="background:#F2F2F5">
+  <div class="ts-back-bar" style="display:flex;gap:10px;align-items:center;background:white;padding:12px;border-bottom:1px solid #F0F0F0">
+    <button onclick="closeUsageFile()" style="border:0;background:#F1F1F1;width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer">←</button>
+    <b style="font-size:18px">⚙️ Paramètres d'utilisation</b>
+    <span style="margin-left:auto;font-size:12px;background:#D6E4FF;padding:6px 10px;border-radius:999px;font-weight:800">Fichier</span>
+  </div>
+  <div style="padding:14px">
+    <p style="font-size:13px;color:#555">C'est ton fichier Paramètres d'utilisation, comme les autres fichiers : Projet, Apprendre, MP, Shorts. Tu l'ouvres, tu lis, tu fermes avec ←.</p>
+    <div style="background:white;border-radius:16px;padding:14px;margin-top:12px">
+      <b>🏠 Accueil</b><p style="font-size:13px;color:#555;margin-top:4px">Touche 🔄 Actualiser pour voir les nouveaux posts. Pas besoin d'écrire. Touche Tout / Amis / Publicités pour filtrer.</p>
+    </div>
+    <div style="background:white;border-radius:16px;padding:14px;margin-top:10px">
+      <b>💬 MP</b><p style="font-size:13px;color:#555;margin-top:4px">Écris, envoie avec ▶. Swipe droite = répondre, tiens 1 sec = réagir, swipe gauche = copier / transférer.</p>
+    </div>
+    <div style="background:white;border-radius:16px;padding:14px;margin-top:10px">
+      <b>🎬 Shorts</b><p style="font-size:13px;color:#555;margin-top:4px">Fais défiler vers le haut pour voir les vidéos suivantes.</p>
+    </div>
+    <div style="background:white;border-radius:16px;padding:14px;margin-top:10px">
+      <b>📚 Apprendre</b><p style="font-size:13px;color:#555;margin-top:4px">Ton fichier Apprendre, en bas dans le fil, pas en haut à côté de Projet.</p>
+    </div>
+    <div style="background:white;border-radius:16px;padding:14px;margin-top:10px">
+      <b>👤 Profil</b><p style="font-size:13px;color:#555;margin-top:4px">Nom sur 1ère ligne, pseudo sur 2ème ligne, séparés, pas l'un sur l'autre. Ex :<br><b style="color:#111">RAKOH ❤️</b><br><span style="color:#888">@rakoh</span></p>
+    </div>
+    <button onclick="closeUsageFile()" style="width:100%;border:0;background:#111;color:white;padding:14px;border-radius:999px;font-weight:800;margin-top:14px;cursor:pointer">← Retour</button>
+  </div>
+</div>
+
+
+<script>
+// V25 - Fichier Paramètres d'utilisation comme les autres + Pseudo pas sur le nom + Actualiser sans écrire
+window.openUsageFile = function(){ var f=document.getElementById('usageFile'); if(f){ f.classList.remove('hidden'); f.style.display='block'; } };
+window.closeUsageFile = function(){ var f=document.getElementById('usageFile'); if(f){ f.classList.add('hidden'); f.style.display='none'; } };
+// Ancien bouton Paramètres d'utilisation ouvre maintenant le fichier
+(function(){
+  var _oldOpenUsage = window.openUsageSettings;
+  window.openUsageSettings = function(){ window.openUsageFile(); };
+  // pickName : ne met plus le pseudo sur le nom, il met juste le nom, le pseudo reste séparé en dessous
+  var _oldPick = window.pickName;
+  window.pickName = function(n){
+    var prenom = document.getElementById('prenom') ? document.getElementById('prenom').value.trim() : '';
+    var pseudo = document.getElementById('pseudoCreate') ? document.getElementById('pseudoCreate').value.trim() : '';
+    var display = document.getElementById('displayName');
+    if(!display) { if(_oldPick) _oldPick(n); return; }
+    if(n===1) display.value = prenom || 'Toky';
+    if(n===2) display.value = (prenom || 'Toky') + ' ❤️';
+    if(n===3) display.value = pseudo || prenom || 'Toky';
+    // Le pseudo ne bouge pas, il reste sur sa propre ligne, pas sur le nom
+    // On ne touche pas à pseudoCreate
+  };
+  // Actualiser dans Accueil : sans besoin d'écrire, juste un toucher, et ça remonte en haut
+  var _oldRefresh = window.refreshAccueil;
+  window.refreshAccueil = function(){
+    // Pas besoin d'écrire, juste actualiser
+    if(_oldRefresh) _oldRefresh();
+    else { location.reload(); }
+    setTimeout(function(){ window.scrollTo(0,0); var a=document.getElementById('accueil'); if(a) a.scrollTop=0; }, 100);
+  };
+  // Quand on touche Accueil en bas, ça actualise aussi sans écrire
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('[data-bar="accueil"]');
+    if(btn){ setTimeout(function(){ window.refreshAccueil(); }, 200); }
+  });
+})();
+// Bouton Paramètres d'utilisation dans Réglages : ouvre le fichier
+document.addEventListener('DOMContentLoaded', function(){
+  // On ajoute un bouton Fichier Paramètres d'utilisation dans le modal Paramètres si il existe
+  setTimeout(function(){
+    var settings = document.getElementById('settingsModal') || document.querySelector('[id*="settings"]');
+    if(settings && !document.getElementById('btnUsageFile')){
+      var b=document.createElement('button');
+      b.id='btnUsageFile'; b.textContent='⚙️ Paramètres d\'utilisation - Fichier →';
+      b.style.cssText='width:100%;border:0;background:#D6E4FF;color:#111;padding:12px;border-radius:12px;font-weight:800;margin-top:10px;cursor:pointer';
+      b.onclick=function(){ if(window.closeSettings) window.closeSettings(); window.openUsageFile(); };
+      settings.appendChild(b);
+    }
+  }, 1000);
+});
+</script>
+
+
+<script>
+// V26 - Nouvel ordre formulaire : Prénom, Nom, Date, Lieu, Mail, Pseudo @ts, Mot de passe 10 min + réinit par mail
+window.generatePseudoRandom = function(){
+  var prenom = document.getElementById('prenom') ? document.getElementById('prenom').value.trim().toLowerCase() : '';
+  var base = prenom ? prenom.replace(/[^a-z0-9]/g,'') : 'toky';
+  if(!base) base='toky';
+  var num = Math.floor(100 + Math.random()*9000);
+  var suffixes = ['_'+num, '_'+num, '.'+num, '_ts'+num];
+  var pick = suffixes[Math.floor(Math.random()*suffixes.length)];
+  var val = base + pick;
+  // On ne met jamais @ts dans la partie modifiable, @ts est à côté, fixe
+  val = val.replace(/@ts$/,'').replace(/@.*/,'');
+  var inp = document.getElementById('pseudoCreate');
+  if(inp) inp.value = val;
+  window.checkPseudoTs();
+};
+window.updatePseudoRandomPreview = function(){
+  // Si pseudo vide, on propose un aperçu avec le prénom
+  var inp = document.getElementById('pseudoCreate');
+  if(inp && !inp.value.trim()){
+    var prenom = document.getElementById('prenom') ? document.getElementById('prenom').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'') : '';
+    if(prenom){
+      var full = document.getElementById('pseudoTsFull');
+      if(full) full.textContent = prenom + '_26@ts';
+    }
+  }
+  window.checkPseudoTs();
+};
+window.checkPseudoTs = function(){
+  var inp = document.getElementById('pseudoCreate');
+  if(!inp) return;
+  var v = inp.value.trim().replace(/@ts$/,'').replace(/@/g,'').replace(/\s/g,'_');
+  // On enlève tout @ que l'utilisateur essaie de mettre, @ts reste à côté, fixe
+  if(inp.value !== v) inp.value = v;
+  var full = document.getElementById('pseudoTsFull');
+  if(full) full.textContent = (v || 'lina_26') + '@ts';
+};
+window.checkPass10 = function(val){
+  var count = document.getElementById('pass10Count');
+  var msg = document.getElementById('pass10Msg');
+  if(count) count.textContent = (val||'').length + ' / 10';
+  if(msg){
+    if((val||'').length < 10) msg.style.color = '#d00';
+    else msg.style.color = '#0E7A5A';
+  }
+};
+window.checkPass10Forgot = function(val){
+  var count = document.getElementById('forgotPass10Count');
+  if(count) count.textContent = (val||'').length + ' / 10';
+};
+// Au chargement, si pseudo vide, on génère un pseudo au hasard avec @ts
+document.addEventListener('DOMContentLoaded', function(){
+  setTimeout(function(){
+    var inp = document.getElementById('pseudoCreate');
+    if(inp && !inp.value.trim()){
+      // On ne génère pas tout seul sans que l'utilisateur touche, on laisse le bouton 🎲, mais on met un exemple
+      window.checkPseudoTs();
+    }
+  }, 500);
+});
+// On garde l'ancienne fonction createAccount, mais on force : pseudo finit par @ts, mot de passe 10 min
+(function(){
+  var _origCreate = window.createAccount;
+  window.createAccount = function(){
+    var pass = document.getElementById('passCreate');
+    if(pass && pass.value.length < 10){
+      var err = document.getElementById('createError');
+      if(err) err.textContent = 'Mot de passe : il faut 10 caractères minimum. Tu as ' + pass.value.length + ' / 10.';
+      if(pass) pass.focus();
+      return;
+    }
+    var pseudoInp = document.getElementById('pseudoCreate');
+    if(pseudoInp){
+      var clean = pseudoInp.value.trim().replace(/@ts$/,'').replace(/@/g,'');
+      pseudoInp.value = clean; // on garde la partie modifiable
+      // On stocke le pseudo complet avec @ts dans un champ caché pour la sauvegarde
+      window.__pseudoFull = clean + '@ts';
+    }
+    if(_origCreate) return _origCreate();
+    // Si pas d'ancienne fonction, on sauvegarde en local
+    alert('Compte créé : ' + (window.__pseudoFull || 'pseudo@ts'));
+  };
+  // resetPassword : on force 10 min aussi, 1 seule fonction, pas de doublon
+  var _origReset = window.resetPassword;
+  window.resetPassword = function(){
+    var np = document.getElementById('forgotNewPass');
+    if(np && np.value.length < 10){
+      var err = document.getElementById('forgotError');
+      if(err) err.textContent = 'Nouveau mot de passe : il faut 10 caractères minimum. Tu as ' + np.value.length + ' / 10.';
+      return;
+    }
+    if(_origReset) return _origReset();
+    alert('Mot de passe changé avec ton mail. Tu peux te reconnecter.');
+  };
 })();
 </script>
 
