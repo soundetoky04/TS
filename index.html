@@ -398,6 +398,47 @@ header{ background:white !important; }
 #createForm input#passCreate, #forgotNewPass{ background:#F1F1F1 !important; }
 </style>
 
+
+<style id="ts-v31-bar">
+/* V31 - Barre flottante comme ta photo, couleurs TS gardées */
+/* Barre : blanche, ronde, flottante, comme ta photo, couleurs TS : bleu / vert / rose pastel */
+#tsBarV23{
+  background:white !important; border-radius:999px !important; box-shadow:0 6px 24px rgba(0,0,0,.18) !important;
+  padding:10px 12px !important; gap:6px !important; left:10px !important; right:10px !important; bottom:12px !important;
+}
+.tsBarBtn{
+  flex:1 !important; padding:8px 0 !important; border-radius:999px !important;
+}
+.tsBarIcon{
+  font-size:30px !important; line-height:1 !important; filter:drop-shadow(0 2px 4px rgba(0,0,0,.12)) !important; display:inline-block !important;
+}
+/* Accueil actif : ovale bleu clair comme ta photo, maison colorée */
+.tsBarBtn.active{ background:#D6E4FF !important; }
+.tsBarBtn.active .tsBarIcon{ transform:scale(1.15) !important; }
+/* Icônes en couleurs TS : bleu / vert / rose */
+.tsIconHome{ filter:drop-shadow(0 2px 6px rgba(37,99,235,.25)) !important; }
+.tsIconShorts{ filter:drop-shadow(0 2px 6px rgba(17,17,17,.25)) !important; }
+.tsIconAmis{ filter:drop-shadow(0 2px 6px rgba(236,72,153,.25)) !important; }
+.tsIconProjet{ filter:drop-shadow(0 2px 6px rgba(194,24,91,.25)) !important; }
+.tsIconNotif{ filter:drop-shadow(0 2px 6px rgba(245,158,11,.30)) !important; }
+.tsIconProfil{ filter:drop-shadow(0 2px 6px rgba(139,92,246,.30)) !important; }
+/* Pas de numéros rouges, comme avant */
+.tsBarBtn::after{ display:none !important; }
+</style>
+
+
+<style id="ts-v32-access">
+/* V32 - Tous accessibles : grosse zone pour toucher */
+#tsBarV23 .tsBarBtn{
+  min-height:56px !important; min-width:48px !important; padding:12px 0 !important;
+  touch-action:manipulation !important; cursor:pointer !important; -webkit-tap-highlight-color:transparent !important;
+}
+#tsBarV23 .tsBarBtn:active{ transform:scale(0.92) !important; background:#F1F1F1 !important; }
+#tsBarV23 .tsBarBtn.active:active{ background:#D6E4FF !important; }
+/* MP en haut aussi accessible : grosse zone */
+header button[title="MP - Messages"]{ min-width:44px !important; min-height:44px !important; touch-action:manipulation !important; }
+</style>
+
 </head>
 
 <body>
@@ -409,12 +450,12 @@ header{ background:white !important; }
 <!-- APERÇU PHOTO -->
 <div id="photoPreviewModal" class="modal hidden"><div class="modal-box" style="text-align:center"><h3 id="photoPreviewTitle">Ta nouvelle photo 💗</h3><img id="photoPreviewImg" src="" style="width:100%;border-radius:16px;margin-top:12px;max-height:320px;object-fit:cover"><p style="font-size:13px;color:#888;margin-top:8px">C'est bien cette photo ?</p><button class="btn" onclick="confirmPhoto()">✅ Oui, mettre cette photo</button><button class="btn-ghost" onclick="cancelPhoto()">❌ Annuler</button></div></div>
 
-<header style="flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:white">
+<header style="flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: white; display: none;">
 <div style="display:flex;gap:10px;align-items:center">
 <div class="logo"><span style="font-size:20px;font-weight:900"><span style="color:#2563EB">T</span><span style="color:#E3485C">S</span></span> <span class="badge">Privé • Sur invitation</span></div>
 </div>
 <div style="display:flex;gap:10px;align-items:center">
-<button onclick="openNotif()" style="border:0;background:#f1f1f1;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;position:relative" title="Notifications">🔔</button>
+<button onclick="show('mp'); tsBarActiveMP()" style="border:0;background:#D6E4FF;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;position:relative" title="MP - Messages">💬</button>
 <button onclick="openSettings()" style="border:0;background:#f1f1f1;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer" title="Paramètres">⚙️</button>
 </div>
 </header>
@@ -475,7 +516,7 @@ header{ background:white !important; }
 <div id="appScreen" class="hidden">
 
 
-<div id="accueil" style="padding: 0px 0px 20px; background: rgb(242, 242, 245); display: block;">
+<div id="accueil" style="padding: 0px 0px 20px; background: rgb(242, 242, 245); display: none;">
   <!-- ===== FIL V24 - Exactement comme photo 2, propre, 1 seule fois chaque chose ===== -->
   <!-- 1. Recherche : 1 seule, comme photo 2 -->
   <div style="padding:12px 14px 0">
@@ -512,17 +553,17 @@ header{ background:white !important; }
 
   <!-- 4. Tout / Amis / Publicités : 1 seule fois, comme photo 2 -->
   <div style="display:flex;gap:8px;padding:16px 14px 0;align-items:center">
-    <button onclick="filterActu('tout')" id="filterTout" style="border:0;background:#111;color:white;padding:12px 22px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer">Tout</button>
-    <button onclick="filterActu('ami')" id="filterAmis" style="border:0;background:transparent;color:#555;padding:12px 10px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer">Amis</button>
-    <button onclick="filterActu('pub')" id="filterPub" style="border:0;background:transparent;color:#555;padding:12px 10px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer">Publicités</button>
+    <button onclick="filterActu('tout')" id="filterTout" style="border: 0px; background: rgb(227, 72, 92); color: white; padding: 12px 22px; border-radius: 999px; font-weight: 800; font-size: 14px; cursor: pointer;">Tout</button>
+    <button onclick="filterActu('ami')" id="filterAmis" style="border: 0px; background: none; color: rgb(216, 210, 196); padding: 12px 10px; border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer;">Amis</button>
+    <button onclick="filterActu('pub')" id="filterPub" style="border: 0px; background: none; color: rgb(216, 210, 196); padding: 12px 10px; border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer;">Publicités</button>
   </div>
   <!-- Actualiser : 1 seul toucher, pas besoin d'écrire -->
   <div style="padding:12px 14px 0">
-    <button onclick="refreshAccueil()" style="width:100%;border:0;background:#D6E4FF;color:#111;padding:14px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer">🔄 Actualiser - Touche, pas besoin d'écrire</button>
+    <button id="btnActualiserAccueil" onclick="actualiserAccueil()" style="width: 100%; border: 0px; background: rgb(214, 228, 255); color: rgb(17, 17, 17); padding: 14px; border-radius: 999px; font-weight: 800; font-size: 14px; cursor: pointer; opacity: 1;">🔄 Actualiser - Touche, pas besoin d'écrire</button>
   </div>
 
   <!-- 5. Post Toky : exactement comme photo 2 -->
-  <div id="actuFeed" style="padding:14px 0 0"><div class="actuItem" data-type="ami" style="height:78vh;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;flex-direction:column;flex-shrink:0"><div style="display:flex;gap:10px;align-items:center;padding:12px"><div style="font-weight:900;color:#E3485C">RAKOH ❤️</div><span style="font-size:11px;background:#ffe0e6;color:#E3485C;padding:4px 8px;border-radius:999px;font-weight:800">AMI 💗</span><span style="font-size:11px;background:#22c55e;color:white;padding:4px 8px;border-radius:999px;font-weight:800">NOUVEAU ✨</span><span style="font-size:12px;color:#888;margin-left:auto">Il y a 2 min</span></div><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&amp;q=80" style="width: 100%; height: 52%; object-fit: cover; display: none;" onerror="this.style.display='none'"><div style="padding:12px;flex:1"><b>Bonne nuit piso 💗</b><p style="font-size:14px;color:#333;margin-top:4px">J'ai passé une bonne journée sur TS. Et toi ?</p><p style="font-size:12px;color:#888;margin-top:4px">@rakoh</p></div><div style="display:flex;gap:8px;padding:0 12px 12px"><button onclick="likeActu(this)" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">❤️ <span>24</span></button><button onclick="commentActu('RAKOH ❤️')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">💬 Commenter</button><button onclick="shareActu('Bonne nuit piso 💗')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">↗️ Partager</button></div><div style="text-align:center;font-size:12px;color:#aaa;padding-bottom:8px">👆 Scroll vers le haut pour la suivante</div></div><div class="actuItem" data-type="ami" style="height:78vh;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;flex-direction:column;flex-shrink:0"><div style="display:flex;gap:10px;align-items:center;padding:12px"><div style="font-weight:900;color:#E3485C">Toky ✅</div><span style="font-size:11px;background:#ffe0e6;color:#E3485C;padding:4px 8px;border-radius:999px;font-weight:800">AMI 💗</span><span style="font-size:12px;color:#888;margin-left:auto">Il y a 1h</span></div><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&amp;q=80" style="width: 100%; height: 52%; object-fit: cover; display: none;" onerror="this.style.display='none'"><div style="padding:12px;flex:1"><b>J'ai créé TS 💗</b><p style="font-size:14px;color:#333;margin-top:4px">On apprend et on crée ensemble. Prochain projet : l'actualité !</p><p style="font-size:12px;color:#888;margin-top:4px">@toky_raks</p></div><div style="display:flex;gap:8px;padding:0 12px 12px"><button onclick="likeActu(this)" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">❤️ <span>56</span></button><button onclick="commentActu('Toky ✅')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">💬 Commenter</button><button onclick="shareActu('J\'ai créé TS 💗')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">↗️ Partager</button></div><div style="text-align:center;font-size:12px;color:#aaa;padding-bottom:8px">👆 Scroll vers le haut pour la suivante</div></div><div class="actuItem" data-type="pub" style="height:78vh;scroll-snap-align:start;background:#111;color:white;border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;flex-direction:column;flex-shrink:0"><div style="display:flex;gap:10px;align-items:center;padding:12px"><div style="font-weight:900">PUBLICITÉ 📢 - TS</div><span style="font-size:11px;background:#f59e0b;color:white;padding:4px 8px;border-radius:999px;font-weight:800">PUBLICITÉ 📢</span><span style="font-size:12px;color:#aaa;margin-left:auto">Sponsorisé</span></div><div style="height:52%;background:linear-gradient(135deg,#E3485C,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:64px">💗</div><div style="padding:12px;flex:1"><b>TS, le réseau pour apprendre ensemble</b><p style="font-size:14px;color:#ddd;margin-top:4px">Crée, apprends, partage avec tes amis. Code : TS2026</p></div><div style="display:flex;gap:8px;padding:0 12px 12px"><button onclick="copyInvite()" style="flex:1;border:0;background:#E3485C;color:white;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">Voir TS →</button><button onclick="likeActu(this)" style="border:0;background:#333;color:white;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer">❤️ <span>120</span></button></div><div style="text-align:center;font-size:12px;color:#777;padding-bottom:8px">👆 Scroll vers le haut pour la suivante</div></div><div class="actuItem" data-type="ami" style="height:78vh;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;flex-direction:column;flex-shrink:0"><div style="display:flex;gap:10px;align-items:center;padding:12px"><div style="font-weight:900;color:#E3485C">RAKOH ❤️</div><span style="font-size:11px;background:#ffe0e6;color:#E3485C;padding:4px 8px;border-radius:999px;font-weight:800">AMI 💗</span><span style="font-size:12px;color:#888;margin-left:auto">Il y a 1j</span></div><div style="height:52%;background:linear-gradient(135deg,#ffb86b,#E3485C);display:flex;align-items:center;justify-content:center;font-size:64px">🎬</div><div style="padding:12px;flex:1"><b>Mon nouveau projet 🎬</b><p style="font-size:14px;color:#333;margin-top:4px">Regarde ma story, j'ai mis de la musique !</p><p style="font-size:12px;color:#888;margin-top:4px">@rakoh</p></div><div style="display:flex;gap:8px;padding:0 12px 12px"><button onclick="likeActu(this)" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">❤️ <span>89</span></button><button onclick="commentActu('RAKOH ❤️')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">💬 Commenter</button><button onclick="shareActu('Mon nouveau projet 🎬')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">↗️ Partager</button></div><div style="text-align:center;font-size:12px;color:#aaa;padding-bottom:8px">👆 Scroll vers le haut pour la suivante</div></div></div>
+  <div id="actuFeed" style="padding: 14px 0px 0px; opacity: 1;"><div class="actuItem" data-type="ami" style="height:78vh;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;flex-direction:column;flex-shrink:0"><div style="display:flex;gap:10px;align-items:center;padding:12px"><div style="font-weight:900;color:#E3485C">RAKOH ❤️</div><span style="font-size:11px;background:#ffe0e6;color:#E3485C;padding:4px 8px;border-radius:999px;font-weight:800">AMI 💗</span><span style="font-size:11px;background:#22c55e;color:white;padding:4px 8px;border-radius:999px;font-weight:800">NOUVEAU ✨</span><span style="font-size:12px;color:#888;margin-left:auto">Il y a 2 min</span></div><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&amp;q=80" style="width: 100%; height: 52%; object-fit: cover; display: none;" onerror="this.style.display='none'"><div style="padding:12px;flex:1"><b>Bonne nuit piso 💗</b><p style="font-size:14px;color:#333;margin-top:4px">J'ai passé une bonne journée sur TS. Et toi ?</p><p style="font-size:12px;color:#888;margin-top:4px">@rakoh</p></div><div style="display:flex;gap:8px;padding:0 12px 12px"><button onclick="likeActu(this)" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">❤️ <span>24</span></button><button onclick="commentActu('RAKOH ❤️')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">💬 Commenter</button><button onclick="shareActu('Bonne nuit piso 💗')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">↗️ Partager</button></div><div style="text-align:center;font-size:12px;color:#aaa;padding-bottom:8px">👆 Scroll vers le haut pour la suivante</div></div><div class="actuItem" data-type="ami" style="height:78vh;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;flex-direction:column;flex-shrink:0"><div style="display:flex;gap:10px;align-items:center;padding:12px"><div style="font-weight:900;color:#E3485C">Toky ✅</div><span style="font-size:11px;background:#ffe0e6;color:#E3485C;padding:4px 8px;border-radius:999px;font-weight:800">AMI 💗</span><span style="font-size:12px;color:#888;margin-left:auto">Il y a 1h</span></div><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&amp;q=80" style="width: 100%; height: 52%; object-fit: cover; display: none;" onerror="this.style.display='none'"><div style="padding:12px;flex:1"><b>J'ai créé TS 💗</b><p style="font-size:14px;color:#333;margin-top:4px">On apprend et on crée ensemble. Prochain projet : l'actualité !</p><p style="font-size:12px;color:#888;margin-top:4px">@toky_raks</p></div><div style="display:flex;gap:8px;padding:0 12px 12px"><button onclick="likeActu(this)" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">❤️ <span>56</span></button><button onclick="commentActu('Toky ✅')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">💬 Commenter</button><button onclick="shareActu('J\'ai créé TS 💗')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">↗️ Partager</button></div><div style="text-align:center;font-size:12px;color:#aaa;padding-bottom:8px">👆 Scroll vers le haut pour la suivante</div></div><div class="actuItem" data-type="pub" style="height:78vh;scroll-snap-align:start;background:#111;color:white;border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;flex-direction:column;flex-shrink:0"><div style="display:flex;gap:10px;align-items:center;padding:12px"><div style="font-weight:900">PUBLICITÉ 📢 - TS</div><span style="font-size:11px;background:#f59e0b;color:white;padding:4px 8px;border-radius:999px;font-weight:800">PUBLICITÉ 📢</span><span style="font-size:12px;color:#aaa;margin-left:auto">Sponsorisé</span></div><div style="height:52%;background:linear-gradient(135deg,#E3485C,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:64px">💗</div><div style="padding:12px;flex:1"><b>TS, le réseau pour apprendre ensemble</b><p style="font-size:14px;color:#ddd;margin-top:4px">Crée, apprends, partage avec tes amis. Code : TS2026</p></div><div style="display:flex;gap:8px;padding:0 12px 12px"><button onclick="copyInvite()" style="flex:1;border:0;background:#E3485C;color:white;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">Voir TS →</button><button onclick="likeActu(this)" style="border:0;background:#333;color:white;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer">❤️ <span>120</span></button></div><div style="text-align:center;font-size:12px;color:#777;padding-bottom:8px">👆 Scroll vers le haut pour la suivante</div></div><div class="actuItem" data-type="ami" style="height:78vh;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;flex-direction:column;flex-shrink:0"><div style="display:flex;gap:10px;align-items:center;padding:12px"><div style="font-weight:900;color:#E3485C">RAKOH ❤️</div><span style="font-size:11px;background:#ffe0e6;color:#E3485C;padding:4px 8px;border-radius:999px;font-weight:800">AMI 💗</span><span style="font-size:12px;color:#888;margin-left:auto">Il y a 1j</span></div><div style="height:52%;background:linear-gradient(135deg,#ffb86b,#E3485C);display:flex;align-items:center;justify-content:center;font-size:64px">🎬</div><div style="padding:12px;flex:1"><b>Mon nouveau projet 🎬</b><p style="font-size:14px;color:#333;margin-top:4px">Regarde ma story, j'ai mis de la musique !</p><p style="font-size:12px;color:#888;margin-top:4px">@rakoh</p></div><div style="display:flex;gap:8px;padding:0 12px 12px"><button onclick="likeActu(this)" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">❤️ <span>89</span></button><button onclick="commentActu('RAKOH ❤️')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">💬 Commenter</button><button onclick="shareActu('Mon nouveau projet 🎬')" style="flex:1;border:0;background:#f1f1f1;padding:10px;border-radius:999px;font-weight:800;cursor:pointer">↗️ Partager</button></div><div style="text-align:center;font-size:12px;color:#aaa;padding-bottom:8px">👆 Scroll vers le haut pour la suivante</div></div></div>
 
   <!-- Shorts rapide -->
   <div style="padding:14px">
@@ -602,7 +643,7 @@ header{ background:white !important; }
 <div class="card" style="margin-top:8px"><button class="btn-ghost" onclick="show('accueil')">← Retour Accueil</button></div>
 </div>
 
-<div id="mp" style="display:none;background:#111;color:white;border-radius:16px;overflow:hidden;margin:14px">
+<div id="mp" style="display: block; background: rgb(17, 17, 17); color: white; border-radius: 16px; overflow: hidden; margin: 14px;" class="ts-fullscreen"><div class="ts-back-bar"><button onclick="goBackToAccueil()" title="Retour Accueil">←</button><b>💬 MP</b><button onclick="openUsageSettings()" title="Paramètres">⚙️</button></div>
 <div style="padding:14px">
 <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:28px;color:white">Discussions</h2><div style="display:flex;gap:10px"><button onclick="openStoryCreator()" style="border:0;background:#333;color:white;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer">📷</button><button onclick="show('accueil')" style="border:0;background:#25D366;color:white;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer">✏️</button></div></div>
 <input placeholder="🔍 Rechercher ou demander à IA..." style="background:#333;color:white;border:0;border-radius:999px;margin-top:12px" oninput="filterMP(this.value)">
@@ -769,14 +810,14 @@ header{ background:white !important; }
 
 
 <!-- ===== BARRE V23 comme photo 2, sans numéros rouges ===== -->
-<nav id="bottomNav" class="" style="display:none"></nav>
+<nav id="bottomNav" class="hidden" style="display:none"></nav>
 <div id="tsBarV23" style="display: none;">
-  <button data-bar="accueil" onclick="show('accueil'); tsBarActive(this)" class="tsBarBtn active"><span class="tsBarIcon">🏠</span></button>
-  <button data-bar="shorts" onclick="show('shorts'); tsBarActive(this)" class="tsBarBtn"><span class="tsBarIcon">🎬</span></button>
-  <button data-bar="amis" onclick="show('amis'); tsBarActive(this)" class="tsBarBtn"><span class="tsBarIcon">👥</span></button>
-  <button data-bar="projetsSection" onclick="openProjets(); tsBarActive(this)" class="tsBarBtn"><span class="tsBarIcon">🛍️</span></button>
-  <button data-bar="notif" onclick="openNotif(); tsBarActive(this)" class="tsBarBtn"><span class="tsBarIcon">🔔</span></button>
-  <button data-bar="profil" onclick="show('profil'); tsBarActive(this)" class="tsBarBtn"><span class="tsBarIcon">👤</span></button>
+  <button data-bar="accueil" onclick="tsBarOpen('accueil', this)" class="tsBarBtn"><span class="tsBarIcon tsIconHome">🏠</span></button>
+  <button data-bar="shorts" onclick="tsBarOpen('shorts', this)" class="tsBarBtn"><span class="tsBarIcon tsIconShorts">🎬</span></button>
+  <button data-bar="amis" onclick="tsBarOpen('amis', this)" class="tsBarBtn"><span class="tsBarIcon tsIconAmis">👥</span></button>
+  <button data-bar="projetsSection" onclick="tsBarOpen('projetsSection', this)" class="tsBarBtn"><span class="tsBarIcon tsIconProjet">🛍️</span></button>
+  <button data-bar="notif" onclick="tsBarOpen('notif', this)" class="tsBarBtn active"><span class="tsBarIcon tsIconNotif">🔔</span></button>
+  <button data-bar="profil" onclick="tsBarOpen('profil', this)" class="tsBarBtn"><span class="tsBarIcon tsIconProfil">👤</span></button>
 </div>
 
 
@@ -1927,7 +1968,7 @@ window.addEventListener('scroll', function(){
 
   <div style="background:white;border-radius:16px;padding:14px;margin-top:12px">
     <h3>ℹ️ Infos des modifications</h3>
-    <p style="font-size:13px;color:#444;margin-top:6px"><b>V29 - Phrase déplacée :</b><br>• Phrase « Ton nom reste ton nom, tu gardes ton pseudo. » enlevée de sous Homme / Femme.<br>• Phrase remise en bas de Ton nom.<br><br><b>V28 - Genres :</b><br>• Genre -&gt; <b>Genres</b> avec S. <br>• Enlevé « - En premier » après Genres.<br>• Ordre gardé : Genres, Prénom, Nom, Date, Lieu, E-mail, Pseudo @ts, Mot de passe.<br><br><b>V27 - Genre en premier :</b><br>• Ordre maintenant : <b>Genre</b>, Prénom, Nom, Date de naissance, Lieu de naissance, E-mail, Pseudo @ts, Mot de passe.<br>• Genre en tout premier, avant Prénom.<br><br><b>V26 - Nouveau formulaire dans ton ordre :</b><br>• Ordre : Prénom, Nom, Date de naissance, Lieu de naissance, E-mail, Pseudo, Mot de passe.<br>• 2. Choisir supprimé.<br>• Pseudo : bouton 🎲 Au hasard qui choisit un pseudo qui finit par @ts. Tu peux modifier avant @ts, mais @ts reste toujours, non modifiable.<br>• Mail : 1 seule fonction pour réinitialiser par mail, pas de doublon avec l'ancienne version.<br>• Mot de passe : 10 caractères minimum, sinon ça ne crée pas. Si oublié, réinitialiser avec ton mail.<br><br><b>V25 - Tout ce que tu as demandé :</b><br>• Choisir parmi 3 : 1, 2, 3. Nom en haut, pseudo en bas, séparés, pas l'un sur l'autre.<br>• Paramètres d'utilisation : dans un fichier comme les autres, avec ← retour.<br>• 1 seule barre de recherche : celle du haut effacée, il reste celle du fil.<br>• En haut : plus de Profil, plus de IA à côté du profil. Juste logo + 🔔 + ⚙️.<br>• En haut : plus d'Apprendre à côté de Projet. Apprendre est en bas, dans son fichier.<br>• Actualiser : gros bouton dans Accueil, 1 toucher, pas besoin d'écrire.<br><br><b>V24 - Fix bizarre :</b><br>• Fix : 1 seule recherche, 1 seule fois les 4 boutons, 1 seul Tout / Amis / Publicités. Plus de doublon.<br>• Fix : Notifications lisibles, texte noir sur blanc, plus de texte blanc invisible.<br>• Fil exactement comme photo 2 : propre, comme ton image.<br><br><b>V23 - Tout en bleu / vert / un peu rose comme photo 1 :</b><br>• Tout TS en pastel : Shorts bleu clair, Projet vert clair, Apprendre rose clair, IA bleu clair, Photo rose foncé, Tout noir.<br>• Barre comme photo 2 : blanche, ronde, flottante, 6 icônes, Accueil bleu quand actif.<br>• <b>Sans numéros rouges</b> : aucun 1, 1, 3 sur la barre, aucun point rouge.<br><br><b>V22 - Fil comme ton image :</b><br>• Fil comme ton image : Recherche IA, 4 boutons Shorts / Projet / Apprendre / IA, Quoi de neuf + Photo, Tout / Amis / Publicités, post avec photo, J'aime / Commenter / Partager.<br>• Couleurs V21 gardées : noir exact #17161C, crème #F0EFE8, rose #E3485C.<br><br><b>V21 - Exactement comme ton image :</b><br>• Même fond noir exact <b>#17161C</b><br>• Même T crème exact <b>#F0EFE8</b><br>• Même S rose exact <b>#E3485C</b><br>• Même logo, c'est ta vraie image, pas une copie<br>• Même configuration : coins arrondis, boutons ronds, tout en noir + crème + rose<br><br><b>V20 - Nouveau design :</b><br>• Nouveau logo TS comme ton image : <b>T en crème, S en rose</b>, sur fond noir élégant.<br>• Toute l'appli en noir élégant + crème + rose, plus ou moins pareil que ton image.<br>• Les boutons rouges sont devenus rose élégant.<br><br><b>V19 :</b><br>• Boutons : 1 seul rouge à la fois. Quand tu touches MP, seul MP est rouge. Quand tu reviens sur Accueil, seul Accueil est rouge. Les autres redeviennent blancs.<br><br><b>V18 :</b><br>• Chaque écran prend tout l'écran (MP, Profil, Shorts...) - on sort du fil<br>• MP réparé : 1 seul message, pas de doublon, on ne se reçoit plus soi-même. Chaque téléphone a son ID.<br>• Si tu te reçois toi-même : les 2 téléphones ont le même compte. Chacun son compte (Toky / RAKOH) + bouton Changer de compte dans MP.<br><br><b>V17 :</b><br>• Écran stable + pas de zoom double-clic<br>• Textes d'explications déplacés ici (Accueil + MP nettoyés)<br>• MP réparé : les messages partent vraiment en Firebase, les 2 téléphones reçoivent<br>• Discussions : la liste montre le vrai dernier message, pas un faux exemple<br>• Messages : boîte plus grande pour voir le dernier message</p>
+    <p style="font-size:13px;color:#444;margin-top:6px"><b>V33 - Actualiser a sa propre fonction :</b><br>• Bouton 🔄 Actualiser dans Accueil a maintenant sa fonction à lui : <b>actualiserAccueil()</b>, rien que pour lui.<br>• Tu touches, ça remonte en haut, ça remet sur Tout, ça recharge le fil, ça dit « ✅ Actualisé ! », pas besoin d'écrire.<br><br><b>V32 - Tous accessibles :</b><br>• Chaque icône de la barre flottante ouvre vraiment son écran.<br>• Grosse zone pour toucher : 56px de haut, tu peux toucher même avec le doigt.<br>• MP en haut aussi accessible, grosse zone.<br>• Si une fonction bug, l'écran s'ouvre quand même.<br><br><b>V31 - Barre flottante comme ta photo, couleurs TS :</b><br>• Barre blanche, ronde, flottante, comme ta photo.<br>• 6 icônes colorées : 🏠 Accueil, 🎬 Shorts, 👥 Amis, 🛍️ Projet, 🔔 Notifications, 👤 Profil.<br>• Accueil actif : ovale bleu clair derrière la maison, comme ta photo.<br>• Couleurs TS gardées : bleu / vert / rose pastel, pas de numéros rouges.<br><br><b>V30 - Cloche -&gt; MP :</b><br>• Cloche Notifications en haut, à côté de ⚙️, supprimée.<br>• Remplacée par <b>💬 MP</b> en haut, bleu clair, pour que tu aies de nouveau accès à MP.<br>• MP gardé avec les mêmes Maj : style Messenger, heure 5 min / Hier, sons, swipe répondre, tiens 1 sec réagir, swipe copier, appels, micro, envoi qui marche.<br>• Notifications restent accessibles en bas, dans la barre (🔔).<br><br><b>V29 - Phrase déplacée :</b><br>• Phrase « Ton nom reste ton nom, tu gardes ton pseudo. » enlevée de sous Homme / Femme.<br>• Phrase remise en bas de Ton nom.<br><br><b>V28 - Genres :</b><br>• Genre -&gt; <b>Genres</b> avec S. <br>• Enlevé « - En premier » après Genres.<br>• Ordre gardé : Genres, Prénom, Nom, Date, Lieu, E-mail, Pseudo @ts, Mot de passe.<br><br><b>V27 - Genre en premier :</b><br>• Ordre maintenant : <b>Genre</b>, Prénom, Nom, Date de naissance, Lieu de naissance, E-mail, Pseudo @ts, Mot de passe.<br>• Genre en tout premier, avant Prénom.<br><br><b>V26 - Nouveau formulaire dans ton ordre :</b><br>• Ordre : Prénom, Nom, Date de naissance, Lieu de naissance, E-mail, Pseudo, Mot de passe.<br>• 2. Choisir supprimé.<br>• Pseudo : bouton 🎲 Au hasard qui choisit un pseudo qui finit par @ts. Tu peux modifier avant @ts, mais @ts reste toujours, non modifiable.<br>• Mail : 1 seule fonction pour réinitialiser par mail, pas de doublon avec l'ancienne version.<br>• Mot de passe : 10 caractères minimum, sinon ça ne crée pas. Si oublié, réinitialiser avec ton mail.<br><br><b>V25 - Tout ce que tu as demandé :</b><br>• Choisir parmi 3 : 1, 2, 3. Nom en haut, pseudo en bas, séparés, pas l'un sur l'autre.<br>• Paramètres d'utilisation : dans un fichier comme les autres, avec ← retour.<br>• 1 seule barre de recherche : celle du haut effacée, il reste celle du fil.<br>• En haut : plus de Profil, plus de IA à côté du profil. Juste logo + 🔔 + ⚙️.<br>• En haut : plus d'Apprendre à côté de Projet. Apprendre est en bas, dans son fichier.<br>• Actualiser : gros bouton dans Accueil, 1 toucher, pas besoin d'écrire.<br><br><b>V24 - Fix bizarre :</b><br>• Fix : 1 seule recherche, 1 seule fois les 4 boutons, 1 seul Tout / Amis / Publicités. Plus de doublon.<br>• Fix : Notifications lisibles, texte noir sur blanc, plus de texte blanc invisible.<br>• Fil exactement comme photo 2 : propre, comme ton image.<br><br><b>V23 - Tout en bleu / vert / un peu rose comme photo 1 :</b><br>• Tout TS en pastel : Shorts bleu clair, Projet vert clair, Apprendre rose clair, IA bleu clair, Photo rose foncé, Tout noir.<br>• Barre comme photo 2 : blanche, ronde, flottante, 6 icônes, Accueil bleu quand actif.<br>• <b>Sans numéros rouges</b> : aucun 1, 1, 3 sur la barre, aucun point rouge.<br><br><b>V22 - Fil comme ton image :</b><br>• Fil comme ton image : Recherche IA, 4 boutons Shorts / Projet / Apprendre / IA, Quoi de neuf + Photo, Tout / Amis / Publicités, post avec photo, J'aime / Commenter / Partager.<br>• Couleurs V21 gardées : noir exact #17161C, crème #F0EFE8, rose #E3485C.<br><br><b>V21 - Exactement comme ton image :</b><br>• Même fond noir exact <b>#17161C</b><br>• Même T crème exact <b>#F0EFE8</b><br>• Même S rose exact <b>#E3485C</b><br>• Même logo, c'est ta vraie image, pas une copie<br>• Même configuration : coins arrondis, boutons ronds, tout en noir + crème + rose<br><br><b>V20 - Nouveau design :</b><br>• Nouveau logo TS comme ton image : <b>T en crème, S en rose</b>, sur fond noir élégant.<br>• Toute l'appli en noir élégant + crème + rose, plus ou moins pareil que ton image.<br>• Les boutons rouges sont devenus rose élégant.<br><br><b>V19 :</b><br>• Boutons : 1 seul rouge à la fois. Quand tu touches MP, seul MP est rouge. Quand tu reviens sur Accueil, seul Accueil est rouge. Les autres redeviennent blancs.<br><br><b>V18 :</b><br>• Chaque écran prend tout l'écran (MP, Profil, Shorts...) - on sort du fil<br>• MP réparé : 1 seul message, pas de doublon, on ne se reçoit plus soi-même. Chaque téléphone a son ID.<br>• Si tu te reçois toi-même : les 2 téléphones ont le même compte. Chacun son compte (Toky / RAKOH) + bouton Changer de compte dans MP.<br><br><b>V17 :</b><br>• Écran stable + pas de zoom double-clic<br>• Textes d'explications déplacés ici (Accueil + MP nettoyés)<br>• MP réparé : les messages partent vraiment en Firebase, les 2 téléphones reçoivent<br>• Discussions : la liste montre le vrai dernier message, pas un faux exemple<br>• Messages : boîte plus grande pour voir le dernier message</p>
   </div>
 </div>
 
@@ -2393,6 +2434,84 @@ document.addEventListener('DOMContentLoaded', function(){
     alert('Mot de passe changé avec ton mail. Tu peux te reconnecter.');
   };
 })();
+</script>
+
+
+<script>
+// V30 - Cloche en haut supprimée, remplacée par MP. MP accessible de nouveau, mêmes Maj MP gardées.
+window.tsBarActiveMP = function(){
+  // Met MP actif dans la barre du bas si elle a un bouton MP, sinon met Notifications
+  document.querySelectorAll('#tsBarV23 .tsBarBtn').forEach(function(b){ b.classList.remove('active'); });
+  // On cherche le bouton MP / Notifications dans la barre du bas
+  var mpBtn = document.querySelector('#tsBarV23 [data-bar="notif"]');
+  if(mpBtn) mpBtn.classList.add('active');
+};
+</script>
+
+
+<script>
+// V32 - Tous accessibles : chaque icône de la barre ouvre vraiment son écran, même si une fonction bug
+(function(){
+  function safeShow(id){
+    try{ if(window.show) window.show(id); }catch(e){ console.log(e); }
+    // Si l'écran ne s'affiche pas, on force l'affichage
+    setTimeout(function(){
+      var el=document.getElementById(id);
+      if(el && el.classList.contains('hidden')){ el.classList.remove('hidden'); el.style.display='block'; }
+    }, 100);
+  }
+  window.tsBarOpen = function(target, btn){
+    window.tsBarActive(btn);
+    if(target==='accueil') safeShow('accueil');
+    if(target==='shorts') safeShow('shorts');
+    if(target==='amis') safeShow('amis');
+    if(target==='projetsSection'){ try{ if(window.openProjets) window.openProjets(); else safeShow('projetsSection'); }catch(e){ safeShow('projetsSection'); } }
+    if(target==='notif'){ try{ if(window.openNotif) window.openNotif(); }catch(e){} }
+    if(target==='profil') safeShow('profil');
+  };
+})();
+</script>
+
+
+<script>
+// V33 - Actualiser a sa propre fonction à lui, dans Accueil, pas besoin d'écrire
+window.actualiserAccueil = function(){
+  var btn = document.getElementById('btnActualiserAccueil');
+  if(btn){
+    btn.disabled = true;
+    btn.textContent = '🔄 Actualisation...';
+    btn.style.opacity = '0.7';
+  }
+  // 1. Remonte en haut de Accueil, sans besoin d'écrire
+  window.scrollTo(0, 0);
+  var acc = document.getElementById('accueil');
+  if(acc) acc.scrollTop = 0;
+  // 2. Remet le filtre sur Tout
+  try{ if(window.filterActu) window.filterActu('tout'); }catch(e){}
+  // 3. Recharge les posts : si Firebase / local, on relance, sinon on ré-affiche le fil
+  try{
+    var feed = document.getElementById('actuFeed');
+    if(feed){
+      // Petit effet : on fait clignoter le fil pour montrer que ça actualise
+      feed.style.opacity = '0.5';
+      setTimeout(function(){ feed.style.opacity = '1'; }, 400);
+    }
+    // Si il y a une fonction de chargement des posts, on l'appelle
+    if(window.loadPosts) window.loadPosts();
+    if(window.loadActu) window.loadActu();
+  }catch(e){}
+  // 4. Après 800ms, on remet le bouton comme avant, avec un petit message
+  setTimeout(function(){
+    if(btn){
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      btn.textContent = '✅ Actualisé ! - Touche pour actualiser encore';
+      setTimeout(function(){ btn.textContent = '🔄 Actualiser - Touche, pas besoin d\'écrire'; }, 1500);
+    }
+  }, 800);
+};
+// Pour compat : refreshAccueil appelle maintenant actualiserAccueil, c'est la même fonction à lui
+window.refreshAccueil = function(){ window.actualiserAccueil(); };
 </script>
 
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
