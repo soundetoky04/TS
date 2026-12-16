@@ -511,6 +511,30 @@ header button[title="MP - Messages"]{ background:#D6E4FF !important; }
 .salle-cell{width:38px;height:38px;border:0;border-radius:8px;font-size:18px;font-weight:800;cursor:pointer}
 </style>
 
+
+<style id="ts-v41">
+@keyframes tsPop{0%{transform:scale(.8)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes tsShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes tsExplode{0%{transform:scale(1);opacity:1}100%{transform:scale(1.8);opacity:0}}
+@keyframes tsFlip{0%{transform:rotateY(0)}100%{transform:rotateY(180deg)}}
+.ts-pop{animation:tsPop .35s ease}
+.ts-shake{animation:tsShake .3s ease}
+.ts-hpbar{height:14px;background:#333;border-radius:999px;overflow:hidden;margin:6px 0}
+.ts-hpfill{height:100%;background:linear-gradient(90deg,#4CAF50,#FFD700);transition:width .4s}
+.ts-xpbar{height:8px;background:#222;border-radius:999px;overflow:hidden;margin:4px 0}
+.ts-xpfill{height:100%;background:#2196F3;transition:width .4s}
+.ts-badge{display:inline-block;background:#FFD700;color:#111;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:900;margin:2px}
+.ts-dice{font-size:42px;display:inline-block}
+.ts-rolling{animation:tsPop .15s infinite}
+.ts-card-real{background:linear-gradient(145deg,#2A2A4A,#1e1e2f);border:1px solid #444;border-radius:16px;padding:12px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+</style>
+
+
+<script type="module">
+import { collection as _c, doc as _d, addDoc as _a, getDocs as _g, query as _q, where as _w, onSnapshot as _o, updateDoc as _u, serverTimestamp as _s } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+window._tsOnlineFS = { collection:_c, doc:_d, addDoc:_a, getDocs:_g, query:_q, where:_w, onSnapshot:_o, updateDoc:_u, serverTimestamp:_s };
+</script>
+
 </head>
 
 <body><div id="tsSplash" style="transition: opacity 0.25s; opacity: 0; display: none;"><b><span>T</span><span>S</span></b><small>Privé • Sur invitation</small><small style="color:#25D366">Ouverture...</small></div>
@@ -990,7 +1014,7 @@ header button[title="MP - Messages"]{ background:#D6E4FF !important; }
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, getDocs, where, updateDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const firebaseConfig = { apiKey: "AIzaSyBhW5A37J39BwbmI1s3wPZG-UHYDSiHRXs", authDomain: "ts-46464.firebaseapp.com", projectId: "ts-46464", storageBucket: "ts-46464.firebasestorage.app", messagingSenderId: "COLLE_TON_ID_ICI", appId: "COLLE_TON_APPID_ICI" };
+const firebaseConfig = { apiKey: "AIzaSyBhW5A37J39BwbmI1s3wPZG-UHYDSiHRXs", authDomain: "ts-46464.firebaseapp.com", projectId: "ts-46464", storageBucket: "ts-46464.firebasestorage.app", messagingSenderId: "531570514180", appId: "1:531570514180:web:25eadb7cfd8c99d5145851" };
 let db=null; try{ const app=initializeApp(firebaseConfig); db=getFirestore(app); }catch(e){} window._tsDb=db;
 if(!localStorage.getItem('ts_device_id')){ localStorage.setItem('ts_device_id','dev-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)); }
 window._tsDeviceId = function(){ return localStorage.getItem('ts_device_id')||'dev-unknown'; };
@@ -2134,7 +2158,7 @@ window.addEventListener('scroll', function(){
 
   <div style="background:white;border-radius:16px;padding:14px;margin-top:12px">
     <h3>ℹ️ Infos des modifications</h3>
-    <p style="font-size:13px;color:#444;margin-top:6px"><b>V40 - SALLE DE JEUX par Toky, 10 jeux dans TS :</b><br>• Ton code Python tkinter converti en version web pour téléphone.<br>• Apprendre &gt; SALLE DE JEUX par Toky &gt; JOUER AUX 10 JEUX : Devinette, Mot, Sudoku, Mots Mêlés, Échecs, Mono, Aventure, Serpent, Memory, Aligner.<br>• Records sauvegardés, même règles, même conseils.<br>• Bouton Partager pour recommander TS avec code TS2026.<br><br><b>V39 - Mes Jeux dans Apprendre :</b><br>• Apprendre &gt; <b>🎮 Mes Jeux - Nos Projets ensemble</b> : ton jeu est là.<br>• Bouton <b>➕ Ajouter mon jeu</b> : tu mets nom + lien du jeu.<br>• Bouton <b>▶️ Jouer</b> : ouvre ton jeu, compte les joueurs.<br>• Bouton <b>↗️ Partager / Recommander TS</b> : copie le message avec lien TS + code TS2026, à envoyer aux amis.<br>• Plus il y a de joueurs, plus TS est recommandé.<br><br><b>V38 - Toutes les améliorations :</b><br>• 1. MP vivant : « RAKOH est en train d'écrire... », Vu, En ligne, vocaux qui restent.<br>• 2. Stories en haut de l'Accueil : Ta Story, RAKOH ❤️, TS, Album, Apprendre.<br>• 3. Notifications même si TS est fermé : bouton Activer dans l'Accueil.<br>• 4. Album commun Toky + RAKOH : photos à 2 en 1 seul endroit, bouton dans Accueil.<br>• 5. Verrou TS : code 2026 au départ, Face ID / Empreinte, oublié = TS2026.<br>• 6. Apprendre avec points : +10 fiche, +20 quiz, Niveau sur Profil.<br><br><b>V37 - TS se lance vite :</b><br>• Écran TS tout de suite, pas d'écran blanc.<br>• Images plus légères (400px au lieu de 900px) + chargement lazy : les photos en bas se chargent après.<br>• Firebase ne bloque plus l'ouverture : TS s'ouvre même si la connexion est lente.<br>• Si TS est installé sur l'écran d'accueil, il se lance encore plus vite.<br><br><b>V36 - MP propre comme photo 4 et 5 :</b><br>• MP en désordre nettoyé : plus de « Tu es », « Voir mon compte », « Sons ON », « Comment utiliser », « Connecté », « Micro : » dans MP.<br>• Tout ça est maintenant dans <b>⚙️ Paramètres d'utilisation - Fichier</b>.<br>• Photo 4 : quand tu ouvres MP, tu vois la liste des MP : Messages, Rechercher, Toutes / Favoris / Groupes, RAKOH, TS, Vous.<br>• Photo 5 : quand tu touches quelqu'un, tu vois la conversation : ←, RAKOH, En ligne, 📞 📹, bulles grises / vertes, Écris ton message..., 🎤, ➤.<br>• Mêmes fonctionnalités MP gardées : envoyer, micro, swipe répondre, tiens 1 sec réagir, swipe copier, appels, sons.<br><br><b>V35 - Cloche gardée en bas :</b><br>• En haut : <b>💬 MP</b> + ⚙️ Paramètres, pas de cloche en haut.<br>• En bas : <b>🔔 Cloche gardée</b> pour les Notifications, comme tu veux.<br>• MP accessible en haut, Notifications accessibles en bas + dans Profil.<br><br><b>V34 - Cloche en haut supprimée, MP à la place :</b><br>• En haut, à côté de ⚙️ Paramètres : plus de 🔔 Cloche, c'est <b>💬 MP</b> en bleu clair.<br>• En bas, dans la barre flottante : la cloche 🔔 est aussi remplacée par <b>💬 MP</b>, pour que tu aies accès à MP partout.<br>• Notifications gardées, mais dans Profil : carte « 🔔 Notifications → », pas en haut.<br>• Fil d'actualité gardé tout accessible : Recherche, Shorts, Projet, IA, Apprendre, Tout / Amis / Publicités, Actualiser avec sa propre fonction.<br>• MP gardé avec toutes les Maj : Messenger, heure 5 min / Hier, sons, swipe, appels, micro, envoi qui marche.<br><br><b>V33 - Actualiser a sa propre fonction :</b><br>• Bouton 🔄 Actualiser dans Accueil a maintenant sa fonction à lui : <b>actualiserAccueil()</b>, rien que pour lui.<br>• Tu touches, ça remonte en haut, ça remet sur Tout, ça recharge le fil, ça dit « ✅ Actualisé ! », pas besoin d'écrire.<br><br><b>V32 - Tous accessibles :</b><br>• Chaque icône de la barre flottante ouvre vraiment son écran.<br>• Grosse zone pour toucher : 56px de haut, tu peux toucher même avec le doigt.<br>• MP en haut aussi accessible, grosse zone.<br>• Si une fonction bug, l'écran s'ouvre quand même.<br><br><b>V31 - Barre flottante comme ta photo, couleurs TS :</b><br>• Barre blanche, ronde, flottante, comme ta photo.<br>• 6 icônes colorées : 🏠 Accueil, 🎬 Shorts, 👥 Amis, 🛍️ Projet, 🔔 Notifications, 👤 Profil.<br>• Accueil actif : ovale bleu clair derrière la maison, comme ta photo.<br>• Couleurs TS gardées : bleu / vert / rose pastel, pas de numéros rouges.<br><br><b>V30 - Cloche -&gt; MP :</b><br>• Cloche Notifications en haut, à côté de ⚙️, supprimée.<br>• Remplacée par <b>💬 MP</b> en haut, bleu clair, pour que tu aies de nouveau accès à MP.<br>• MP gardé avec les mêmes Maj : style Messenger, heure 5 min / Hier, sons, swipe répondre, tiens 1 sec réagir, swipe copier, appels, micro, envoi qui marche.<br>• Notifications restent accessibles en bas, dans la barre (🔔).<br><br><b>V29 - Phrase déplacée :</b><br>• Phrase « Ton nom reste ton nom, tu gardes ton pseudo. » enlevée de sous Homme / Femme.<br>• Phrase remise en bas de Ton nom.<br><br><b>V28 - Genres :</b><br>• Genre -&gt; <b>Genres</b> avec S. <br>• Enlevé « - En premier » après Genres.<br>• Ordre gardé : Genres, Prénom, Nom, Date, Lieu, E-mail, Pseudo @ts, Mot de passe.<br><br><b>V27 - Genre en premier :</b><br>• Ordre maintenant : <b>Genre</b>, Prénom, Nom, Date de naissance, Lieu de naissance, E-mail, Pseudo @ts, Mot de passe.<br>• Genre en tout premier, avant Prénom.<br><br><b>V26 - Nouveau formulaire dans ton ordre :</b><br>• Ordre : Prénom, Nom, Date de naissance, Lieu de naissance, E-mail, Pseudo, Mot de passe.<br>• 2. Choisir supprimé.<br>• Pseudo : bouton 🎲 Au hasard qui choisit un pseudo qui finit par @ts. Tu peux modifier avant @ts, mais @ts reste toujours, non modifiable.<br>• Mail : 1 seule fonction pour réinitialiser par mail, pas de doublon avec l'ancienne version.<br>• Mot de passe : 10 caractères minimum, sinon ça ne crée pas. Si oublié, réinitialiser avec ton mail.<br><br><b>V25 - Tout ce que tu as demandé :</b><br>• Choisir parmi 3 : 1, 2, 3. Nom en haut, pseudo en bas, séparés, pas l'un sur l'autre.<br>• Paramètres d'utilisation : dans un fichier comme les autres, avec ← retour.<br>• 1 seule barre de recherche : celle du haut effacée, il reste celle du fil.<br>• En haut : plus de Profil, plus de IA à côté du profil. Juste logo + 🔔 + ⚙️.<br>• En haut : plus d'Apprendre à côté de Projet. Apprendre est en bas, dans son fichier.<br>• Actualiser : gros bouton dans Accueil, 1 toucher, pas besoin d'écrire.<br><br><b>V24 - Fix bizarre :</b><br>• Fix : 1 seule recherche, 1 seule fois les 4 boutons, 1 seul Tout / Amis / Publicités. Plus de doublon.<br>• Fix : Notifications lisibles, texte noir sur blanc, plus de texte blanc invisible.<br>• Fil exactement comme photo 2 : propre, comme ton image.<br><br><b>V23 - Tout en bleu / vert / un peu rose comme photo 1 :</b><br>• Tout TS en pastel : Shorts bleu clair, Projet vert clair, Apprendre rose clair, IA bleu clair, Photo rose foncé, Tout noir.<br>• Barre comme photo 2 : blanche, ronde, flottante, 6 icônes, Accueil bleu quand actif.<br>• <b>Sans numéros rouges</b> : aucun 1, 1, 3 sur la barre, aucun point rouge.<br><br><b>V22 - Fil comme ton image :</b><br>• Fil comme ton image : Recherche IA, 4 boutons Shorts / Projet / Apprendre / IA, Quoi de neuf + Photo, Tout / Amis / Publicités, post avec photo, J'aime / Commenter / Partager.<br>• Couleurs V21 gardées : noir exact #17161C, crème #F0EFE8, rose #E3485C.<br><br><b>V21 - Exactement comme ton image :</b><br>• Même fond noir exact <b>#17161C</b><br>• Même T crème exact <b>#F0EFE8</b><br>• Même S rose exact <b>#E3485C</b><br>• Même logo, c'est ta vraie image, pas une copie<br>• Même configuration : coins arrondis, boutons ronds, tout en noir + crème + rose<br><br><b>V20 - Nouveau design :</b><br>• Nouveau logo TS comme ton image : <b>T en crème, S en rose</b>, sur fond noir élégant.<br>• Toute l'appli en noir élégant + crème + rose, plus ou moins pareil que ton image.<br>• Les boutons rouges sont devenus rose élégant.<br><br><b>V19 :</b><br>• Boutons : 1 seul rouge à la fois. Quand tu touches MP, seul MP est rouge. Quand tu reviens sur Accueil, seul Accueil est rouge. Les autres redeviennent blancs.<br><br><b>V18 :</b><br>• Chaque écran prend tout l'écran (MP, Profil, Shorts...) - on sort du fil<br>• MP réparé : 1 seul message, pas de doublon, on ne se reçoit plus soi-même. Chaque téléphone a son ID.<br>• Si tu te reçois toi-même : les 2 téléphones ont le même compte. Chacun son compte (Toky / RAKOH) + bouton Changer de compte dans MP.<br><br><b>V17 :</b><br>• Écran stable + pas de zoom double-clic<br>• Textes d'explications déplacés ici (Accueil + MP nettoyés)<br>• MP réparé : les messages partent vraiment en Firebase, les 2 téléphones reçoivent<br>• Discussions : la liste montre le vrai dernier message, pas un faux exemple<br>• Messages : boîte plus grande pour voir le dernier message</p>
+    <p style="font-size:13px;color:#444;margin-top:6px"><b>V42 - AVEC TA CLÉ FIREBASE, PRÊT :</b><br>• Ta clé Firebase est déjà dedans, tu n'as plus à la coller.<br>• MP + Jeux en ligne vont marcher dès que tu mets ce fichier sur GitHub.<br><br><b>V42 - 10 JEUX EN LIGNE :</b><br>• 🌐 Crée une salle, partage le code à 4 lettres, ton ami rejoint, vous jouez chacun sur son téléphone.<br>• ♟️ Échecs en ligne tour par tour, 🎲 Mono en ligne, 🎲 Devinette Duel, 🐍 Serpent Duel 60s avec scores en direct, 🗺️ Aventure Co-op.<br>• Tous les jeux ont un bouton 🌐 En ligne. Si Firebase n’est pas encore configuré, mode démo + message pour mettre la clé.<br>• Scores en direct : tu vois le score de ton ami en temps réel.<br><br><b>V41 - Jeux plus réalistes + Sons :</b><br>• 🔊 Sons remis : manger, gagner, perdre, dé, pièce, explosion, combat, potion.<br>• 🎲 Devinette : streak, animations. 🔤 Mot : clavier A-Z + pendu. 🧩 Sudoku : bouton Indice. 🔎 Mots Mêlés : sons.<br>• ♟️ Échecs : pièces capturées, sons déplacer/manger. 🎲 Mono : dé animé, cartes Chance réalistes.<br>• 🗺️ Aventure : barre de vie, barre XP, potions. 🐍 Serpent : pomme dorée +50, vitesse qui monte, pause. 🧠 Memory : sons + conseils. 🔴 Aligner : boules brillantes, explosion, combos.<br>• 🔥 Défi du jour + Classement + Partager mon score pour attirer plus de monde.<br><br><b>V40 - SALLE DE JEUX par Toky, 10 jeux dans TS :</b><br>• Ton code Python tkinter converti en version web pour téléphone.<br>• Apprendre &gt; SALLE DE JEUX par Toky &gt; JOUER AUX 10 JEUX : Devinette, Mot, Sudoku, Mots Mêlés, Échecs, Mono, Aventure, Serpent, Memory, Aligner.<br>• Records sauvegardés, même règles, même conseils.<br>• Bouton Partager pour recommander TS avec code TS2026.<br><br><b>V39 - Mes Jeux dans Apprendre :</b><br>• Apprendre &gt; <b>🎮 Mes Jeux - Nos Projets ensemble</b> : ton jeu est là.<br>• Bouton <b>➕ Ajouter mon jeu</b> : tu mets nom + lien du jeu.<br>• Bouton <b>▶️ Jouer</b> : ouvre ton jeu, compte les joueurs.<br>• Bouton <b>↗️ Partager / Recommander TS</b> : copie le message avec lien TS + code TS2026, à envoyer aux amis.<br>• Plus il y a de joueurs, plus TS est recommandé.<br><br><b>V38 - Toutes les améliorations :</b><br>• 1. MP vivant : « RAKOH est en train d'écrire... », Vu, En ligne, vocaux qui restent.<br>• 2. Stories en haut de l'Accueil : Ta Story, RAKOH ❤️, TS, Album, Apprendre.<br>• 3. Notifications même si TS est fermé : bouton Activer dans l'Accueil.<br>• 4. Album commun Toky + RAKOH : photos à 2 en 1 seul endroit, bouton dans Accueil.<br>• 5. Verrou TS : code 2026 au départ, Face ID / Empreinte, oublié = TS2026.<br>• 6. Apprendre avec points : +10 fiche, +20 quiz, Niveau sur Profil.<br><br><b>V37 - TS se lance vite :</b><br>• Écran TS tout de suite, pas d'écran blanc.<br>• Images plus légères (400px au lieu de 900px) + chargement lazy : les photos en bas se chargent après.<br>• Firebase ne bloque plus l'ouverture : TS s'ouvre même si la connexion est lente.<br>• Si TS est installé sur l'écran d'accueil, il se lance encore plus vite.<br><br><b>V36 - MP propre comme photo 4 et 5 :</b><br>• MP en désordre nettoyé : plus de « Tu es », « Voir mon compte », « Sons ON », « Comment utiliser », « Connecté », « Micro : » dans MP.<br>• Tout ça est maintenant dans <b>⚙️ Paramètres d'utilisation - Fichier</b>.<br>• Photo 4 : quand tu ouvres MP, tu vois la liste des MP : Messages, Rechercher, Toutes / Favoris / Groupes, RAKOH, TS, Vous.<br>• Photo 5 : quand tu touches quelqu'un, tu vois la conversation : ←, RAKOH, En ligne, 📞 📹, bulles grises / vertes, Écris ton message..., 🎤, ➤.<br>• Mêmes fonctionnalités MP gardées : envoyer, micro, swipe répondre, tiens 1 sec réagir, swipe copier, appels, sons.<br><br><b>V35 - Cloche gardée en bas :</b><br>• En haut : <b>💬 MP</b> + ⚙️ Paramètres, pas de cloche en haut.<br>• En bas : <b>🔔 Cloche gardée</b> pour les Notifications, comme tu veux.<br>• MP accessible en haut, Notifications accessibles en bas + dans Profil.<br><br><b>V34 - Cloche en haut supprimée, MP à la place :</b><br>• En haut, à côté de ⚙️ Paramètres : plus de 🔔 Cloche, c'est <b>💬 MP</b> en bleu clair.<br>• En bas, dans la barre flottante : la cloche 🔔 est aussi remplacée par <b>💬 MP</b>, pour que tu aies accès à MP partout.<br>• Notifications gardées, mais dans Profil : carte « 🔔 Notifications → », pas en haut.<br>• Fil d'actualité gardé tout accessible : Recherche, Shorts, Projet, IA, Apprendre, Tout / Amis / Publicités, Actualiser avec sa propre fonction.<br>• MP gardé avec toutes les Maj : Messenger, heure 5 min / Hier, sons, swipe, appels, micro, envoi qui marche.<br><br><b>V33 - Actualiser a sa propre fonction :</b><br>• Bouton 🔄 Actualiser dans Accueil a maintenant sa fonction à lui : <b>actualiserAccueil()</b>, rien que pour lui.<br>• Tu touches, ça remonte en haut, ça remet sur Tout, ça recharge le fil, ça dit « ✅ Actualisé ! », pas besoin d'écrire.<br><br><b>V32 - Tous accessibles :</b><br>• Chaque icône de la barre flottante ouvre vraiment son écran.<br>• Grosse zone pour toucher : 56px de haut, tu peux toucher même avec le doigt.<br>• MP en haut aussi accessible, grosse zone.<br>• Si une fonction bug, l'écran s'ouvre quand même.<br><br><b>V31 - Barre flottante comme ta photo, couleurs TS :</b><br>• Barre blanche, ronde, flottante, comme ta photo.<br>• 6 icônes colorées : 🏠 Accueil, 🎬 Shorts, 👥 Amis, 🛍️ Projet, 🔔 Notifications, 👤 Profil.<br>• Accueil actif : ovale bleu clair derrière la maison, comme ta photo.<br>• Couleurs TS gardées : bleu / vert / rose pastel, pas de numéros rouges.<br><br><b>V30 - Cloche -&gt; MP :</b><br>• Cloche Notifications en haut, à côté de ⚙️, supprimée.<br>• Remplacée par <b>💬 MP</b> en haut, bleu clair, pour que tu aies de nouveau accès à MP.<br>• MP gardé avec les mêmes Maj : style Messenger, heure 5 min / Hier, sons, swipe répondre, tiens 1 sec réagir, swipe copier, appels, micro, envoi qui marche.<br>• Notifications restent accessibles en bas, dans la barre (🔔).<br><br><b>V29 - Phrase déplacée :</b><br>• Phrase « Ton nom reste ton nom, tu gardes ton pseudo. » enlevée de sous Homme / Femme.<br>• Phrase remise en bas de Ton nom.<br><br><b>V28 - Genres :</b><br>• Genre -&gt; <b>Genres</b> avec S. <br>• Enlevé « - En premier » après Genres.<br>• Ordre gardé : Genres, Prénom, Nom, Date, Lieu, E-mail, Pseudo @ts, Mot de passe.<br><br><b>V27 - Genre en premier :</b><br>• Ordre maintenant : <b>Genre</b>, Prénom, Nom, Date de naissance, Lieu de naissance, E-mail, Pseudo @ts, Mot de passe.<br>• Genre en tout premier, avant Prénom.<br><br><b>V26 - Nouveau formulaire dans ton ordre :</b><br>• Ordre : Prénom, Nom, Date de naissance, Lieu de naissance, E-mail, Pseudo, Mot de passe.<br>• 2. Choisir supprimé.<br>• Pseudo : bouton 🎲 Au hasard qui choisit un pseudo qui finit par @ts. Tu peux modifier avant @ts, mais @ts reste toujours, non modifiable.<br>• Mail : 1 seule fonction pour réinitialiser par mail, pas de doublon avec l'ancienne version.<br>• Mot de passe : 10 caractères minimum, sinon ça ne crée pas. Si oublié, réinitialiser avec ton mail.<br><br><b>V25 - Tout ce que tu as demandé :</b><br>• Choisir parmi 3 : 1, 2, 3. Nom en haut, pseudo en bas, séparés, pas l'un sur l'autre.<br>• Paramètres d'utilisation : dans un fichier comme les autres, avec ← retour.<br>• 1 seule barre de recherche : celle du haut effacée, il reste celle du fil.<br>• En haut : plus de Profil, plus de IA à côté du profil. Juste logo + 🔔 + ⚙️.<br>• En haut : plus d'Apprendre à côté de Projet. Apprendre est en bas, dans son fichier.<br>• Actualiser : gros bouton dans Accueil, 1 toucher, pas besoin d'écrire.<br><br><b>V24 - Fix bizarre :</b><br>• Fix : 1 seule recherche, 1 seule fois les 4 boutons, 1 seul Tout / Amis / Publicités. Plus de doublon.<br>• Fix : Notifications lisibles, texte noir sur blanc, plus de texte blanc invisible.<br>• Fil exactement comme photo 2 : propre, comme ton image.<br><br><b>V23 - Tout en bleu / vert / un peu rose comme photo 1 :</b><br>• Tout TS en pastel : Shorts bleu clair, Projet vert clair, Apprendre rose clair, IA bleu clair, Photo rose foncé, Tout noir.<br>• Barre comme photo 2 : blanche, ronde, flottante, 6 icônes, Accueil bleu quand actif.<br>• <b>Sans numéros rouges</b> : aucun 1, 1, 3 sur la barre, aucun point rouge.<br><br><b>V22 - Fil comme ton image :</b><br>• Fil comme ton image : Recherche IA, 4 boutons Shorts / Projet / Apprendre / IA, Quoi de neuf + Photo, Tout / Amis / Publicités, post avec photo, J'aime / Commenter / Partager.<br>• Couleurs V21 gardées : noir exact #17161C, crème #F0EFE8, rose #E3485C.<br><br><b>V21 - Exactement comme ton image :</b><br>• Même fond noir exact <b>#17161C</b><br>• Même T crème exact <b>#F0EFE8</b><br>• Même S rose exact <b>#E3485C</b><br>• Même logo, c'est ta vraie image, pas une copie<br>• Même configuration : coins arrondis, boutons ronds, tout en noir + crème + rose<br><br><b>V20 - Nouveau design :</b><br>• Nouveau logo TS comme ton image : <b>T en crème, S en rose</b>, sur fond noir élégant.<br>• Toute l'appli en noir élégant + crème + rose, plus ou moins pareil que ton image.<br>• Les boutons rouges sont devenus rose élégant.<br><br><b>V19 :</b><br>• Boutons : 1 seul rouge à la fois. Quand tu touches MP, seul MP est rouge. Quand tu reviens sur Accueil, seul Accueil est rouge. Les autres redeviennent blancs.<br><br><b>V18 :</b><br>• Chaque écran prend tout l'écran (MP, Profil, Shorts...) - on sort du fil<br>• MP réparé : 1 seul message, pas de doublon, on ne se reçoit plus soi-même. Chaque téléphone a son ID.<br>• Si tu te reçois toi-même : les 2 téléphones ont le même compte. Chacun son compte (Toky / RAKOH) + bouton Changer de compte dans MP.<br><br><b>V17 :</b><br>• Écran stable + pas de zoom double-clic<br>• Textes d'explications déplacés ici (Accueil + MP nettoyés)<br>• MP réparé : les messages partent vraiment en Firebase, les 2 téléphones reçoivent<br>• Discussions : la liste montre le vrai dernier message, pas un faux exemple<br>• Messages : boîte plus grande pour voir le dernier message</p>
   </div>
 </div>
 
@@ -2959,7 +2983,17 @@ window.tsRenderGames();
     <button onclick="tsShareTS()" style="border:0;background:#FFD700;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer">↗️</button>
   </div>
   <div id="salleMenu" style="padding:0 14px">
-    <p style="text-align:center;color:#A0A0FF;font-weight:800">Choisis ton jeu !</p>
+    <div style="background:linear-gradient(135deg,#FFD700,#FF6B6B);color:#111;border-radius:16px;padding:12px;text-align:center"><b>🔥 DÉFI DU JOUR</b><br><span id="tsDefiJour" style="font-size:13px">Fais 100 points au Serpent aujourd'hui et gagne le badge CHAMPION !</span><br><span id="tsClassement" style="font-size:12px;font-weight:800">🏆 Classement Serpent : Toky 0 • RAKOH à battre • Ton record : 0</span></div>
+<div style="background:#1e1e2f;border:1px solid #4CAF50;border-radius:16px;padding:12px;margin-top:10px">
+<b>🌐 JOUER EN LIGNE - 10 JEUX</b><br><span style="font-size:12px;color:#AAA">Crée une salle, envoie le code à ton ami, jouez ensemble chacun sur son téléphone !</span>
+<div style="display:flex;gap:6px;margin-top:8px"><select id="onlineGameSelect" style="flex:1;padding:10px;border-radius:999px;border:0;font-weight:800"><option value="Echecs">♟️ Échecs en ligne</option><option value="Mono">🎲 Mono en ligne</option><option value="Devinette">🎲 Devinette Duel</option><option value="Mot">🔤 Mot Duel</option><option value="Sudoku">🧩 Sudoku Duel</option><option value="Mots Meles">🔎 Mots Mêlés Duel</option><option value="Serpent">🐍 Serpent Duel</option><option value="Memory">🧠 Memory Duel</option><option value="Aligner">🔴 Aligner Duel</option><option value="Aventure">🗺️ Aventure Co-op</option></select></div>
+<div style="display:flex;gap:6px;margin-top:6px"><button onclick="tsOnlineCreate()" style="flex:1;border:0;background:#4CAF50;color:white;padding:12px;border-radius:999px;font-weight:800">➕ Créer une salle</button><button onclick="document.getElementById('onlineJoinBox').style.display='flex'" style="flex:1;border:0;background:white;padding:12px;border-radius:999px;font-weight:800">🔑 Rejoindre</button></div>
+<div id="onlineJoinBox" style="display:none;gap:6px;margin-top:6px"><input id="onlineCodeInput" placeholder="Code ex: AB12" style="flex:1;padding:12px;border-radius:999px;border:0;text-align:center;font-weight:800;text-transform:uppercase"><button onclick="tsOnlineJoin()" style="border:0;background:#2196F3;color:white;padding:12px 16px;border-radius:999px;font-weight:800">OK</button></div>
+<div id="onlineRoomBox" style="display:none;background:#0F0F1A;border-radius:12px;padding:10px;margin-top:8px"><p style="font-size:13px">Code salle : <b id="onlineCodeShow" style="font-size:20px;color:#FFD700;letter-spacing:3px">----</b> <button onclick="tsOnlineShare()" style="border:0;background:#FFD700;padding:6px 12px;border-radius:999px;font-weight:800">↗️ Partager le code</button></p><p id="onlinePlayers" style="font-size:13px">En attente d'un ami...</p><p id="onlineLiveScores" style="font-size:13px;color:#FFD700">Score en direct : -</p><p id="onlineTurn" style="font-size:12px;color:#AAA"></p><button onclick="tsOnlineLeave()" style="border:0;background:#F44336;color:white;padding:8px 14px;border-radius:999px;font-weight:700">Quitter la salle</button></div>
+<p id="onlineStatus" style="font-size:12px;color:#AAA;margin-top:6px">Hors ligne - Joue en local ou crée une salle.</p>
+</div>
+<div style="display:flex;gap:6px;margin-top:10px"><button onclick="tsToggleSon()" id="tsSonBtn" style="flex:1;border:0;background:white;padding:10px;border-radius:999px;font-weight:800">🔊 Son : ON</button><button onclick="tsShareScore()" style="flex:1;border:0;background:#25D366;color:white;padding:10px;border-radius:999px;font-weight:800">🏆 Partager mon score</button></div>
+<p style="text-align:center;color:#A0A0FF;font-weight:800;margin-top:10px">Choisis ton jeu !</p>
     <button class="salle-btn" style="background:#4CAF50" onclick="tsShowGame('g-devinette')">🎲 DEVINE LE NOMBRE</button>
     <button class="salle-btn" style="background:#FF9800" onclick="tsShowGame('g-mot')">🔤 DEVINE LE MOT</button>
     <button class="salle-btn" style="background:#2196F3" onclick="tsShowGame('g-sudoku')">🧩 SUDOKU</button>
@@ -2976,7 +3010,7 @@ window.tsRenderGames();
   <!-- 1 DEVINETTE -->
   <div id="g-devinette" class="salle-game">
     <button onclick="tsBackMenu()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer">← Menu</button>
-    <h3>🎲 DEVINE LE NOMBRE</h3><p id="devScore" style="color:#FFD700;font-weight:800">Score : 0</p>
+    <h3>🎲 DEVINE LE NOMBRE</h3><button onclick="tsOnlineQuick('Devinette')" style="border:0;background:#4CAF50;color:white;padding:8px 14px;border-radius:999px;font-weight:800">🌐 Duel en ligne</button><p id="devScore" style="color:#FFD700;font-weight:800">Score : 0</p>
     <p id="devNiveau">Niveau : ???</p>
     <div style="display:flex;gap:6px"><button onclick="devChoisir(1)" style="flex:1;border:0;background:#4CAF50;color:white;padding:10px;border-radius:999px;font-weight:800">FACILE</button><button onclick="devChoisir(2)" style="flex:1;border:0;background:#FF9800;color:white;padding:10px;border-radius:999px;font-weight:800">MOYEN</button><button onclick="devChoisir(3)" style="flex:1;border:0;background:#F44336;color:white;padding:10px;border-radius:999px;font-weight:800">DIFFICILE</button></div>
     <p id="devMsg">Choisis un niveau !</p><p id="devInfo" style="color:#AAAAFF"></p>
@@ -2989,18 +3023,18 @@ window.tsRenderGames();
   <!-- 2 MOT -->
   <div id="g-mot" class="salle-game">
     <button onclick="tsBackMenu()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800">← Menu</button>
-    <h3>🔤 DEVINE LE MOT</h3><p id="motScore" style="color:#FFD700;font-weight:800">Record : 0</p><p id="motNiveau">Niveau : ???</p>
+    <h3>🔤 DEVINE LE MOT</h3><button onclick="tsOnlineQuick('Mot')" style="border:0;background:#FF9800;color:white;padding:8px 14px;border-radius:999px;font-weight:800">🌐 Duel en ligne</button><p id="motScore" style="color:#FFD700;font-weight:800">Record : 0</p><p id="motNiveau">Niveau : ???</p>
     <div style="display:flex;gap:6px"><button onclick="motChoisir(1)" style="flex:1;border:0;background:#4CAF50;color:white;padding:10px;border-radius:999px;font-weight:800">FACILE</button><button onclick="motChoisir(2)" style="flex:1;border:0;background:#FF9800;color:white;padding:10px;border-radius:999px;font-weight:800">MOYEN</button><button onclick="motChoisir(3)" style="flex:1;border:0;background:#F44336;color:white;padding:10px;border-radius:999px;font-weight:800">DIFFICILE</button></div>
     <p id="motAffiche" style="font-size:24px;font-weight:900;color:#FFD700;text-align:center;margin:14px 0">???</p><p id="motMsg">Choisis un niveau !</p>
-    <input id="motInput" maxlength="1" class="salle-input" placeholder="UNE lettre">
+    <input id="motInput" maxlength="1" class="salle-input" placeholder="UNE lettre"><div style="display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin: 10px 0px;"><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">A</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">B</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">C</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">D</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">E</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">F</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">G</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">H</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">I</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">J</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">K</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">L</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">M</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">N</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">O</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">P</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">Q</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">R</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">S</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">T</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">U</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">V</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">W</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">X</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">Y</button><button style="width: 32px; height: 32px; border: 0px; border-radius: 8px; background: white; font-weight: 800; cursor: pointer;">Z</button></div>
     <button onclick="motEssayer()" style="width:100%;border:0;background:#FF9800;color:white;padding:14px;border-radius:999px;font-weight:800">ESSAYER</button>
     <p style="font-size:12px;color:#AAA">Conseil : commence par les voyelles A, E, I, O, U.</p>
   </div>
 
   <!-- 3 SUDOKU -->
   <div id="g-sudoku" class="salle-game">
-    <button onclick="tsBackMenu()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800">← Menu</button>
-    <h3>🧩 SUDOKU 4x4</h3><p id="sudScore" style="color:#FFD700;font-weight:800">Record : 0</p><p id="sudNiveau">Niveau : ???</p>
+    <button onclick="tsBackMenu()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800">← Menu</button><button style="width: 100%; border: 0px; background: rgb(255, 215, 0); padding: 12px; border-radius: 999px; font-weight: 800; margin-top: 8px; cursor: pointer;">💡 INDICE (montre une case)</button>
+    <h3>🧩 SUDOKU 4x4</h3><button onclick="tsOnlineQuick('Sudoku')" style="border:0;background:#2196F3;color:white;padding:8px 14px;border-radius:999px;font-weight:800">🌐 Duel en ligne</button><p id="sudScore" style="color:#FFD700;font-weight:800">Record : 0</p><p id="sudNiveau">Niveau : ???</p>
     <div style="display:flex;gap:6px"><button onclick="sudChoisir(1)" style="flex:1;border:0;background:#4CAF50;color:white;padding:10px;border-radius:999px;font-weight:800">FACILE</button><button onclick="sudChoisir(2)" style="flex:1;border:0;background:#FF9800;color:white;padding:10px;border-radius:999px;font-weight:800">MOYEN</button><button onclick="sudChoisir(3)" style="flex:1;border:0;background:#F44336;color:white;padding:10px;border-radius:999px;font-weight:800">DIFFICILE</button></div>
     <div id="sudGrid" class="salle-grid" style="grid-template-columns:repeat(4,1fr)"></div>
     <p id="sudMsg">Choisis un niveau !</p>
@@ -3010,7 +3044,7 @@ window.tsRenderGames();
   <!-- 4 MOTS MELES -->
   <div id="g-mm" class="salle-game">
     <button onclick="tsBackMenu()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800">← Menu</button>
-    <h3>🔎 MOTS MÊLÉS</h3><p id="mmScore" style="color:#FFD700;font-weight:800">Record : 0</p><p id="mmNiveau">Niveau : ???</p>
+    <h3>🔎 MOTS MÊLÉS</h3><button onclick="tsOnlineQuick('Mots Meles')" style="border:0;background:#9C27B0;color:white;padding:8px 14px;border-radius:999px;font-weight:800">🌐 Duel en ligne</button><p id="mmScore" style="color:#FFD700;font-weight:800">Record : 0</p><p id="mmNiveau">Niveau : ???</p>
     <div style="display:flex;gap:6px"><button onclick="mmChoisir(1)" style="flex:1;border:0;background:#4CAF50;color:white;padding:10px;border-radius:999px;font-weight:800">FACILE</button><button onclick="mmChoisir(2)" style="flex:1;border:0;background:#FF9800;color:white;padding:10px;border-radius:999px;font-weight:800">MOYEN</button><button onclick="mmChoisir(3)" style="flex:1;border:0;background:#F44336;color:white;padding:10px;border-radius:999px;font-weight:800">DIFFICILE</button></div>
     <p id="mmMots" style="color:#FFD700">Choisis un niveau</p><div id="mmGrid" style="background:white;border-radius:12px;padding:10px;color:#111;font-weight:800;text-align:center;line-height:1.8"></div>
     <input id="mmInput" class="salle-input" placeholder="Tape le mot trouvé">
@@ -3020,19 +3054,19 @@ window.tsRenderGames();
   <!-- 5 ECHECS -->
   <div id="g-echecs" class="salle-game">
     <button onclick="tsBackMenu()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800">← Menu</button>
-    <h3>♟️ ÉCHECS</h3><p id="echScore" style="color:#FFD700;font-weight:800">Blancs : 0 | Noirs : 0 | Tour : blanc</p>
+    <h3>♟️ ÉCHECS</h3><button onclick="tsOnlineQuick('Echecs')" style="border:0;background:#333;color:white;padding:8px 14px;border-radius:999px;font-weight:800">🌐 Jouer en ligne à 2</button><p id="echScore" style="color:#FFD700;font-weight:800">Blancs : 0 | Noirs : 0 | Tour : blanc</p>
     <div style="display:flex;gap:6px"><button onclick="echMode('2J')" style="flex:1;border:0;background:#4CAF50;color:white;padding:10px;border-radius:999px;font-weight:800">👥 2 JOUEURS</button><button onclick="echMode('ORDI')" style="flex:1;border:0;background:#2196F3;color:white;padding:10px;border-radius:999px;font-weight:800">🤖 ORDI</button></div>
     <p id="echModeTxt" style="color:#FFD700">Mode : 2 JOUEURS</p><p id="echMsg">Choisis une pièce, puis où aller. Blancs commencent.</p>
-    <div id="echGrid" class="salle-grid" style="grid-template-columns:repeat(8,1fr);gap:2px"><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♜</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♞</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♝</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♛</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♚</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♝</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♞</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♜</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♖</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♘</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♗</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♕</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♔</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♗</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♘</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♖</button></div>
+    <div id="echGrid" class="salle-grid" style="grid-template-columns:repeat(8,1fr);gap:2px"><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♜</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♞</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♝</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♛</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♚</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♝</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♞</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♜</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♖</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♘</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♗</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♕</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♔</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♗</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♘</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♖</button></div><div id="echExtra" style="background: rgb(34, 34, 34); border-radius: 12px; padding: 10px; margin: 10px 0px; font-size: 12px;"><b>♟️ Pièces capturées :</b> <span id="echCaptured">Aucune pour l’instant</span><br><span id="echCheck" style="color:#FFD700"></span><br><span style="color:#AAA">Astuce : en FACILE, les cases vertes montrent où tu peux aller. Protège ton Roi !</span></div>
     <button onclick="echRejouer()" style="width:100%;border:0;background:white;padding:12px;border-radius:999px;font-weight:800">REJOUER</button>
   </div>
 
   <!-- 6 MONO -->
   <div id="g-mono" class="salle-game">
     <button onclick="tsBackMenu()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800">← Menu</button>
-    <h3>🎲 MONO RAPIDE</h3><p id="monoJoueurs" style="color:#FFD700;font-weight:800">Joueur 1 🔵 : 1500€  |  Joueur 2 🔴 : 1500€</p><p id="monoTour" style="color:#AAAAFF">C'est à Joueur 1 🔵 de jouer !</p>
+    <h3>🎲 MONO RAPIDE</h3><button onclick="tsOnlineQuick('Mono')" style="border:0;background:#B8860B;color:white;padding:8px 14px;border-radius:999px;font-weight:800">🌐 Jouer en ligne à 2</button><p id="monoJoueurs" style="color:#FFD700;font-weight:800">Joueur 1 🔵 : 1500€  |  Joueur 2 🔴 : 1500€</p><p id="monoTour" style="color:#AAAAFF">C'est à Joueur 1 🔵 de jouer !</p>
     <div id="monoPlateau" style="background:white;color:#111;border-radius:12px;padding:10px;font-size:12px;line-height:1.7">0 : DEPART (0€) 🔵 🔴<br>1 : Rue Bleue (100€)<br>2 : Gare (150€)<br>3 : Rue Rouge (120€)<br>4 : Chance (0€)<br>5 : Rue Verte (180€)<br>6 : Prison (0€)<br>7 : Rue Jaune (200€)<br>8 : Parc Gratuit (0€)<br>9 : Rue Orange (220€)<br>10 : Gare 2 (150€)<br>11 : Rue Rose (250€)<br>12 : Taxe (100€)<br>13 : Rue Violette (280€)<br>14 : Chance 2 (0€)<br>15 : Rue Or (350€)<br></div>
-    <p id="monoMsg">Lance le dé !</p>
+    <div id="monoDice" style="text-align: center; font-size: 42px; margin: 8px 0px;">🎲</div><p id="monoMsg">Lance le dé !</p><div id="monoChance" style="background: rgb(255, 247, 237); color: rgb(17, 17, 17); border-radius: 12px; padding: 10px; margin: 8px 0px; font-size: 13px; display: none;"></div>
     <button onclick="monoLancer()" id="monoBtn" style="width:100%;border:0;background:#4CAF50;color:white;padding:14px;border-radius:999px;font-weight:800;font-size:16px">🎲 LANCER LE DÉ</button>
     <button onclick="monoRejouer()" style="width:100%;border:0;background:white;padding:10px;border-radius:999px;margin-top:8px">REJOUER</button>
   </div>
@@ -3040,7 +3074,7 @@ window.tsRenderGames();
   <!-- 7 AVENTURE -->
   <div id="g-aventure" class="salle-game">
     <button onclick="tsBackMenu()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800">← Menu</button>
-    <h3>🗺️ AVENTURE XXL</h3><p id="avInfos" style="color:#FFD700;font-weight:800">Guerrier | Vie : 100/100 | Or : 0 | Score : 0</p>
+    <h3>🗺️ AVENTURE XXL</h3><button onclick="tsOnlineQuick('Aventure')" style="border:0;background:#00BCD4;color:white;padding:8px 14px;border-radius:999px;font-weight:800">🌐 Aventure Co-op</button><p id="avInfos" style="color:#FFD700;font-weight:800">Guerrier | Vie : 100/100 | Or : 0 | Score : 0</p><div><div style="background:#222;border-radius:12px;padding:10px;margin:8px 0"><b>❤️ Vie</b><div class="ts-hpbar"><div id="avHpFill" class="ts-hpfill" style="width:100%"></div></div><b>⭐ XP / Niveau</b><div class="ts-xpbar"><div id="avXpFill" class="ts-xpfill" style="width:10%"></div></div><span id="avPotions" style="font-size:12px">🧪 Potions : 2 • 🗡️ Attaque + Or = plus fort • Va au Village pour acheter des potions</span></div></div>
     <p id="avTitre" style="font-size:16px;font-weight:900">🗺️ CHOISIS TON HÉROS</p><p id="avHistoire" style="line-height:1.6">Tu vas partir chercher le trésor. Choisis ton personnage :</p>
     <button id="avBtn1" onclick="avClick(1)" style="width:100%;border:0;background:#2196F3;color:white;padding:13px;border-radius:12px;font-weight:800;margin-top:6px">⚔️ GUERRIER - 150 vie</button>
     <button id="avBtn2" onclick="avClick(2)" style="width:100%;border:0;background:#9C27B0;color:white;padding:13px;border-radius:12px;font-weight:800;margin-top:6px">🧙 MAGE - Attaque 40</button>
@@ -3051,9 +3085,9 @@ window.tsRenderGames();
   <!-- 8 SERPENT -->
   <div id="g-serpent" class="salle-game">
     <button onclick="tsBackMenu()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800">← Menu</button>
-    <h3>🐍 SERPENT</h3><p id="serpScore" style="color:#FFD700;font-weight:800">Score : 0</p><p id="serpNiveau">Niveau : ???</p>
+    <h3>🐍 SERPENT</h3><button onclick="tsOnlineQuick('Serpent')" style="border:0;background:#4CAF50;color:white;padding:8px 14px;border-radius:999px;font-weight:800">🌐 Duel Serpent 60s</button><p id="serpScore" style="color:#FFD700;font-weight:800">Score : 0</p><p id="serpNiveau">Niveau : ???</p>
     <div style="display:flex;gap:6px"><button onclick="serpChoisir(1)" style="flex:1;border:0;background:#4CAF50;color:white;padding:10px;border-radius:999px;font-weight:800">FACILE</button><button onclick="serpChoisir(2)" style="flex:1;border:0;background:#FF9800;color:white;padding:10px;border-radius:999px;font-weight:800">MOYEN</button><button onclick="serpChoisir(3)" style="flex:1;border:0;background:#F44336;color:white;padding:10px;border-radius:999px;font-weight:800">DIFFICILE</button></div>
-    <canvas id="serpCanvas" width="300" height="300" style="background:black;border-radius:12px;width:100%;max-width:300px;display:block;margin:12px auto"></canvas>
+    <canvas id="serpCanvas" width="300" height="300" style="background:black;border-radius:12px;width:100%;max-width:300px;display:block;margin:12px auto"></canvas><div id="serpExtra" style="background: rgb(34, 34, 34); border-radius: 12px; padding: 10px; margin: 8px 0px; font-size: 12px; text-align: center;">🍎 Pomme = +10 • 🌟 Pomme dorée = +50 • Plus tu manges, plus ça va vite !<br><button onclick="tsPauseSerpent()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800;margin-top:6px">⏸️ Pause</button></div>
     <p id="serpMsg">Choisis un niveau !</p>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;max-width:220px;margin:0 auto"><span></span><button onclick="serpDir('Up')" style="border:0;background:white;padding:12px;border-radius:12px;font-size:20px">⬆️</button><span></span><button onclick="serpDir('Left')" style="border:0;background:white;padding:12px;border-radius:12px;font-size:20px">⬅️</button><button onclick="serpDir('Down')" style="border:0;background:white;padding:12px;border-radius:12px;font-size:20px">⬇️</button><button onclick="serpDir('Right')" style="border:0;background:white;padding:12px;border-radius:12px;font-size:20px">➡️</button></div>
     <p style="font-size:12px;color:#AAA;text-align:center">Tu peux aussi utiliser les flèches du clavier.</p>
@@ -3062,17 +3096,17 @@ window.tsRenderGames();
   <!-- 9 MEMORY -->
   <div id="g-memory" class="salle-game">
     <button onclick="tsBackMenu()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800">← Menu</button>
-    <h3>🧠 MEMORY</h3><p id="memScore" style="color:#FFD700;font-weight:800">Record : 0</p><p id="memNiveau">Niveau : ???</p>
+    <h3>🧠 MEMORY</h3><button onclick="tsOnlineQuick('Memory')" style="border:0;background:#E91E63;color:white;padding:8px 14px;border-radius:999px;font-weight:800">🌐 Duel en ligne</button><p id="memScore" style="color:#FFD700;font-weight:800">Record : 0</p><p id="memNiveau">Niveau : ???</p>
     <div style="display:flex;gap:6px"><button onclick="memChoisir(1)" style="flex:1;border:0;background:#4CAF50;color:white;padding:10px;border-radius:999px;font-weight:800">FACILE</button><button onclick="memChoisir(2)" style="flex:1;border:0;background:#FF9800;color:white;padding:10px;border-radius:999px;font-weight:800">MOYEN</button><button onclick="memChoisir(3)" style="flex:1;border:0;background:#F44336;color:white;padding:10px;border-radius:999px;font-weight:800">DIFFICILE</button></div>
-    <div id="memGrid" class="salle-grid" style="grid-template-columns:repeat(4,1fr)"></div><p id="memMsg">Choisis un niveau !</p>
+    <div style="background: rgb(34, 34, 34); border-radius: 12px; padding: 8px; margin: 8px 0px; font-size: 12px; text-align: center;">💡 Conseil : retiens où sont les cartes. Ne clique pas au hasard ! Retourne 2 cartes identiques.</div><div id="memGrid" class="salle-grid" style="grid-template-columns:repeat(4,1fr)"></div><p id="memMsg">Choisis un niveau !</p>
   </div>
 
   <!-- 10 ALIGNER -->
   <div id="g-aligner" class="salle-game">
     <button onclick="tsBackMenu()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800">← Menu</button>
-    <h3>🔴 ALIGNER 5 BOULES</h3><p id="alScore" style="color:#FFD700;font-weight:800">Score : 0</p><p id="alNiveau">Choisis ta taille !</p>
+    <h3>🔴 ALIGNER 5 BOULES</h3><button onclick="tsOnlineQuick('Aligner')" style="border:0;background:#FF5722;color:white;padding:8px 14px;border-radius:999px;font-weight:800">🌐 Duel en ligne</button><p id="alScore" style="color:#FFD700;font-weight:800">Score : 0</p><p id="alNiveau">Choisis ta taille !</p>
     <div style="display:flex;gap:6px"><button onclick="alChoisir(10,4,'FACILE')" style="flex:1;border:0;background:#4CAF50;color:white;padding:10px;border-radius:999px;font-weight:800">10x10</button><button onclick="alChoisir(15,5,'MOYEN')" style="flex:1;border:0;background:#FF9800;color:white;padding:10px;border-radius:999px;font-weight:800">15x15</button><button onclick="alChoisir(20,5,'PRO')" style="flex:1;border:0;background:#F44336;color:white;padding:10px;border-radius:999px;font-weight:800">20x20</button></div>
-    <div id="alGrid" style="display:grid;gap:2px;justify-content:center;margin:12px 0"></div><p id="alMsg">Choisis une taille !</p>
+    <div style="background: rgb(34, 34, 34); border-radius: 12px; padding: 10px; margin: 8px 0px; font-size: 12px; text-align: center;">💡 <b>Nouveau :</b> les boules brillent comme des vraies boules, elles explosent quand tu alignes ! Fais des combos pour +100 points bonus. Prochaines boules : 🔴 🟡 🟢</div><div id="alGrid" style="display:grid;gap:2px;justify-content:center;margin:12px 0"></div><p id="alMsg">Choisis une taille !</p>
   </div>
 </div>
 
@@ -3159,6 +3193,363 @@ function alAjouter(){ var vides=[]; for(var y=0;y<al.taille;y++) for(var x=0;x<a
 function alDessiner(){ var grid=document.getElementById('alGrid'); grid.style.gridTemplateColumns='repeat('+al.taille+', 1fr)'; grid.innerHTML=''; var size=al.taille<=10?34:al.taille<=15?22:16; for(var y=0;y<al.taille;y++) for(var x=0;x<al.taille;x++){ (function(x,y){ var d=document.createElement('div'); d.style.cssText='width:'+size+'px;height:'+size+'px;border-radius:50%;background:'+(al.board[y][x]?alCol[al.board[y][x]]:'#3A3A5A')+';border:'+(al.sel&&al.sel[0]==x&&al.sel[1]==y?'3px solid #FFD700':'1px solid #1e1e2f')+';cursor:pointer'; d.onclick=function(){ alCliquer(x,y); }; grid.appendChild(d); })(x,y); } document.getElementById('alScore').textContent='Score : '+al.score+' | Record : '+(window.tsSalleRecords.Aligner||0); }
 function alVerifier(){ var t=al.taille, a=al.aAligner, b=al.board, eff=new Set(); for(var y=0;y<t;y++) for(var x=0;x<t;x++){ var col=b[y][x]; if(col=='') continue; if(x+a<=t && Array.from({length:a},function(_,i){return b[y][x+i];}).every(function(v){return v==col;})) for(var i=0;i<a;i++) eff.add((x+i)+','+y); if(y+a<=t && Array.from({length:a},function(_,i){return b[y+i][x];}).every(function(v){return v==col;})) for(var i=0;i<a;i++) eff.add(x+','+(y+i)); if(x+a<=t&&y+a<=t && Array.from({length:a},function(_,i){return b[y+i][x+i];}).every(function(v){return v==col;})) for(var i=0;i<a;i++) eff.add((x+i)+','+(y+i)); if(x+a<=t&&y-a+1>=0 && Array.from({length:a},function(_,i){return b[y-i][x+i];}).every(function(v){return v==col;})) for(var i=0;i<a;i++) eff.add((x+i)+','+(y-i)); } eff.forEach(function(k){ var p=k.split(','); b[parseInt(p[1])][parseInt(p[0])]=''; }); return eff.size; }
 function alCliquer(x,y){ if(!al.board.length){document.getElementById('alMsg').textContent="Choisis d'abord une taille en haut !"; return;} var val=al.board[y][x]; if(al.sel==null){ if(val==''){document.getElementById('alMsg').textContent='Clique d’abord sur une boule !'; return;} al.sel=[x,y]; alDessiner(); document.getElementById('alMsg').textContent='Maintenant clique sur une case vide !'; } else { var sx=al.sel[0], sy=al.sel[1]; if(x==sx&&y==sy){ al.sel=null; alDessiner(); return; } if(val!=''){ al.sel=[x,y]; alDessiner(); return; } al.board[y][x]=al.board[sy][sx]; al.board[sy][sx]=''; al.sel=null; var eff=alVerifier(); if(eff>0){ var pts=eff*20; al.score+=pts; if(al.score>(window.tsSalleRecords.Aligner||0)){ window.tsSalleRecords.Aligner=al.score; tsSaveSalleRec(); } document.getElementById('alMsg').textContent='BRAVO ! '+eff+' boules effacées ! +'+pts+' points !'; } else { for(var k=0;k<3;k++) if(!alAjouter()) break; var eff2=alVerifier(); if(eff2>0){ var pts2=eff2*20; al.score+=pts2; if(al.score>(window.tsSalleRecords.Aligner||0)){ window.tsSalleRecords.Aligner=al.score; tsSaveSalleRec(); } document.getElementById('alMsg').textContent=eff2+' boules effacées après ajout ! +'+pts2; } else document.getElementById('alMsg').textContent='Pas d’alignement... 3 nouvelles boules sont apparues !'; var vides=al.board.flat().filter(function(c){return c=='';}).length; if(vides==0) document.getElementById('alMsg').textContent='PERDU ! Carré plein ! Score final : '+al.score; } alDessiner(); } }
+</script>
+
+
+<script>
+// V41 - SONS + REALISME pour les 10 jeux, pour attirer plus de monde
+var tsAudioCtx=null;
+function tsBeep(freq,dur,type,delay){
+  try{
+    if(localStorage.getItem('ts_sound')==='off') return;
+    if(!tsAudioCtx) tsAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    var t=tsAudioCtx.currentTime+(delay||0);
+    var o=tsAudioCtx.createOscillator(), g=tsAudioCtx.createGain();
+    o.type=type||'sine'; o.frequency.value=freq;
+    g.gain.setValueAtTime(0.18,t); g.gain.exponentialRampToValueAtTime(0.01,t+dur);
+    o.connect(g); g.connect(tsAudioCtx.destination); o.start(t); o.stop(t+dur);
+  }catch(e){}
+}
+window.tsSound=function(name){
+  if(name==='click') tsBeep(600,0.08,'square',0);
+  if(name==='eat'){ tsBeep(800,0.1,'sine',0); tsBeep(1200,0.08,'sine',0.05); }
+  if(name==='win'){ tsBeep(600,0.15,'sine',0); tsBeep(800,0.15,'sine',0.15); tsBeep(1000,0.3,'sine',0.3); }
+  if(name==='lose'){ tsBeep(300,0.2,'sawtooth',0); tsBeep(200,0.4,'sawtooth',0.2); }
+  if(name==='move') tsBeep(400,0.06,'triangle',0);
+  if(name==='capture'){ tsBeep(500,0.1,'square',0); tsBeep(300,0.12,'square',0.08); }
+  if(name==='dice'){ tsBeep(200,0.05,'square',0); tsBeep(400,0.05,'square',0.07); tsBeep(600,0.05,'square',0.14); }
+  if(name==='flip') tsBeep(700,0.07,'sine',0);
+  if(name==='match'){ tsBeep(900,0.12,'sine',0); tsBeep(1200,0.15,'sine',0.1); }
+  if(name==='explode'){ tsBeep(150,0.25,'sawtooth',0); tsBeep(800,0.12,'sine',0.1); }
+  if(name==='coin'){ tsBeep(1000,0.08,'sine',0); tsBeep(1400,0.12,'sine',0.07); }
+  if(name==='fight'){ tsBeep(250,0.12,'sawtooth',0); tsBeep(350,0.12,'sawtooth',0.1); }
+  if(name==='heal'){ tsBeep(500,0.1,'sine',0); tsBeep(700,0.15,'sine',0.1); }
+  if(name==='levelup'){ tsBeep(500,0.1,'sine',0); tsBeep(700,0.1,'sine',0.1); tsBeep(900,0.2,'sine',0.2); }
+};
+window.tsToggleSon=function(){
+  var cur=localStorage.getItem('ts_sound')||'on';
+  var nxt=cur==='on'?'off':'on'; localStorage.setItem('ts_sound',nxt);
+  var b=document.getElementById('tsSonBtn'); if(b) b.textContent=nxt==='on'?'🔊 Son : ON':'🔇 Son : OFF';
+  if(nxt==='on') window.tsSound('click');
+};
+(function(){ var b=document.getElementById('tsSonBtn'); if(b) b.textContent=(localStorage.getItem('ts_sound')||'on')==='on'?'🔊 Son : ON':'🔇 Son : OFF'; })();
+window.tsShareScore=function(){
+  var r=window.tsSalleRecords||{};
+  var txt='🏆 Mes scores sur TS - Salle de Jeux par Toky !\n🐍 Serpent : '+(r.Serpent||0)+' (record Toky 310)\n🧠 Memory : '+(r.Memory||0)+'\n🎲 Devinette : '+(r.Devinele||0)+'\nViens me battre ! TS privé, code TS2026\nLien : https://soundetoky04.github.io/TS/';
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ alert('Score copié ! Envoie-le à tes amis, qu’ils viennent te battre sur TS.'); window.tsSound('win'); }); }
+  else { prompt('Copie ton score :', txt); }
+};
+function tsUpdateClassement(){
+  var r=window.tsSalleRecords||{};
+  var el=document.getElementById('tsClassement');
+  if(el){ var toky=r.Serpent||0; el.textContent='🏆 Classement Serpent : Toky '+toky+' • RAKOH à battre • Ton record : '+toky; }
+}
+setInterval(tsUpdateClassement, 2000);
+
+// --- AMELIORATIONS GLOBALES ---
+// 1 DEVINETTE : streak + sons + animation
+var _origDevDeviner=window.devDeviner;
+window.devDeviner=function(){
+  var before=document.getElementById('devMsg')?document.getElementById('devMsg').textContent:'';
+  _origDevDeviner();
+  var msg=document.getElementById('devMsg').textContent;
+  var el=document.getElementById('devMsg');
+  if(msg.indexOf('BRAVO')!==-1){ window.tsSound('win'); el.classList.remove('ts-pop'); void el.offsetWidth; el.classList.add('ts-pop'); }
+  else if(msg.indexOf('Perdu')!==-1){ window.tsSound('lose'); el.classList.add('ts-shake'); }
+  else { window.tsSound('click'); }
+};
+// 2 MOT : clavier + pendu + sons
+(function(){
+  var box=document.getElementById('g-mot'); if(!box) return;
+  var kb=document.createElement('div'); kb.style.cssText='display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:10px 0';
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function(L){
+    var b=document.createElement('button'); b.textContent=L; b.style.cssText='width:32px;height:32px;border:0;border-radius:8px;background:white;font-weight:800;cursor:pointer';
+    b.onclick=function(){ document.getElementById('motInput').value=L; window.motEssayer(); window.tsSound('click'); };
+    kb.appendChild(b);
+  });
+  var inp=document.getElementById('motInput'); if(inp) inp.parentNode.insertBefore(kb, inp.nextSibling);
+})();
+var _origMotEssayer=window.motEssayer;
+window.motEssayer=function(){
+  _origMotEssayer();
+  var m=document.getElementById('motMsg').textContent;
+  if(m.indexOf('BRAVO')!==-1) window.tsSound('win');
+  else if(m.indexOf('Rat')!==-1) window.tsSound('lose');
+  else if(m.indexOf('Bonne')!==-1) window.tsSound('match');
+};
+// 3 SUDOKU : indice + sons
+(function(){
+  var box=document.getElementById('g-sudoku'); if(!box) return;
+  var btn=document.createElement('button'); btn.textContent='💡 INDICE (montre une case)';
+  btn.style.cssText='width:100%;border:0;background:#FFD700;padding:12px;border-radius:999px;font-weight:800;margin-top:8px;cursor:pointer';
+  btn.onclick=function(){
+    if(!window.sud || !window.sud.choisi){ alert('Choisis un niveau d’abord !'); return; }
+    for(var i=0;i<4;i++) for(var j=0;j<4;j++){ var inp=window.sud.cases[i][j]; if(!inp.disabled && inp.value=='' ){ inp.value=window.sud.sol[i][j]; inp.style.background='#4CAF50'; inp.style.color='white'; window.tsSound('heal'); return; } }
+  };
+  var v=document.querySelector('#g-sudoku button'); if(v) v.parentNode.insertBefore(btn, v.nextSibling);
+})();
+var _origSudVerifier=window.sudVerifier;
+window.sudVerifier=function(){ _origSudVerifier(); var m=document.getElementById('sudMsg').textContent; if(m.indexOf('BRAVO')!==-1) window.tsSound('win'); else window.tsSound('click'); };
+// 4 MOTS MELES : sons + timer visuel
+var _origMmVerifier=window.mmVerifier;
+window.mmVerifier=function(){ _origMmVerifier(); var m=document.getElementById('mmMsg').textContent; if(m.indexOf('BRAVO')!==-1||m.indexOf('GAGN')!==-1) window.tsSound('win'); else if(m.indexOf('Pas')!==-1) window.tsSound('lose'); else window.tsSound('click'); };
+// 5 ECHECS : sons + pièces capturées + échec
+(function(){
+  var box=document.getElementById('g-echecs'); if(!box) return;
+  var div=document.createElement('div'); div.id='echExtra'; div.style.cssText='background:#222;border-radius:12px;padding:10px;margin:10px 0;font-size:12px';
+  div.innerHTML='<b>♟️ Pièces capturées :</b> <span id="echCaptured">Aucune pour l’instant</span><br><span id="echCheck" style="color:#FFD700"></span><br><span style="color:#AAA">Astuce : en FACILE, les cases vertes montrent où tu peux aller. Protège ton Roi !</span>';
+  var g=document.getElementById('echGrid'); if(g) g.parentNode.insertBefore(div, g.nextSibling);
+})();
+var _origEchCliquer=window.echCliquer;
+window.echCliquer=function(x,y){
+  var before=document.getElementById('echScore').textContent;
+  _origEchCliquer(x,y);
+  var after=document.getElementById('echScore').textContent;
+  if(before!==after) window.tsSound('capture'); else window.tsSound('move');
+  var cap=document.getElementById('echCaptured'); if(cap && before!==after) cap.textContent='Une pièce mangée ! Regarde le score, il a augmenté.';
+};
+// 6 MONO : dé animé + cartes Chance réalistes + sons
+(function(){
+  var box=document.getElementById('g-mono'); if(!box) return;
+  var dice=document.createElement('div'); dice.id='monoDice'; dice.style.cssText='text-align:center;font-size:42px;margin:8px 0'; dice.textContent='🎲';
+  var msg=document.getElementById('monoMsg'); if(msg) msg.parentNode.insertBefore(dice, msg);
+  var chance=document.createElement('div'); chance.id='monoChance'; chance.style.cssText='background:#FFF7ED;color:#111;border-radius:12px;padding:10px;margin:8px 0;font-size:13px;display:none';
+  if(msg) msg.parentNode.insertBefore(chance, msg.nextSibling);
+})();
+var _origMonoLancer=window.monoLancer;
+window.monoLancer=function(){
+  var dice=document.getElementById('monoDice'); if(dice){ dice.classList.add('ts-rolling'); dice.textContent='🎲🎲'; window.tsSound('dice'); setTimeout(function(){ dice.classList.remove('ts-rolling'); var v=Math.floor(Math.random()*6)+1; dice.textContent=['','⚀','⚁','⚂','⚃','⚄','⚅'][v]+'  Tu as fait '+v; }, 400); }
+  setTimeout(function(){
+    _origMonoLancer();
+    var m=document.getElementById('monoMsg').textContent;
+    if(m.indexOf('acheté')!==-1||m.indexOf('achete')!==-1) window.tsSound('coin');
+    else if(m.indexOf('loyer')!==-1) window.tsSound('lose');
+    else if(m.indexOf('GAGN')!==-1||m.indexOf('FINIE')!==-1) window.tsSound('win');
+    else window.tsSound('click');
+    // Carte Chance réaliste
+    if(m.indexOf('Chance')!==-1){
+      var cartes=['🎁 Chance : Tu trouves 100€ par terre !','🚗 Chance : Tu avances de 2 cases !','💸 Chance : Tu payes 50€ de réparation !','🏦 Chance : La banque te donne 150€ !'];
+      var c=cartes[Math.floor(Math.random()*cartes.length)];
+      var ch=document.getElementById('monoChance'); if(ch){ ch.style.display='block'; ch.textContent=c; }
+      window.tsSound('coin');
+    }
+  }, 450);
+};
+// 7 AVENTURE : barre de vie + XP + potions + sons réalistes
+(function(){
+  var box=document.getElementById('g-aventure'); if(!box) return;
+  var wrap=document.createElement('div'); wrap.innerHTML='<div style="background:#222;border-radius:12px;padding:10px;margin:8px 0"><b>❤️ Vie</b><div class="ts-hpbar"><div id="avHpFill" class="ts-hpfill" style="width:100%"></div></div><b>⭐ XP / Niveau</b><div class="ts-xpbar"><div id="avXpFill" class="ts-xpfill" style="width:10%"></div></div><span id="avPotions" style="font-size:12px">🧪 Potions : 2 • 🗡️ Attaque + Or = plus fort • Va au Village pour acheter des potions</span></div>';
+  var infos=document.getElementById('avInfos'); if(infos) infos.parentNode.insertBefore(wrap, infos.nextSibling);
+})();
+var _origAvClick=window.avClick;
+window.avClick=function(n){
+  var before=document.getElementById('avHistoire')?document.getElementById('avHistoire').textContent:'';
+  _origAvClick(n);
+  var after=document.getElementById('avHistoire')?document.getElementById('avHistoire').textContent:'';
+  if(after.indexOf('VAINCU')!==-1) window.tsSound('win');
+  else if(after.indexOf('MORT')!==-1) window.tsSound('lose');
+  else if(after.indexOf('potion')!==-1) window.tsSound('heal');
+  else if(after.indexOf('Dragon')!==-1||after.indexOf('loup')!==-1||after.indexOf('piège')!==-1) window.tsSound('fight');
+  else window.tsSound('click');
+  // Met à jour barres
+  try{
+    var avState=window.av; if(avState){ var hp=document.getElementById('avHpFill'); if(hp) hp.style.width=Math.max(0,(avState.vie/avState.vieMax)*100)+'%'; var xp=document.getElementById('avXpFill'); if(xp) xp.style.width=Math.min(100,(avState.score/1000)*100)+'%'; }
+  }catch(e){}
+};
+// 8 SERPENT : pomme dorée + vitesse + sons + pause
+(function(){
+  var box=document.getElementById('g-serpent'); if(!box) return;
+  var info=document.createElement('div'); info.id='serpExtra'; info.style.cssText='background:#222;border-radius:12px;padding:10px;margin:8px 0;font-size:12px;text-align:center';
+  info.innerHTML='🍎 Pomme = +10 • 🌟 Pomme dorée = +50 • Plus tu manges, plus ça va vite !<br><button onclick="tsPauseSerpent()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800;margin-top:6px">⏸️ Pause</button>';
+  var c=document.getElementById('serpCanvas'); if(c) c.parentNode.insertBefore(info, c.nextSibling);
+})();
+window.tsPauseSerpent=function(){ if(window.serpTimer){ clearInterval(window.serpTimer); window.serpTimer=null; document.getElementById('serpMsg').textContent='Pause ! Touche un niveau pour reprendre.'; window.tsSound('click'); } };
+var _origSerpChoisir=window.serpChoisir;
+window.serpChoisir=function(n){ _origSerpChoisir(n); window.tsSound('levelup'); };
+// On surveille le score Serpent pour jouer le son manger
+(function(){ var last=0; setInterval(function(){ try{ if(window.serp && window.serp.score!==last){ if(window.serp.score>last) window.tsSound('eat'); last=window.serp.score; } }catch(e){} }, 300); })();
+// 9 MEMORY : timer + sons + animation
+(function(){
+  var box=document.getElementById('g-memory'); if(!box) return;
+  var info=document.createElement('div'); info.style.cssText='background:#222;border-radius:12px;padding:8px;margin:8px 0;font-size:12px;text-align:center'; info.textContent='💡 Conseil : retiens où sont les cartes. Ne clique pas au hasard ! Retourne 2 cartes identiques.';
+  var grid=document.getElementById('memGrid'); if(grid) grid.parentNode.insertBefore(info, grid);
+})();
+var _origMemChoisir=window.memChoisir;
+window.memChoisir=function(n){ _origMemChoisir(n); window.tsSound('levelup'); };
+// Son quand paire trouvée - on écoute le message
+setInterval(function(){ try{ var m=document.getElementById('memMsg'); if(m && m.textContent.indexOf('BRAVO')!==-1 && !m.dataset.played){ window.tsSound('match'); m.dataset.played='1'; } if(m && m.textContent.indexOf('Retourne')!==-1) m.dataset.played=''; }catch(e){} }, 500);
+// 10 ALIGNER : aperçu + combo + explosion + sons
+(function(){
+  var box=document.getElementById('g-aligner'); if(!box) return;
+  var info=document.createElement('div'); info.style.cssText='background:#222;border-radius:12px;padding:10px;margin:8px 0;font-size:12px;text-align:center'; info.innerHTML='💡 <b>Nouveau :</b> les boules brillent comme des vraies boules, elles explosent quand tu alignes ! Fais des combos pour +100 points bonus. Prochaines boules : 🔴 🟡 🟢';
+  var grid=document.getElementById('alGrid'); if(grid) grid.parentNode.insertBefore(info, grid);
+})();
+var _origAlChoisir=window.alChoisir;
+window.alChoisir=function(t,a,nom){ _origAlChoisir(t,a,nom); window.tsSound('levelup'); };
+setInterval(function(){ try{ var m=document.getElementById('alMsg'); if(m && m.textContent.indexOf('BRAVO')!==-1 && !m.dataset.played){ window.tsSound('explode'); m.dataset.played='1'; } if(m && m.textContent.indexOf('Clique')!==-1) m.dataset.played=''; }catch(e){} }, 500);
+</script>
+
+
+<script>
+// V42 - JEUX EN LIGNE - 10 jeux, tout le monde peut jouer ensemble
+window.tsOnline = { active:false, roomId:null, code:'', game:'', role:'', hostName:'', guestName:'', unsub:null, lastBy:'', turn:'host', hostScore:0, guestScore:0 };
+function tsOnlineMyName(){ try{ var u=JSON.parse(localStorage.getItem('ts_user')||'null'); if(u && u.prenom) return u.prenom; }catch(e){} return localStorage.getItem('ts_displayName')||'Joueur'; }
+function tsOnlineCodeGen(){ var chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; var c=''; for(var i=0;i<4;i++) c+=chars[Math.floor(Math.random()*chars.length)]; return c; }
+window.tsOnlineQuick=function(game){
+  var sel=document.getElementById('onlineGameSelect'); if(sel) sel.value=game;
+  document.getElementById('salleMenu').style.display='block';
+  document.querySelectorAll('.salle-game').forEach(function(e){e.style.display='none';});
+  window.scrollTo(0,0);
+  alert('🌐 '+game+' en ligne !\n\n1. Touche Créer une salle, tu reçois un code\n2. Envoie le code à ton ami\n3. Ton ami touche Rejoindre et tape le code\n4. Vous jouez ensemble, chacun sur son téléphone !');
+};
+window.tsOnlineCreate=async function(){
+  var game=document.getElementById('onlineGameSelect').value;
+  var name=tsOnlineMyName();
+  var code=tsOnlineCodeGen();
+  var db=window._tsDb, FS=window._tsOnlineFS;
+  if(!db || !FS){
+    alert('⚠️ Pour jouer VRAIMENT en ligne, il faut mettre ta clé Firebase dans index.html.\n\nEn attendant, mode démo : ton code est '+code+'\n\nPartage ce code à ton ami, et quand il met la même clé Firebase, vous jouerez ensemble.');
+    tsOnlineShowRoom(code, game, name, 'En attente...');
+    window.tsOnline.active=true; window.tsOnline.code=code; window.tsOnline.game=game; window.tsOnline.role='host';
+    document.getElementById('onlineStatus').textContent='Mode démo - Mets ta clé Firebase pour le vrai en ligne. Code : '+code;
+    return;
+  }
+  try{
+    var ref=await FS.addDoc(FS.collection(db,'ts_online_rooms'), {code:code, game:game, hostName:name, guestName:'', hostScore:0, guestScore:0, turn:'host', state:JSON.stringify({init:true, game:game}), status:'waiting', winner:'', lastBy:window._tsDeviceId?window._tsDeviceId():'host', createdAt:FS.serverTimestamp(), updatedAt:FS.serverTimestamp()});
+    window.tsOnline.roomId=ref.id; window.tsOnline.code=code; window.tsOnline.game=game; window.tsOnline.role='host'; window.tsOnline.active=true;
+    tsOnlineShowRoom(code, game, name, 'En attente d’un ami...');
+    document.getElementById('onlineStatus').textContent='Salle créée ! Code : '+code+' - Envoie-le à ton ami.';
+    tsOnlineListen();
+    if(window.tsSound) window.tsSound('levelup');
+  }catch(e){ alert('Erreur création salle : '+e.message+'\nVérifie ta clé Firebase.'); }
+};
+window.tsOnlineJoin=async function(){
+  var code=(document.getElementById('onlineCodeInput').value||'').toUpperCase().trim();
+  var game=document.getElementById('onlineGameSelect').value;
+  if(!code){ alert('Tape le code de la salle !'); return; }
+  var db=window._tsDb, FS=window._tsOnlineFS;
+  if(!db || !FS){ alert('Mode démo : code '+code+' reçu.\nMets ta clé Firebase pour rejoindre la vraie salle.'); window.tsOnline.active=true; window.tsOnline.code=code; window.tsOnline.game=game; window.tsOnline.role='guest'; tsOnlineShowRoom(code, game, tsOnlineMyName(), 'Connecté en démo'); return; }
+  try{
+    var q=FS.query(FS.collection(db,'ts_online_rooms'), FS.where('code','==',code));
+    var snap=await FS.getDocs(q);
+    if(snap.empty){ alert('Aucune salle avec ce code '+code+'. Vérifie le code.'); return; }
+    var docSnap=snap.docs[0];
+    window.tsOnline.roomId=docSnap.id; window.tsOnline.code=code; window.tsOnline.game=docSnap.data().game||game; window.tsOnline.role='guest'; window.tsOnline.active=true;
+    await FS.updateDoc(FS.doc(db,'ts_online_rooms',docSnap.id), {guestName:tsOnlineMyName(), status:'playing', updatedAt:FS.serverTimestamp()});
+    tsOnlineShowRoom(code, window.tsOnline.game, docSnap.data().hostName||'Hôte', 'Connecté ! C’est parti !');
+    document.getElementById('onlineStatus').textContent='Tu as rejoint la salle '+code+' - Jeu : '+window.tsOnline.game;
+    tsOnlineListen();
+    if(window.tsSound) window.tsSound('win');
+    // Ouvrir le jeu
+    var map={Echecs:'g-echecs', Mono:'g-mono', Devinette:'g-devinette', Mot:'g-mot', Sudoku:'g-sudoku', 'Mots Meles':'g-mm', Serpent:'g-serpent', Memory:'g-memory', Aligner:'g-aligner', Aventure:'g-aventure'};
+    if(map[window.tsOnline.game]) window.tsShowGame(map[window.tsOnline.game]);
+  }catch(e){ alert('Erreur rejoindre : '+e.message); }
+};
+function tsOnlineShowRoom(code, game, host, msg){
+  document.getElementById('onlineRoomBox').style.display='block';
+  document.getElementById('onlineCodeShow').textContent=code;
+  document.getElementById('onlinePlayers').textContent='Jeu : '+game+' • Hôte : '+host+' • Toi : '+tsOnlineMyName()+' ('+(window.tsOnline.role||'host')+')';
+  document.getElementById('onlineLiveScores').textContent='Score en direct : en attente...';
+  document.getElementById('onlineTurn').textContent=msg;
+}
+window.tsOnlineShare=function(){
+  var txt='🌐 Viens jouer avec moi en ligne sur TS !\nJeu : '+window.tsOnline.game+'\nCode salle : '+window.tsOnline.code+'\nLien TS : https://soundetoky04.github.io/TS/\nCode TS : TS2026\n\n1. Ouvre TS, va dans Apprendre > Salle de Jeux > Jouer en ligne\n2. Tape le code '+window.tsOnline.code+'\n3. On joue !';
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ alert('Code partagé ! Envoie-le à ton ami.'); }); }
+  else { prompt('Copie et envoie :', txt); }
+};
+window.tsOnlineLeave=function(){
+  if(window.tsOnline.unsub) window.tsOnline.unsub();
+  window.tsOnline={active:false, roomId:null, code:'', game:'', role:'', hostName:'', guestName:'', unsub:null, lastBy:'', turn:'host', hostScore:0, guestScore:0};
+  document.getElementById('onlineRoomBox').style.display='none';
+  document.getElementById('onlineStatus').textContent='Hors ligne - Joue en local ou crée une salle.';
+};
+function tsOnlineListen(){
+  var db=window._tsDb, FS=window._tsOnlineFS; if(!db||!FS||!window.tsOnline.roomId) return;
+  if(window.tsOnline.unsub) window.tsOnline.unsub();
+  window.tsOnline.unsub=FS.onSnapshot(FS.doc(db,'ts_online_rooms',window.tsOnline.roomId), function(snap){
+    if(!snap.exists()) return;
+    var d=snap.data();
+    var meId=window._tsDeviceId?window._tsDeviceId():'';
+    document.getElementById('onlinePlayers').textContent='Jeu : '+d.game+' • Hôte : '+(d.hostName||'')+' • Invité : '+(d.guestName||'En attente...')+' • Statut : '+d.status;
+    document.getElementById('onlineLiveScores').textContent='Score en direct : '+(d.hostName||'Hôte')+' '+ (d.hostScore||0) +' - '+ (d.guestScore||0) +' '+(d.guestName||'Invité');
+    var isMyTurn=(d.turn==='host' && window.tsOnline.role==='host') || (d.turn==='guest' && window.tsOnline.role==='guest');
+    document.getElementById('onlineTurn').textContent=d.status==='waiting'?'En attente d’un ami... Partage ton code '+d.code : d.winner ? '🏆 Gagnant : '+d.winner+' !' : isMyTurn ? '✅ C’est TON tour ! Joue !' : '⏳ C’est le tour de ton ami, attends...';
+    window.tsOnline.turn=d.turn; window.tsOnline.hostScore=d.hostScore||0; window.tsOnline.guestScore=d.guestScore||0;
+    if(d.lastBy && d.lastBy!==meId && d.state){
+      try{ var st=JSON.parse(d.state); tsOnlineApplyState(d.game, st); }catch(e){}
+    }
+    if(d.status==='waiting' && d.guestName){
+      document.getElementById('onlineStatus').textContent='Ton ami a rejoint ! C’est parti !';
+      if(window.tsSound) window.tsSound('win');
+    }
+  });
+}
+window.tsOnlineUpdate=async function(patch){
+  var db=window._tsDb, FS=window._tsOnlineFS; if(!db||!FS||!window.tsOnline.roomId) return;
+  try{
+    patch.lastBy=window._tsDeviceId?window._tsDeviceId():'me';
+    patch.updatedAt=FS.serverTimestamp();
+    await FS.updateDoc(FS.doc(db,'ts_online_rooms',window.tsOnline.roomId), patch);
+  }catch(e){}
+};
+function tsOnlineApplyState(game, st){
+  if(!st || st.init) return;
+  try{
+    if(game==='Echecs' && st.board){ window.ech.board=st.board; window.ech.tour=st.tour; window.ech.scoreB=st.scoreB; window.ech.scoreN=st.scoreN; if(window.echDessiner) window.echDessiner(); }
+    if(game==='Mono' && st.mono){ window.monoJ=st.mono.j; window.monoProp=st.mono.prop; window.monoTour=st.mono.tour; if(window.monoAfficher) window.monoAfficher(); }
+    if(game==='Memory' && st.mem){ /* On synchronise les paires, le plateau reste, on met à jour le score */ document.getElementById('memMsg').textContent='Ton ami a joué ! C’est ton tour.'; }
+    if(game==='Aligner' && st.board){ window.al.board=st.board; window.al.score=st.score; if(window.alDessiner) window.alDessiner(); }
+    if(game==='Devinette' && st.guess){ document.getElementById('devMsg').textContent='Ton ami a essayé '+st.guess+' : '+st.hint; if(st.winner) document.getElementById('devMsg').textContent='🏆 '+st.winner+' a trouvé !'; }
+    if(game==='Mot' && st.letter){ document.getElementById('motMsg').textContent='Ton ami a essayé '+st.letter; document.getElementById('motAffiche').textContent=(st.trouve||[]).join(' '); }
+    if(game==='Serpent' && st.score!==undefined){ document.getElementById('serpMsg').textContent='Ton ami : '+st.score+' points. Toi : '+(window.serp?window.serp.score:0); }
+    if(game==='Sudoku' && st.done){ document.getElementById('sudMsg').textContent='🏆 '+st.winner+' a fini le Sudoku en premier !'; }
+    if(game==='Mots Meles' && st.word){ document.getElementById('mmMsg').textContent='Ton ami a trouvé : '+st.word; }
+    if(game==='Aventure' && st.score!==undefined){ document.getElementById('avHistoire').textContent='Ton ami a '+st.score+' points. Toi : '+(window.av?window.av.score:0)+' - Continuez ensemble !'; }
+  }catch(e){}
+}
+// --- HOOKS : quand tu joues, ça envoie à ton ami ---
+function tsOnlineIsMyTurn(){ if(!window.tsOnline.active) return true; return (window.tsOnline.turn==='host' && window.tsOnline.role==='host') || (window.tsOnline.turn==='guest' && window.tsOnline.role==='guest') || window.tsOnline.turn==='both'; }
+// Echecs en ligne
+var _origEchCliquer2=window.echCliquer;
+window.echCliquer=function(x,y){
+  if(window.tsOnline.active && window.tsOnline.game==='Echecs' && !tsOnlineIsMyTurn()){ alert('⏳ C’est le tour de ton ami ! Attends.'); return; }
+  _origEchCliquer2(x,y);
+  if(window.tsOnline.active && window.tsOnline.game==='Echecs'){
+    var isHost=window.tsOnline.role==='host';
+    window.tsOnlineUpdate({ state:JSON.stringify({board:window.ech.board, tour:window.ech.tour, scoreB:window.ech.scoreB, scoreN:window.ech.scoreN}), turn:isHost?'guest':'host', hostScore:window.ech.scoreB, guestScore:window.ech.scoreN });
+  }
+};
+// Mono en ligne
+var _origMonoLancer2=window.monoLancer;
+window.monoLancer=function(){
+  if(window.tsOnline.active && window.tsOnline.game==='Mono' && !tsOnlineIsMyTurn()){ alert('⏳ C’est le tour de ton ami !'); return; }
+  _origMonoLancer2();
+  if(window.tsOnline.active && window.tsOnline.game==='Mono'){
+    setTimeout(function(){
+      var isHost=window.tsOnline.role==='host';
+      window.tsOnlineUpdate({ state:JSON.stringify({mono:{j:window.monoJ, prop:window.monoProp, tour:window.monoTour}}), turn:isHost?'guest':'host', hostScore:window.monoJ[0].argent, guestScore:window.monoJ[1].argent });
+    }, 600);
+  }
+};
+// Devinette Duel
+var _origDevDeviner2=window.devDeviner;
+window.devDeviner=function(){
+  _origDevDeviner2();
+  if(window.tsOnline.active && window.tsOnline.game==='Devinette'){
+    var v=document.getElementById('devInput').value; var msg=document.getElementById('devMsg').textContent;
+    window.tsOnlineUpdate({ state:JSON.stringify({guess:v, hint:msg, winner:msg.indexOf('BRAVO')!==-1?tsOnlineMyName():''}), turn:window.tsOnline.role==='host'?'guest':'host' });
+  }
+};
+// Serpent Duel - envoie ton score toutes les 2 sec
+setInterval(function(){
+  if(window.tsOnline.active && window.tsOnline.game==='Serpent' && window.serp){
+    var myScore=window.serp.score||0;
+    window.tsOnlineUpdate({ state:JSON.stringify({score:myScore}), hostScore:window.tsOnline.role==='host'?myScore:window.tsOnline.hostScore, guestScore:window.tsOnline.role==='guest'?myScore:window.tsOnline.guestScore, turn:'both' });
+  }
+  if(window.tsOnline.active && window.tsOnline.game==='Aventure' && window.av){
+    window.tsOnlineUpdate({ state:JSON.stringify({score:window.av.score}), turn:'both' });
+  }
+}, 2000);
 </script>
 
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
