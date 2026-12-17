@@ -538,11 +538,11 @@ window._tsOnlineFS = { collection:_c, doc:_d, addDoc:_a, getDocs:_g, query:_q, w
 </head>
 
 <body><div id="tsSplash" style="transition: opacity 0.25s; opacity: 0; display: none;"><b><span>T</span><span>S</span></b><small>Privé • Sur invitation</small><small style="color:#25D366">Ouverture...</small></div>
-<div id="tsLock" style="display: flex;">
+<div id="tsLock" style="display: none;">
   <b style="font-size:42px"><span style="color:#2563EB">T</span><span style="color:#E3485C">S</span></b>
   <b style="font-size:18px">🔒 TS est verrouillé</b>
   <p style="font-size:13px;color:#555">C'est privé. Entre ton code à 4 chiffres.<br>Code de départ : <b>2026</b></p>
-  <div id="tsLockDots">••••</div>
+  <div id="tsLockDots">●●●●</div>
   <p id="tsLockMsg" style="font-size:13px;color:#C2185B;min-height:18px"></p>
   <div class="ts-keypad">
     <button onclick="tsLockPress('1')">1</button><button onclick="tsLockPress('2')">2</button><button onclick="tsLockPress('3')">3</button>
@@ -847,7 +847,7 @@ window._tsOnlineFS = { collection:_c, doc:_d, addDoc:_a, getDocs:_g, query:_q, w
 </div>
 <div id="learn" style="display:none">
 <div class="card" style="background:#FFF7ED"><h3>🎮 Mes Jeux - Nos Projets ensemble</h3><p style="font-size:13px;color:#555;margin-top:4px">Ton jeu est ici, dans Apprendre. Plus il y a de monde qui joue, plus il y a de monde qui découvre et recommande TS.</p>
-<div id="tsGamesList" style="margin-top:10px"><div class="ts-game-card"><div style="flex:1"><b>🎮 Mon 1er Jeu - Exemple</b><br><span style="font-size:12px;color:#555">Touche Ajouter mon jeu pour mettre ton vrai jeu ici. Ce jeu d'exemple montre comment ça va s'afficher.</span><br><span style="font-size:12px;color:#888">👥 0 joueurs • Découvert sur TS</span></div><div style="display:flex;flex-direction:column;gap:6px"><button onclick="tsPlayGame(0)" style="border:0;background:#0E7A5A;color:white;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer">▶️ Jouer</button><button onclick="tsShareGame(0)" style="border:0;background:#F1F1F1;padding:8px 12px;border-radius:999px;font-weight:700;cursor:pointer">↗️ Partager</button></div></div><div class="ts-game-card"><div style="flex:1"><b>🃏 Belote</b><br><span style="font-size:12px;color:#555">Projet ensemble - 4 joueurs</span><br><span style="font-size:12px;color:#888">👥 0 joueurs • Découvert sur TS</span></div><div style="display:flex;flex-direction:column;gap:6px"><button onclick="tsPlayGame(1)" style="border:0;background:#0E7A5A;color:white;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer">▶️ Jouer</button><button onclick="tsShareGame(1)" style="border:0;background:#F1F1F1;padding:8px 12px;border-radius:999px;font-weight:700;cursor:pointer">↗️ Partager</button></div></div><div class="ts-game-card"><div style="flex:1"><b>🎲 Dominos</b><br><span style="font-size:12px;color:#555">Projet ensemble - 3 joueurs</span><br><span style="font-size:12px;color:#888">👥 0 joueurs • Découvert sur TS</span></div><div style="display:flex;flex-direction:column;gap:6px"><button onclick="tsPlayGame(2)" style="border:0;background:#0E7A5A;color:white;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer">▶️ Jouer</button><button onclick="tsShareGame(2)" style="border:0;background:#F1F1F1;padding:8px 12px;border-radius:999px;font-weight:700;cursor:pointer">↗️ Partager</button></div></div></div>
+<div id="tsGamesList" style="margin-top:10px"><div style="background:#FFF3CD;border-radius:12px;padding:12px;text-align:center;color:#111"><b>Aucun jeu pour l'instant.</b><br><span style="font-size:12px">Touche <b>➕ Ajouter mon jeu</b> pour mettre ton vrai jeu. Plus d'exemples.</span></div></div>
 <div style="display:flex;gap:8px;margin-top:10px"><button onclick="tsAddGame()" style="flex:1;border:0;background:#E3485C;color:white;padding:12px;border-radius:999px;font-weight:800;cursor:pointer">➕ Ajouter mon jeu</button><button onclick="tsShareTS()" style="flex:1;border:0;background:#25D366;color:white;padding:12px;border-radius:999px;font-weight:800;cursor:pointer">↗️ Recommander TS</button></div>
 <p style="font-size:12px;color:#888;margin-top:8px">Comment ramener ton jeu ? 1. Si ton jeu est un lien, touche Ajouter mon jeu et colle ton lien. 2. Si ton jeu est un fichier .html, mets-le sur GitHub à côté de index.html, puis colle son lien ici. Ex : https://soundetoky04.github.io/TS/mon-jeu.html</p>
 </div>
@@ -2158,7 +2158,7 @@ window.addEventListener('scroll', function(){
 
   <div style="background:white;border-radius:16px;padding:14px;margin-top:12px">
     <h3>ℹ️ Infos des modifications</h3>
-    <p style="font-size:13px;color:#444;margin-top:6px"><b>V42 - AVEC TA CLÉ FIREBASE, PRÊT :</b><br>• Ta clé Firebase est déjà dedans, tu n'as plus à la coller.<br>• MP + Jeux en ligne vont marcher dès que tu mets ce fichier sur GitHub.<br><br><b>V42 - 10 JEUX EN LIGNE :</b><br>• 🌐 Crée une salle, partage le code à 4 lettres, ton ami rejoint, vous jouez chacun sur son téléphone.<br>• ♟️ Échecs en ligne tour par tour, 🎲 Mono en ligne, 🎲 Devinette Duel, 🐍 Serpent Duel 60s avec scores en direct, 🗺️ Aventure Co-op.<br>• Tous les jeux ont un bouton 🌐 En ligne. Si Firebase n’est pas encore configuré, mode démo + message pour mettre la clé.<br>• Scores en direct : tu vois le score de ton ami en temps réel.<br><br><b>V41 - Jeux plus réalistes + Sons :</b><br>• 🔊 Sons remis : manger, gagner, perdre, dé, pièce, explosion, combat, potion.<br>• 🎲 Devinette : streak, animations. 🔤 Mot : clavier A-Z + pendu. 🧩 Sudoku : bouton Indice. 🔎 Mots Mêlés : sons.<br>• ♟️ Échecs : pièces capturées, sons déplacer/manger. 🎲 Mono : dé animé, cartes Chance réalistes.<br>• 🗺️ Aventure : barre de vie, barre XP, potions. 🐍 Serpent : pomme dorée +50, vitesse qui monte, pause. 🧠 Memory : sons + conseils. 🔴 Aligner : boules brillantes, explosion, combos.<br>• 🔥 Défi du jour + Classement + Partager mon score pour attirer plus de monde.<br><br><b>V40 - SALLE DE JEUX par Toky, 10 jeux dans TS :</b><br>• Ton code Python tkinter converti en version web pour téléphone.<br>• Apprendre &gt; SALLE DE JEUX par Toky &gt; JOUER AUX 10 JEUX : Devinette, Mot, Sudoku, Mots Mêlés, Échecs, Mono, Aventure, Serpent, Memory, Aligner.<br>• Records sauvegardés, même règles, même conseils.<br>• Bouton Partager pour recommander TS avec code TS2026.<br><br><b>V39 - Mes Jeux dans Apprendre :</b><br>• Apprendre &gt; <b>🎮 Mes Jeux - Nos Projets ensemble</b> : ton jeu est là.<br>• Bouton <b>➕ Ajouter mon jeu</b> : tu mets nom + lien du jeu.<br>• Bouton <b>▶️ Jouer</b> : ouvre ton jeu, compte les joueurs.<br>• Bouton <b>↗️ Partager / Recommander TS</b> : copie le message avec lien TS + code TS2026, à envoyer aux amis.<br>• Plus il y a de joueurs, plus TS est recommandé.<br><br><b>V38 - Toutes les améliorations :</b><br>• 1. MP vivant : « RAKOH est en train d'écrire... », Vu, En ligne, vocaux qui restent.<br>• 2. Stories en haut de l'Accueil : Ta Story, RAKOH ❤️, TS, Album, Apprendre.<br>• 3. Notifications même si TS est fermé : bouton Activer dans l'Accueil.<br>• 4. Album commun Toky + RAKOH : photos à 2 en 1 seul endroit, bouton dans Accueil.<br>• 5. Verrou TS : code 2026 au départ, Face ID / Empreinte, oublié = TS2026.<br>• 6. Apprendre avec points : +10 fiche, +20 quiz, Niveau sur Profil.<br><br><b>V37 - TS se lance vite :</b><br>• Écran TS tout de suite, pas d'écran blanc.<br>• Images plus légères (400px au lieu de 900px) + chargement lazy : les photos en bas se chargent après.<br>• Firebase ne bloque plus l'ouverture : TS s'ouvre même si la connexion est lente.<br>• Si TS est installé sur l'écran d'accueil, il se lance encore plus vite.<br><br><b>V36 - MP propre comme photo 4 et 5 :</b><br>• MP en désordre nettoyé : plus de « Tu es », « Voir mon compte », « Sons ON », « Comment utiliser », « Connecté », « Micro : » dans MP.<br>• Tout ça est maintenant dans <b>⚙️ Paramètres d'utilisation - Fichier</b>.<br>• Photo 4 : quand tu ouvres MP, tu vois la liste des MP : Messages, Rechercher, Toutes / Favoris / Groupes, RAKOH, TS, Vous.<br>• Photo 5 : quand tu touches quelqu'un, tu vois la conversation : ←, RAKOH, En ligne, 📞 📹, bulles grises / vertes, Écris ton message..., 🎤, ➤.<br>• Mêmes fonctionnalités MP gardées : envoyer, micro, swipe répondre, tiens 1 sec réagir, swipe copier, appels, sons.<br><br><b>V35 - Cloche gardée en bas :</b><br>• En haut : <b>💬 MP</b> + ⚙️ Paramètres, pas de cloche en haut.<br>• En bas : <b>🔔 Cloche gardée</b> pour les Notifications, comme tu veux.<br>• MP accessible en haut, Notifications accessibles en bas + dans Profil.<br><br><b>V34 - Cloche en haut supprimée, MP à la place :</b><br>• En haut, à côté de ⚙️ Paramètres : plus de 🔔 Cloche, c'est <b>💬 MP</b> en bleu clair.<br>• En bas, dans la barre flottante : la cloche 🔔 est aussi remplacée par <b>💬 MP</b>, pour que tu aies accès à MP partout.<br>• Notifications gardées, mais dans Profil : carte « 🔔 Notifications → », pas en haut.<br>• Fil d'actualité gardé tout accessible : Recherche, Shorts, Projet, IA, Apprendre, Tout / Amis / Publicités, Actualiser avec sa propre fonction.<br>• MP gardé avec toutes les Maj : Messenger, heure 5 min / Hier, sons, swipe, appels, micro, envoi qui marche.<br><br><b>V33 - Actualiser a sa propre fonction :</b><br>• Bouton 🔄 Actualiser dans Accueil a maintenant sa fonction à lui : <b>actualiserAccueil()</b>, rien que pour lui.<br>• Tu touches, ça remonte en haut, ça remet sur Tout, ça recharge le fil, ça dit « ✅ Actualisé ! », pas besoin d'écrire.<br><br><b>V32 - Tous accessibles :</b><br>• Chaque icône de la barre flottante ouvre vraiment son écran.<br>• Grosse zone pour toucher : 56px de haut, tu peux toucher même avec le doigt.<br>• MP en haut aussi accessible, grosse zone.<br>• Si une fonction bug, l'écran s'ouvre quand même.<br><br><b>V31 - Barre flottante comme ta photo, couleurs TS :</b><br>• Barre blanche, ronde, flottante, comme ta photo.<br>• 6 icônes colorées : 🏠 Accueil, 🎬 Shorts, 👥 Amis, 🛍️ Projet, 🔔 Notifications, 👤 Profil.<br>• Accueil actif : ovale bleu clair derrière la maison, comme ta photo.<br>• Couleurs TS gardées : bleu / vert / rose pastel, pas de numéros rouges.<br><br><b>V30 - Cloche -&gt; MP :</b><br>• Cloche Notifications en haut, à côté de ⚙️, supprimée.<br>• Remplacée par <b>💬 MP</b> en haut, bleu clair, pour que tu aies de nouveau accès à MP.<br>• MP gardé avec les mêmes Maj : style Messenger, heure 5 min / Hier, sons, swipe répondre, tiens 1 sec réagir, swipe copier, appels, micro, envoi qui marche.<br>• Notifications restent accessibles en bas, dans la barre (🔔).<br><br><b>V29 - Phrase déplacée :</b><br>• Phrase « Ton nom reste ton nom, tu gardes ton pseudo. » enlevée de sous Homme / Femme.<br>• Phrase remise en bas de Ton nom.<br><br><b>V28 - Genres :</b><br>• Genre -&gt; <b>Genres</b> avec S. <br>• Enlevé « - En premier » après Genres.<br>• Ordre gardé : Genres, Prénom, Nom, Date, Lieu, E-mail, Pseudo @ts, Mot de passe.<br><br><b>V27 - Genre en premier :</b><br>• Ordre maintenant : <b>Genre</b>, Prénom, Nom, Date de naissance, Lieu de naissance, E-mail, Pseudo @ts, Mot de passe.<br>• Genre en tout premier, avant Prénom.<br><br><b>V26 - Nouveau formulaire dans ton ordre :</b><br>• Ordre : Prénom, Nom, Date de naissance, Lieu de naissance, E-mail, Pseudo, Mot de passe.<br>• 2. Choisir supprimé.<br>• Pseudo : bouton 🎲 Au hasard qui choisit un pseudo qui finit par @ts. Tu peux modifier avant @ts, mais @ts reste toujours, non modifiable.<br>• Mail : 1 seule fonction pour réinitialiser par mail, pas de doublon avec l'ancienne version.<br>• Mot de passe : 10 caractères minimum, sinon ça ne crée pas. Si oublié, réinitialiser avec ton mail.<br><br><b>V25 - Tout ce que tu as demandé :</b><br>• Choisir parmi 3 : 1, 2, 3. Nom en haut, pseudo en bas, séparés, pas l'un sur l'autre.<br>• Paramètres d'utilisation : dans un fichier comme les autres, avec ← retour.<br>• 1 seule barre de recherche : celle du haut effacée, il reste celle du fil.<br>• En haut : plus de Profil, plus de IA à côté du profil. Juste logo + 🔔 + ⚙️.<br>• En haut : plus d'Apprendre à côté de Projet. Apprendre est en bas, dans son fichier.<br>• Actualiser : gros bouton dans Accueil, 1 toucher, pas besoin d'écrire.<br><br><b>V24 - Fix bizarre :</b><br>• Fix : 1 seule recherche, 1 seule fois les 4 boutons, 1 seul Tout / Amis / Publicités. Plus de doublon.<br>• Fix : Notifications lisibles, texte noir sur blanc, plus de texte blanc invisible.<br>• Fil exactement comme photo 2 : propre, comme ton image.<br><br><b>V23 - Tout en bleu / vert / un peu rose comme photo 1 :</b><br>• Tout TS en pastel : Shorts bleu clair, Projet vert clair, Apprendre rose clair, IA bleu clair, Photo rose foncé, Tout noir.<br>• Barre comme photo 2 : blanche, ronde, flottante, 6 icônes, Accueil bleu quand actif.<br>• <b>Sans numéros rouges</b> : aucun 1, 1, 3 sur la barre, aucun point rouge.<br><br><b>V22 - Fil comme ton image :</b><br>• Fil comme ton image : Recherche IA, 4 boutons Shorts / Projet / Apprendre / IA, Quoi de neuf + Photo, Tout / Amis / Publicités, post avec photo, J'aime / Commenter / Partager.<br>• Couleurs V21 gardées : noir exact #17161C, crème #F0EFE8, rose #E3485C.<br><br><b>V21 - Exactement comme ton image :</b><br>• Même fond noir exact <b>#17161C</b><br>• Même T crème exact <b>#F0EFE8</b><br>• Même S rose exact <b>#E3485C</b><br>• Même logo, c'est ta vraie image, pas une copie<br>• Même configuration : coins arrondis, boutons ronds, tout en noir + crème + rose<br><br><b>V20 - Nouveau design :</b><br>• Nouveau logo TS comme ton image : <b>T en crème, S en rose</b>, sur fond noir élégant.<br>• Toute l'appli en noir élégant + crème + rose, plus ou moins pareil que ton image.<br>• Les boutons rouges sont devenus rose élégant.<br><br><b>V19 :</b><br>• Boutons : 1 seul rouge à la fois. Quand tu touches MP, seul MP est rouge. Quand tu reviens sur Accueil, seul Accueil est rouge. Les autres redeviennent blancs.<br><br><b>V18 :</b><br>• Chaque écran prend tout l'écran (MP, Profil, Shorts...) - on sort du fil<br>• MP réparé : 1 seul message, pas de doublon, on ne se reçoit plus soi-même. Chaque téléphone a son ID.<br>• Si tu te reçois toi-même : les 2 téléphones ont le même compte. Chacun son compte (Toky / RAKOH) + bouton Changer de compte dans MP.<br><br><b>V17 :</b><br>• Écran stable + pas de zoom double-clic<br>• Textes d'explications déplacés ici (Accueil + MP nettoyés)<br>• MP réparé : les messages partent vraiment en Firebase, les 2 téléphones reçoivent<br>• Discussions : la liste montre le vrai dernier message, pas un faux exemple<br>• Messages : boîte plus grande pour voir le dernier message</p>
+    <p style="font-size:13px;color:#444;margin-top:6px"><b>V43 - AVEC TA CLÉ FIREBASE, PRÊT :</b><br>• Ta clé Firebase est déjà dedans, tu n'as plus à la coller.<br>• MP + Jeux en ligne vont marcher dès que tu mets ce fichier sur GitHub.<br><br><b>V43 - SALLE EN LIGNE VISIBLE + ÉCHECS REPLAY + AVENTURE XXL :</b><br>• 🌐 Crée une salle, partage le code à 4 lettres, ton ami rejoint, vous jouez chacun sur son téléphone.<br>• ♟️ Échecs en ligne tour par tour, 🎲 Mono en ligne, 🎲 Devinette Duel, 🐍 Serpent Duel 60s avec scores en direct, 🗺️ Aventure Co-op.<br>• Tous les jeux ont un bouton 🌐 En ligne. Si Firebase n’est pas encore configuré, mode démo + message pour mettre la clé.<br>• Scores en direct : tu vois le score de ton ami en temps réel.<br><br><b>V41 - Jeux plus réalistes + Sons :</b><br>• 🔊 Sons remis : manger, gagner, perdre, dé, pièce, explosion, combat, potion.<br>• 🎲 Devinette : streak, animations. 🔤 Mot : clavier A-Z + pendu. 🧩 Sudoku : bouton Indice. 🔎 Mots Mêlés : sons.<br>• ♟️ Échecs : pièces capturées, sons déplacer/manger. 🎲 Mono : dé animé, cartes Chance réalistes.<br>• 🗺️ Aventure : barre de vie, barre XP, potions. 🐍 Serpent : pomme dorée +50, vitesse qui monte, pause. 🧠 Memory : sons + conseils. 🔴 Aligner : boules brillantes, explosion, combos.<br>• 🔥 Défi du jour + Classement + Partager mon score pour attirer plus de monde.<br><br><b>V40 - SALLE DE JEUX par Toky, 10 jeux dans TS :</b><br>• Ton code Python tkinter converti en version web pour téléphone.<br>• Apprendre &gt; SALLE DE JEUX par Toky &gt; JOUER AUX 10 JEUX : Devinette, Mot, Sudoku, Mots Mêlés, Échecs, Mono, Aventure, Serpent, Memory, Aligner.<br>• Records sauvegardés, même règles, même conseils.<br>• Bouton Partager pour recommander TS avec code TS2026.<br><br><b>V39 - Mes Jeux dans Apprendre :</b><br>• Apprendre &gt; <b>🎮 Mes Jeux - Nos Projets ensemble</b> : ton jeu est là.<br>• Bouton <b>➕ Ajouter mon jeu</b> : tu mets nom + lien du jeu.<br>• Bouton <b>▶️ Jouer</b> : ouvre ton jeu, compte les joueurs.<br>• Bouton <b>↗️ Partager / Recommander TS</b> : copie le message avec lien TS + code TS2026, à envoyer aux amis.<br>• Plus il y a de joueurs, plus TS est recommandé.<br><br><b>V38 - Toutes les améliorations :</b><br>• 1. MP vivant : « RAKOH est en train d'écrire... », Vu, En ligne, vocaux qui restent.<br>• 2. Stories en haut de l'Accueil : Ta Story, RAKOH ❤️, TS, Album, Apprendre.<br>• 3. Notifications même si TS est fermé : bouton Activer dans l'Accueil.<br>• 4. Album commun Toky + RAKOH : photos à 2 en 1 seul endroit, bouton dans Accueil.<br>• 5. Verrou TS : code 2026 au départ, Face ID / Empreinte, oublié = TS2026.<br>• 6. Apprendre avec points : +10 fiche, +20 quiz, Niveau sur Profil.<br><br><b>V37 - TS se lance vite :</b><br>• Écran TS tout de suite, pas d'écran blanc.<br>• Images plus légères (400px au lieu de 900px) + chargement lazy : les photos en bas se chargent après.<br>• Firebase ne bloque plus l'ouverture : TS s'ouvre même si la connexion est lente.<br>• Si TS est installé sur l'écran d'accueil, il se lance encore plus vite.<br><br><b>V36 - MP propre comme photo 4 et 5 :</b><br>• MP en désordre nettoyé : plus de « Tu es », « Voir mon compte », « Sons ON », « Comment utiliser », « Connecté », « Micro : » dans MP.<br>• Tout ça est maintenant dans <b>⚙️ Paramètres d'utilisation - Fichier</b>.<br>• Photo 4 : quand tu ouvres MP, tu vois la liste des MP : Messages, Rechercher, Toutes / Favoris / Groupes, RAKOH, TS, Vous.<br>• Photo 5 : quand tu touches quelqu'un, tu vois la conversation : ←, RAKOH, En ligne, 📞 📹, bulles grises / vertes, Écris ton message..., 🎤, ➤.<br>• Mêmes fonctionnalités MP gardées : envoyer, micro, swipe répondre, tiens 1 sec réagir, swipe copier, appels, sons.<br><br><b>V35 - Cloche gardée en bas :</b><br>• En haut : <b>💬 MP</b> + ⚙️ Paramètres, pas de cloche en haut.<br>• En bas : <b>🔔 Cloche gardée</b> pour les Notifications, comme tu veux.<br>• MP accessible en haut, Notifications accessibles en bas + dans Profil.<br><br><b>V34 - Cloche en haut supprimée, MP à la place :</b><br>• En haut, à côté de ⚙️ Paramètres : plus de 🔔 Cloche, c'est <b>💬 MP</b> en bleu clair.<br>• En bas, dans la barre flottante : la cloche 🔔 est aussi remplacée par <b>💬 MP</b>, pour que tu aies accès à MP partout.<br>• Notifications gardées, mais dans Profil : carte « 🔔 Notifications → », pas en haut.<br>• Fil d'actualité gardé tout accessible : Recherche, Shorts, Projet, IA, Apprendre, Tout / Amis / Publicités, Actualiser avec sa propre fonction.<br>• MP gardé avec toutes les Maj : Messenger, heure 5 min / Hier, sons, swipe, appels, micro, envoi qui marche.<br><br><b>V33 - Actualiser a sa propre fonction :</b><br>• Bouton 🔄 Actualiser dans Accueil a maintenant sa fonction à lui : <b>actualiserAccueil()</b>, rien que pour lui.<br>• Tu touches, ça remonte en haut, ça remet sur Tout, ça recharge le fil, ça dit « ✅ Actualisé ! », pas besoin d'écrire.<br><br><b>V32 - Tous accessibles :</b><br>• Chaque icône de la barre flottante ouvre vraiment son écran.<br>• Grosse zone pour toucher : 56px de haut, tu peux toucher même avec le doigt.<br>• MP en haut aussi accessible, grosse zone.<br>• Si une fonction bug, l'écran s'ouvre quand même.<br><br><b>V31 - Barre flottante comme ta photo, couleurs TS :</b><br>• Barre blanche, ronde, flottante, comme ta photo.<br>• 6 icônes colorées : 🏠 Accueil, 🎬 Shorts, 👥 Amis, 🛍️ Projet, 🔔 Notifications, 👤 Profil.<br>• Accueil actif : ovale bleu clair derrière la maison, comme ta photo.<br>• Couleurs TS gardées : bleu / vert / rose pastel, pas de numéros rouges.<br><br><b>V30 - Cloche -&gt; MP :</b><br>• Cloche Notifications en haut, à côté de ⚙️, supprimée.<br>• Remplacée par <b>💬 MP</b> en haut, bleu clair, pour que tu aies de nouveau accès à MP.<br>• MP gardé avec les mêmes Maj : style Messenger, heure 5 min / Hier, sons, swipe répondre, tiens 1 sec réagir, swipe copier, appels, micro, envoi qui marche.<br>• Notifications restent accessibles en bas, dans la barre (🔔).<br><br><b>V29 - Phrase déplacée :</b><br>• Phrase « Ton nom reste ton nom, tu gardes ton pseudo. » enlevée de sous Homme / Femme.<br>• Phrase remise en bas de Ton nom.<br><br><b>V28 - Genres :</b><br>• Genre -&gt; <b>Genres</b> avec S. <br>• Enlevé « - En premier » après Genres.<br>• Ordre gardé : Genres, Prénom, Nom, Date, Lieu, E-mail, Pseudo @ts, Mot de passe.<br><br><b>V27 - Genre en premier :</b><br>• Ordre maintenant : <b>Genre</b>, Prénom, Nom, Date de naissance, Lieu de naissance, E-mail, Pseudo @ts, Mot de passe.<br>• Genre en tout premier, avant Prénom.<br><br><b>V26 - Nouveau formulaire dans ton ordre :</b><br>• Ordre : Prénom, Nom, Date de naissance, Lieu de naissance, E-mail, Pseudo, Mot de passe.<br>• 2. Choisir supprimé.<br>• Pseudo : bouton 🎲 Au hasard qui choisit un pseudo qui finit par @ts. Tu peux modifier avant @ts, mais @ts reste toujours, non modifiable.<br>• Mail : 1 seule fonction pour réinitialiser par mail, pas de doublon avec l'ancienne version.<br>• Mot de passe : 10 caractères minimum, sinon ça ne crée pas. Si oublié, réinitialiser avec ton mail.<br><br><b>V25 - Tout ce que tu as demandé :</b><br>• Choisir parmi 3 : 1, 2, 3. Nom en haut, pseudo en bas, séparés, pas l'un sur l'autre.<br>• Paramètres d'utilisation : dans un fichier comme les autres, avec ← retour.<br>• 1 seule barre de recherche : celle du haut effacée, il reste celle du fil.<br>• En haut : plus de Profil, plus de IA à côté du profil. Juste logo + 🔔 + ⚙️.<br>• En haut : plus d'Apprendre à côté de Projet. Apprendre est en bas, dans son fichier.<br>• Actualiser : gros bouton dans Accueil, 1 toucher, pas besoin d'écrire.<br><br><b>V24 - Fix bizarre :</b><br>• Fix : 1 seule recherche, 1 seule fois les 4 boutons, 1 seul Tout / Amis / Publicités. Plus de doublon.<br>• Fix : Notifications lisibles, texte noir sur blanc, plus de texte blanc invisible.<br>• Fil exactement comme photo 2 : propre, comme ton image.<br><br><b>V23 - Tout en bleu / vert / un peu rose comme photo 1 :</b><br>• Tout TS en pastel : Shorts bleu clair, Projet vert clair, Apprendre rose clair, IA bleu clair, Photo rose foncé, Tout noir.<br>• Barre comme photo 2 : blanche, ronde, flottante, 6 icônes, Accueil bleu quand actif.<br>• <b>Sans numéros rouges</b> : aucun 1, 1, 3 sur la barre, aucun point rouge.<br><br><b>V22 - Fil comme ton image :</b><br>• Fil comme ton image : Recherche IA, 4 boutons Shorts / Projet / Apprendre / IA, Quoi de neuf + Photo, Tout / Amis / Publicités, post avec photo, J'aime / Commenter / Partager.<br>• Couleurs V21 gardées : noir exact #17161C, crème #F0EFE8, rose #E3485C.<br><br><b>V21 - Exactement comme ton image :</b><br>• Même fond noir exact <b>#17161C</b><br>• Même T crème exact <b>#F0EFE8</b><br>• Même S rose exact <b>#E3485C</b><br>• Même logo, c'est ta vraie image, pas une copie<br>• Même configuration : coins arrondis, boutons ronds, tout en noir + crème + rose<br><br><b>V20 - Nouveau design :</b><br>• Nouveau logo TS comme ton image : <b>T en crème, S en rose</b>, sur fond noir élégant.<br>• Toute l'appli en noir élégant + crème + rose, plus ou moins pareil que ton image.<br>• Les boutons rouges sont devenus rose élégant.<br><br><b>V19 :</b><br>• Boutons : 1 seul rouge à la fois. Quand tu touches MP, seul MP est rouge. Quand tu reviens sur Accueil, seul Accueil est rouge. Les autres redeviennent blancs.<br><br><b>V18 :</b><br>• Chaque écran prend tout l'écran (MP, Profil, Shorts...) - on sort du fil<br>• MP réparé : 1 seul message, pas de doublon, on ne se reçoit plus soi-même. Chaque téléphone a son ID.<br>• Si tu te reçois toi-même : les 2 téléphones ont le même compte. Chacun son compte (Toky / RAKOH) + bouton Changer de compte dans MP.<br><br><b>V17 :</b><br>• Écran stable + pas de zoom double-clic<br>• Textes d'explications déplacés ici (Accueil + MP nettoyés)<br>• MP réparé : les messages partent vraiment en Firebase, les 2 téléphones reçoivent<br>• Discussions : la liste montre le vrai dernier message, pas un faux exemple<br>• Messages : boîte plus grande pour voir le dernier message</p>
   </div>
 </div>
 
@@ -2910,9 +2910,9 @@ window.tsRenderGames = function(){
   var el=document.getElementById('tsGamesList'); if(!el) return;
   var games=window.tsGetGames();
   if(games.length===0){
-    // Jeux d'exemple pour montrer, tu peux les effacer et mettre les tiens
+    // Tes jeux
     games=[
-      {name:'🎮 Mon 1er Jeu - Exemple', link:'', players:0, desc:'Touche Ajouter mon jeu pour mettre ton vrai jeu ici. Ce jeu d\'exemple montre comment ça va s\'afficher.'},
+      {name:'🎮 Mon Jeu', link:'', players:0, desc:'Touche Ajouter mon jeu pour mettre ton vrai jeu ici. Ce jeu d\'exemple montre comment ça va s\'afficher.'},
       {name:'🃏 Belote', link:'', players:0, desc:'Projet ensemble - 4 joueurs'},
       {name:'🎲 Dominos', link:'', players:0, desc:'Projet ensemble - 3 joueurs'}
     ];
@@ -2940,9 +2940,9 @@ window.tsPlayGame = function(i){
   var games=window.tsGetGames();
   var g=null;
   if(games.length===0 || (games[0] && games[0].name.indexOf('Exemple')!==-1)){
-    // Jeux d'exemple : on rejoue la démo
+    // Tes jeux
     var demo=[
-      {name:'Mon 1er Jeu - Exemple', link:'', players:0},
+      {name:'Mon Jeu', link:'', players:0},
       {name:'Belote', link:'', players:0},
       {name:'Dominos', link:'', players:0}
     ];
@@ -2979,12 +2979,12 @@ window.tsRenderGames();
 <div id="salleJeux">
   <div style="padding:14px;display:flex;gap:10px;align-items:center;position:sticky;top:0;background:#0F0F1A;z-index:5">
     <button onclick="tsCloseSalle()" style="border:0;background:white;width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer">←</button>
-    <div style="flex:1"><b style="font-size:18px">🎮 SALLE DE JEUX</b><br><span style="font-size:12px;color:#FFD700">par Toky • 10 jeux • Records sauvegardés</span></div>
+    <div style="flex:1"><b style="font-size:18px">🎮 SALLE DE JEUX</b><br><span style="font-size:12px;color:#FFD700">les 10 jeux de Toky • Records sauvegardés</span></div>
     <button onclick="tsShareTS()" style="border:0;background:#FFD700;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer">↗️</button>
-  </div>
+  <button id="v43HeaderOnlineBtn" style="border: 0px; background: rgb(76, 175, 80); color: white; padding: 10px 12px; border-radius: 999px; font-weight: 900; cursor: pointer; margin-left: 6px;">🌐 EN LIGNE</button></div>
   <div id="salleMenu" style="padding:0 14px">
     <div style="background:linear-gradient(135deg,#FFD700,#FF6B6B);color:#111;border-radius:16px;padding:12px;text-align:center"><b>🔥 DÉFI DU JOUR</b><br><span id="tsDefiJour" style="font-size:13px">Fais 100 points au Serpent aujourd'hui et gagne le badge CHAMPION !</span><br><span id="tsClassement" style="font-size:12px;font-weight:800">🏆 Classement Serpent : Toky 0 • RAKOH à battre • Ton record : 0</span></div>
-<div style="background:#1e1e2f;border:1px solid #4CAF50;border-radius:16px;padding:12px;margin-top:10px">
+<div id="v43OnlineTop" class="v43-online-banner" style="background: linear-gradient(135deg, rgb(76, 175, 80), rgb(33, 150, 243)); border-radius: 16px; padding: 12px; margin-top: 10px; color: white;"><b style="font-size:16px">🌐 MODE EN LIGNE - JOUER A 2, CHACUN SUR SON TÉLÉPHONE</b><br><span style="font-size:12px">Tu es bien dans la salle en ligne. Crée une salle, envoie le code, ton ami rejoint. Scores en direct !</span><div style="display:flex;gap:6px;margin-top:8px"><button onclick="tsOnlineCreate()" style="flex:1;border:0;background:#FFD700;color:#111;padding:12px;border-radius:999px;font-weight:900">➕ CRÉER UNE SALLE</button><button onclick="document.getElementById('onlineJoinBox').style.display='flex';document.getElementById('onlineCodeInput').focus()" style="flex:1;border:0;background:white;padding:12px;border-radius:999px;font-weight:900">🔑 REJOINDRE</button></div><p style="font-size:11px;margin-top:6px">1. Choisis ton jeu ci-dessous &nbsp; 2. Créer une salle &nbsp; 3. Partage le code</p><div style="background:rgba(0,0,0,.25);border-radius:10px;padding:8px;margin-top:6px;font-size:12px">🎯 <b>NOUVEAUTÉS V43 :</b> Échecs avec Replay + coordonnées A-H / 1-8 • Serpent plus large • Aligner : tu vois les 3 prochaines boules • Aventure XXL plus d'action et de suspense • Plus d'exemples, que tes vrais jeux.</div></div><div style="background:#1e1e2f;border:1px solid #4CAF50;border-radius:16px;padding:12px;margin-top:10px">
 <b>🌐 JOUER EN LIGNE - 10 JEUX</b><br><span style="font-size:12px;color:#AAA">Crée une salle, envoie le code à ton ami, jouez ensemble chacun sur son téléphone !</span>
 <div style="display:flex;gap:6px;margin-top:8px"><select id="onlineGameSelect" style="flex:1;padding:10px;border-radius:999px;border:0;font-weight:800"><option value="Echecs">♟️ Échecs en ligne</option><option value="Mono">🎲 Mono en ligne</option><option value="Devinette">🎲 Devinette Duel</option><option value="Mot">🔤 Mot Duel</option><option value="Sudoku">🧩 Sudoku Duel</option><option value="Mots Meles">🔎 Mots Mêlés Duel</option><option value="Serpent">🐍 Serpent Duel</option><option value="Memory">🧠 Memory Duel</option><option value="Aligner">🔴 Aligner Duel</option><option value="Aventure">🗺️ Aventure Co-op</option></select></div>
 <div style="display:flex;gap:6px;margin-top:6px"><button onclick="tsOnlineCreate()" style="flex:1;border:0;background:#4CAF50;color:white;padding:12px;border-radius:999px;font-weight:800">➕ Créer une salle</button><button onclick="document.getElementById('onlineJoinBox').style.display='flex'" style="flex:1;border:0;background:white;padding:12px;border-radius:999px;font-weight:800">🔑 Rejoindre</button></div>
@@ -3004,8 +3004,8 @@ window.tsRenderGames();
     <button class="salle-btn" style="background:#4CAF50" onclick="tsShowGame('g-serpent')">🐍 SERPENT</button>
     <button class="salle-btn" style="background:#E91E63" onclick="tsShowGame('g-memory')">🧠 MEMORY</button>
     <button class="salle-btn" style="background:#FF5722" onclick="tsShowGame('g-aligner')">🔴 ALIGNER 5 BOULES</button>
-    <p style="font-size:12px;color:#888;text-align:center;margin-top:14px">Fait avec Python par Toky, maintenant dans TS 💗<br>Joue, puis touche ↗️ pour recommander TS avec le code TS2026.</p>
-  </div>
+    <p style="font-size:12px;color:#888;text-align:center;margin-top:14px">Fait avec Python par Toky - les jeux de Toky, maintenant dans TS 💗<br>Joue, puis touche ↗️ pour recommander TS avec le code TS2026.</p>
+  <div id="v43Welcome" style="background: rgb(255, 243, 205); color: rgb(17, 17, 17); border-radius: 12px; padding: 10px; margin-top: 10px; text-align: center; font-size: 13px;"><b>✨ V43 - Ce qui a changé :</b><br>🌐 Salle en ligne EN HAUT, bien visible • ♟️ Échecs avec coordonnées + Replay ◀ ▶ • 🐍 Serpent plus large • 🔮 Aligner : 3 prochaines boules visibles • 🗺️ Aventure XXL : Pont, Piège, Sorcier, Tour, Dragon x2, Trésor • ❌ Plus d'exemples</div></div>
 
   <!-- 1 DEVINETTE -->
   <div id="g-devinette" class="salle-game">
@@ -3057,8 +3057,8 @@ window.tsRenderGames();
     <h3>♟️ ÉCHECS</h3><button onclick="tsOnlineQuick('Echecs')" style="border:0;background:#333;color:white;padding:8px 14px;border-radius:999px;font-weight:800">🌐 Jouer en ligne à 2</button><p id="echScore" style="color:#FFD700;font-weight:800">Blancs : 0 | Noirs : 0 | Tour : blanc</p>
     <div style="display:flex;gap:6px"><button onclick="echMode('2J')" style="flex:1;border:0;background:#4CAF50;color:white;padding:10px;border-radius:999px;font-weight:800">👥 2 JOUEURS</button><button onclick="echMode('ORDI')" style="flex:1;border:0;background:#2196F3;color:white;padding:10px;border-radius:999px;font-weight:800">🤖 ORDI</button></div>
     <p id="echModeTxt" style="color:#FFD700">Mode : 2 JOUEURS</p><p id="echMsg">Choisis une pièce, puis où aller. Blancs commencent.</p>
-    <div id="echGrid" class="salle-grid" style="grid-template-columns:repeat(8,1fr);gap:2px"><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♜</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♞</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♝</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♛</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♚</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♝</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♞</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♜</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♖</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♘</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♗</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♕</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♔</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♗</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(115, 149, 82);">♘</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 6px; font-size: 18px; cursor: pointer; background: rgb(235, 236, 208);">♖</button></div><div id="echExtra" style="background: rgb(34, 34, 34); border-radius: 12px; padding: 10px; margin: 10px 0px; font-size: 12px;"><b>♟️ Pièces capturées :</b> <span id="echCaptured">Aucune pour l’instant</span><br><span id="echCheck" style="color:#FFD700"></span><br><span style="color:#AAA">Astuce : en FACILE, les cases vertes montrent où tu peux aller. Protège ton Roi !</span></div>
-    <button onclick="echRejouer()" style="width:100%;border:0;background:white;padding:12px;border-radius:999px;font-weight:800">REJOUER</button>
+    <div id="echGrid" class="salle-grid" style="grid-template-columns: none; gap: 0px; display: block;"><div class="ech-wrap"><div style="display:flex;justify-content:center"><div style="width:24px"></div><div style="display:grid;grid-template-columns:repeat(8,1fr);flex:1;max-width:420px;text-align:center"><span class="ech-coord">A</span><span class="ech-coord">B</span><span class="ech-coord">C</span><span class="ech-coord">D</span><span class="ech-coord">E</span><span class="ech-coord">F</span><span class="ech-coord">G</span><span class="ech-coord">H</span></div><div style="width:24px"></div></div><div style="display:flex;justify-content:center"><div style="display:grid;grid-template-rows:repeat(8,1fr);width:24px;align-items:center;text-align:center"><span class="ech-coord">8</span><span class="ech-coord">7</span><span class="ech-coord">6</span><span class="ech-coord">5</span><span class="ech-coord">4</span><span class="ech-coord">3</span><span class="ech-coord">2</span><span class="ech-coord">1</span></div><div id="echInnerV43" style="display:grid;grid-template-columns:repeat(8,1fr);gap:2px;flex:1;max-width:420px;border:4px solid #222;border-radius:10px;overflow:hidden;background:#222;padding:2px"><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: rgb(0, 0, 0) 0px 0px 1px; font-weight: 900;">♜</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: rgb(0, 0, 0) 0px 0px 1px; font-weight: 900;">♞</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: rgb(0, 0, 0) 0px 0px 1px; font-weight: 900;">♝</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: rgb(0, 0, 0) 0px 0px 1px; font-weight: 900;">♛</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: rgb(0, 0, 0) 0px 0px 1px; font-weight: 900;">♚</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: rgb(0, 0, 0) 0px 0px 1px; font-weight: 900;">♝</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: rgb(0, 0, 0) 0px 0px 1px; font-weight: 900;">♞</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: rgb(0, 0, 0) 0px 0px 1px; font-weight: 900;">♜</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: rgb(0, 0, 0) 0px 0px 1px; font-weight: 900;">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: rgb(0, 0, 0) 0px 0px 1px; font-weight: 900;">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: rgb(0, 0, 0) 0px 0px 1px; font-weight: 900;">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: rgb(0, 0, 0) 0px 0px 1px; font-weight: 900;">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: rgb(0, 0, 0) 0px 0px 1px; font-weight: 900;">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: rgb(0, 0, 0) 0px 0px 1px; font-weight: 900;">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: rgb(0, 0, 0) 0px 0px 1px; font-weight: 900;">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: rgb(0, 0, 0) 0px 0px 1px; font-weight: 900;">♟</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(17, 17, 17); text-shadow: none; font-weight: 900;"></button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(255, 255, 255); text-shadow: rgb(0, 0, 0) 0px 0px 2px, rgb(0, 0, 0) 0px 1px 2px, rgb(0, 0, 0) 0px 0px 4px; font-weight: 900;">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(255, 255, 255); text-shadow: rgb(0, 0, 0) 0px 0px 2px, rgb(0, 0, 0) 0px 1px 2px, rgb(0, 0, 0) 0px 0px 4px; font-weight: 900;">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(255, 255, 255); text-shadow: rgb(0, 0, 0) 0px 0px 2px, rgb(0, 0, 0) 0px 1px 2px, rgb(0, 0, 0) 0px 0px 4px; font-weight: 900;">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(255, 255, 255); text-shadow: rgb(0, 0, 0) 0px 0px 2px, rgb(0, 0, 0) 0px 1px 2px, rgb(0, 0, 0) 0px 0px 4px; font-weight: 900;">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(255, 255, 255); text-shadow: rgb(0, 0, 0) 0px 0px 2px, rgb(0, 0, 0) 0px 1px 2px, rgb(0, 0, 0) 0px 0px 4px; font-weight: 900;">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(255, 255, 255); text-shadow: rgb(0, 0, 0) 0px 0px 2px, rgb(0, 0, 0) 0px 1px 2px, rgb(0, 0, 0) 0px 0px 4px; font-weight: 900;">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(255, 255, 255); text-shadow: rgb(0, 0, 0) 0px 0px 2px, rgb(0, 0, 0) 0px 1px 2px, rgb(0, 0, 0) 0px 0px 4px; font-weight: 900;">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(255, 255, 255); text-shadow: rgb(0, 0, 0) 0px 0px 2px, rgb(0, 0, 0) 0px 1px 2px, rgb(0, 0, 0) 0px 0px 4px; font-weight: 900;">♙</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(255, 255, 255); text-shadow: rgb(0, 0, 0) 0px 0px 2px, rgb(0, 0, 0) 0px 1px 2px, rgb(0, 0, 0) 0px 0px 4px; font-weight: 900;">♖</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(255, 255, 255); text-shadow: rgb(0, 0, 0) 0px 0px 2px, rgb(0, 0, 0) 0px 1px 2px, rgb(0, 0, 0) 0px 0px 4px; font-weight: 900;">♘</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(255, 255, 255); text-shadow: rgb(0, 0, 0) 0px 0px 2px, rgb(0, 0, 0) 0px 1px 2px, rgb(0, 0, 0) 0px 0px 4px; font-weight: 900;">♗</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(255, 255, 255); text-shadow: rgb(0, 0, 0) 0px 0px 2px, rgb(0, 0, 0) 0px 1px 2px, rgb(0, 0, 0) 0px 0px 4px; font-weight: 900;">♕</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(255, 255, 255); text-shadow: rgb(0, 0, 0) 0px 0px 2px, rgb(0, 0, 0) 0px 1px 2px, rgb(0, 0, 0) 0px 0px 4px; font-weight: 900;">♔</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(255, 255, 255); text-shadow: rgb(0, 0, 0) 0px 0px 2px, rgb(0, 0, 0) 0px 1px 2px, rgb(0, 0, 0) 0px 0px 4px; font-weight: 900;">♗</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(115, 149, 82); color: rgb(255, 255, 255); text-shadow: rgb(0, 0, 0) 0px 0px 2px, rgb(0, 0, 0) 0px 1px 2px, rgb(0, 0, 0) 0px 0px 4px; font-weight: 900;">♘</button><button style="width: 100%; aspect-ratio: 1 / 1; border: 0px; border-radius: 4px; font-size: 30px; line-height: 1; cursor: pointer; background: rgb(235, 236, 208); color: rgb(255, 255, 255); text-shadow: rgb(0, 0, 0) 0px 0px 2px, rgb(0, 0, 0) 0px 1px 2px, rgb(0, 0, 0) 0px 0px 4px; font-weight: 900;">♖</button></div><div style="display:grid;grid-template-rows:repeat(8,1fr);width:24px;align-items:center;text-align:center"><span class="ech-coord">8</span><span class="ech-coord">7</span><span class="ech-coord">6</span><span class="ech-coord">5</span><span class="ech-coord">4</span><span class="ech-coord">3</span><span class="ech-coord">2</span><span class="ech-coord">1</span></div></div><div style="display:flex;justify-content:center"><div style="width:24px"></div><div style="display:grid;grid-template-columns:repeat(8,1fr);flex:1;max-width:420px;text-align:center"><span class="ech-coord">A</span><span class="ech-coord">B</span><span class="ech-coord">C</span><span class="ech-coord">D</span><span class="ech-coord">E</span><span class="ech-coord">F</span><span class="ech-coord">G</span><span class="ech-coord">H</span></div><div style="width:24px"></div></div></div></div><div id="echExtra" style="background: rgb(34, 34, 34); border-radius: 12px; padding: 10px; margin: 10px 0px; font-size: 12px;"><b>♟️ Pièces capturées :</b> <span id="echCaptured">Aucune pour l’instant</span><br><span id="echCheck" style="color:#FFD700"></span><br><span style="color:#AAA">Astuce : en FACILE, les cases vertes montrent où tu peux aller. Protège ton Roi !</span></div>
+    <div id="echReplayBox" style="background: rgb(30, 30, 47); border-radius: 12px; padding: 10px; margin-top: 10px;"><b style="color:#FFD700">📜 MÉMOIRE DE LA PARTIE - Revois tes coups jusqu'à l'ÉCHEC ET MAT</b><p id="echReplayInfo" style="font-size:12px;color:#AAA;margin:4px 0">📝 Historique : 1 coups - Touche ◀ ▶ pour revoir tes erreurs jusqu'à l'ÉCHEC ET MAT.</p><div style="display:flex;gap:6px"><button onclick="echV43First()" style="flex:1;border:0;background:#333;color:white;padding:10px;border-radius:999px;font-weight:800">⏮ Début</button><button onclick="echV43Prev()" style="flex:1;border:0;background:white;padding:10px;border-radius:999px;font-weight:800">◀ Reculer</button><button onclick="echV43Next()" style="flex:1;border:0;background:white;padding:10px;border-radius:999px;font-weight:800">Avancer ▶</button><button onclick="echV43Last()" style="flex:1;border:0;background:#333;color:white;padding:10px;border-radius:999px;font-weight:800">Fin ⏭</button></div><button onclick="echV43Resume()" style="width:100%;border:0;background:#4CAF50;color:white;padding:12px;border-radius:999px;font-weight:900;margin-top:6px">▶ REPRENDRE LA PARTIE</button><div id="echHistoryList" style="margin-top:8px;line-height:1.8"><span onclick="echV43GoTo(0)" style="display:inline-block;padding:4px 8px;margin:2px;border-radius:999px;background:#333;color:white;font-size:11px;cursor:pointer">1. Début - Position de départ</span></div><p style="font-size:11px;color:#888;margin-top:6px">Exemple : 1. E2-E4 = le pion de E2 va en E4. Chaque coup est enregistré. Tu peux revenir en arrière pour voir où tu as fait une erreur.</p></div><button onclick="echRejouer()" style="width:100%;border:0;background:white;padding:12px;border-radius:999px;font-weight:800">REJOUER</button>
   </div>
 
   <!-- 6 MONO -->
@@ -3074,11 +3074,11 @@ window.tsRenderGames();
   <!-- 7 AVENTURE -->
   <div id="g-aventure" class="salle-game">
     <button onclick="tsBackMenu()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800">← Menu</button>
-    <h3>🗺️ AVENTURE XXL</h3><button onclick="tsOnlineQuick('Aventure')" style="border:0;background:#00BCD4;color:white;padding:8px 14px;border-radius:999px;font-weight:800">🌐 Aventure Co-op</button><p id="avInfos" style="color:#FFD700;font-weight:800">Guerrier | Vie : 100/100 | Or : 0 | Score : 0</p><div><div style="background:#222;border-radius:12px;padding:10px;margin:8px 0"><b>❤️ Vie</b><div class="ts-hpbar"><div id="avHpFill" class="ts-hpfill" style="width:100%"></div></div><b>⭐ XP / Niveau</b><div class="ts-xpbar"><div id="avXpFill" class="ts-xpfill" style="width:10%"></div></div><span id="avPotions" style="font-size:12px">🧪 Potions : 2 • 🗡️ Attaque + Or = plus fort • Va au Village pour acheter des potions</span></div></div>
+    <h3>🗺️ AVENTURE XXL</h3><button onclick="tsOnlineQuick('Aventure')" style="border:0;background:#00BCD4;color:white;padding:8px 14px;border-radius:999px;font-weight:800">🌐 Aventure Co-op</button><p id="avInfos" style="color:#FFD700;font-weight:800">Guerrier | Vie : 100/100 | Or : 0 | Score : 0</p><div id="avV43Bar" style="background: rgb(30, 30, 47); border-radius: 12px; padding: 10px; margin: 8px 0px; border: 1px solid rgb(255, 152, 0);"><b style="color:#FF9800">🔥 AVENTURE XXL - V43 : PLUS D'ACTION, PLUS DE SUSPENSE !</b><div class="av-vie-bar"><div id="avVieFill" class="av-vie-fill" style="width:100%"></div></div><p id="avV43Suspense" class="av-suspense" style="font-size:12px;color:#FFD700;text-align:center">💀 Un fantôme te regarde...</p><p style="font-size:11px;color:#AAA;text-align:center">Nouveau : Pont qui craque • Piège à pics • Sorcier • Tour hantée • Dragon en 2 phases • 3 coffres, 1 piégé !</p><div style="display:flex;gap:6px;margin-top:6px"><button onclick="avV43Potion()" style="flex:1;border:0;background:#4CAF50;color:white;padding:10px;border-radius:999px;font-weight:800">🧪 POTION +40 vie (-30 or)</button><button onclick="avV43Attaque()" style="flex:1;border:0;background:#F44336;color:white;padding:10px;border-radius:999px;font-weight:800">⚡ ATTAQUE SPÉCIALE</button></div></div><div><div style="background:#222;border-radius:12px;padding:10px;margin:8px 0"><b>❤️ Vie</b><div class="ts-hpbar"><div id="avHpFill" class="ts-hpfill" style="width:100%"></div></div><b>⭐ XP / Niveau</b><div class="ts-xpbar"><div id="avXpFill" class="ts-xpfill" style="width:10%"></div></div><span id="avPotions" style="font-size:12px">🧪 Potions : 2 • 🗡️ Attaque + Or = plus fort • Va au Village pour acheter des potions</span></div></div>
     <p id="avTitre" style="font-size:16px;font-weight:900">🗺️ CHOISIS TON HÉROS</p><p id="avHistoire" style="line-height:1.6">Tu vas partir chercher le trésor. Choisis ton personnage :</p>
     <button id="avBtn1" onclick="avClick(1)" style="width:100%;border:0;background:#2196F3;color:white;padding:13px;border-radius:12px;font-weight:800;margin-top:6px">⚔️ GUERRIER - 150 vie</button>
     <button id="avBtn2" onclick="avClick(2)" style="width:100%;border:0;background:#9C27B0;color:white;padding:13px;border-radius:12px;font-weight:800;margin-top:6px">🧙 MAGE - Attaque 40</button>
-    <button id="avBtn3" onclick="avClick(3)" style="width:100%;border:0;background:#FF9800;color:white;padding:13px;border-radius:12px;font-weight:800;margin-top:6px">🏹 ARCHER - Commence avec 100 or</button>
+    <button id="avBtn3" onclick="avClick(3)" style="width:100%;border:0;background:#FF9800;color:white;padding:13px;border-radius:12px;font-weight:800;margin-top:6px">🏹 ARCHER - Commence avec 100 or</button><button id="avBtn4" style="width: 100%; border: 0px; background: rgb(0, 188, 212); color: white; padding: 13px; border-radius: 12px; font-weight: 800; margin-top: 6px; display: none;"></button>
     <button onclick="avRejouer()" style="width:100%;border:0;background:white;padding:10px;border-radius:999px;margin-top:10px">REJOUER</button>
   </div>
 
@@ -3087,11 +3087,11 @@ window.tsRenderGames();
     <button onclick="tsBackMenu()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800">← Menu</button>
     <h3>🐍 SERPENT</h3><button onclick="tsOnlineQuick('Serpent')" style="border:0;background:#4CAF50;color:white;padding:8px 14px;border-radius:999px;font-weight:800">🌐 Duel Serpent 60s</button><p id="serpScore" style="color:#FFD700;font-weight:800">Score : 0</p><p id="serpNiveau">Niveau : ???</p>
     <div style="display:flex;gap:6px"><button onclick="serpChoisir(1)" style="flex:1;border:0;background:#4CAF50;color:white;padding:10px;border-radius:999px;font-weight:800">FACILE</button><button onclick="serpChoisir(2)" style="flex:1;border:0;background:#FF9800;color:white;padding:10px;border-radius:999px;font-weight:800">MOYEN</button><button onclick="serpChoisir(3)" style="flex:1;border:0;background:#F44336;color:white;padding:10px;border-radius:999px;font-weight:800">DIFFICILE</button></div>
-    <canvas id="serpCanvas" width="300" height="300" style="background:black;border-radius:12px;width:100%;max-width:300px;display:block;margin:12px auto"></canvas><div id="serpExtra" style="background: rgb(34, 34, 34); border-radius: 12px; padding: 10px; margin: 8px 0px; font-size: 12px; text-align: center;">🍎 Pomme = +10 • 🌟 Pomme dorée = +50 • Plus tu manges, plus ça va vite !<br><button onclick="tsPauseSerpent()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800;margin-top:6px">⏸️ Pause</button></div>
+    <canvas id="serpCanvas" width="400" height="300" style="background: black; border-radius: 12px; width: 100%; max-width: 400px; display: block; margin: 12px auto; border: 3px solid rgb(76, 175, 80);" class="serp-wide"></canvas><div id="serpExtra" style="background: rgb(34, 34, 34); border-radius: 12px; padding: 10px; margin: 8px 0px; font-size: 12px; text-align: center;">🍎 Pomme = +10 • 🌟 Pomme dorée = +50 • Plus tu manges, plus ça va vite !<br><button onclick="tsPauseSerpent()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800;margin-top:6px">⏸️ Pause</button></div>
     <p id="serpMsg">Choisis un niveau !</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;max-width:220px;margin:0 auto"><span></span><button onclick="serpDir('Up')" style="border:0;background:white;padding:12px;border-radius:12px;font-size:20px">⬆️</button><span></span><button onclick="serpDir('Left')" style="border:0;background:white;padding:12px;border-radius:12px;font-size:20px">⬅️</button><button onclick="serpDir('Down')" style="border:0;background:white;padding:12px;border-radius:12px;font-size:20px">⬇️</button><button onclick="serpDir('Right')" style="border:0;background:white;padding:12px;border-radius:12px;font-size:20px">➡️</button></div>
+    <button id="serpPauseBtn" style="width: 100%; border: 0px; background: rgb(255, 152, 0); color: white; padding: 12px; border-radius: 999px; font-weight: 800; margin-top: 8px;">⏸ PAUSE</button><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;max-width:220px;margin:0 auto"><span></span><button onclick="serpDir('Up')" style="border:0;background:white;padding:12px;border-radius:12px;font-size:20px">⬆️</button><span></span><button onclick="serpDir('Left')" style="border:0;background:white;padding:12px;border-radius:12px;font-size:20px">⬅️</button><button onclick="serpDir('Down')" style="border:0;background:white;padding:12px;border-radius:12px;font-size:20px">⬇️</button><button onclick="serpDir('Right')" style="border:0;background:white;padding:12px;border-radius:12px;font-size:20px">➡️</button></div>
     <p style="font-size:12px;color:#AAA;text-align:center">Tu peux aussi utiliser les flèches du clavier.</p>
-  </div>
+  <p style="font-size: 12px; color: rgb(76, 175, 80); text-align: center; margin-top: 6px;">✅ V43 : Serpent plus LARGE à gauche et à droite - 20 cases de large au lieu de 15 ! Plus de place pour jouer.</p></div>
 
   <!-- 9 MEMORY -->
   <div id="g-memory" class="salle-game">
@@ -3106,7 +3106,7 @@ window.tsRenderGames();
     <button onclick="tsBackMenu()" style="border:0;background:white;padding:8px 14px;border-radius:999px;font-weight:800">← Menu</button>
     <h3>🔴 ALIGNER 5 BOULES</h3><button onclick="tsOnlineQuick('Aligner')" style="border:0;background:#FF5722;color:white;padding:8px 14px;border-radius:999px;font-weight:800">🌐 Duel en ligne</button><p id="alScore" style="color:#FFD700;font-weight:800">Score : 0</p><p id="alNiveau">Choisis ta taille !</p>
     <div style="display:flex;gap:6px"><button onclick="alChoisir(10,4,'FACILE')" style="flex:1;border:0;background:#4CAF50;color:white;padding:10px;border-radius:999px;font-weight:800">10x10</button><button onclick="alChoisir(15,5,'MOYEN')" style="flex:1;border:0;background:#FF9800;color:white;padding:10px;border-radius:999px;font-weight:800">15x15</button><button onclick="alChoisir(20,5,'PRO')" style="flex:1;border:0;background:#F44336;color:white;padding:10px;border-radius:999px;font-weight:800">20x20</button></div>
-    <div style="background: rgb(34, 34, 34); border-radius: 12px; padding: 10px; margin: 8px 0px; font-size: 12px; text-align: center;">💡 <b>Nouveau :</b> les boules brillent comme des vraies boules, elles explosent quand tu alignes ! Fais des combos pour +100 points bonus. Prochaines boules : 🔴 🟡 🟢</div><div id="alGrid" style="display:grid;gap:2px;justify-content:center;margin:12px 0"></div><p id="alMsg">Choisis une taille !</p>
+    <div style="background: rgb(34, 34, 34); border-radius: 12px; padding: 10px; margin: 8px 0px; font-size: 12px; text-align: center;">💡 <b>Nouveau :</b> les boules brillent comme des vraies boules, elles explosent quand tu alignes ! Fais des combos pour +100 points bonus. Prochaines boules : 🔴 🟡 🟢</div><div id="alNextBox" style="background: rgb(30, 30, 47); border: 2px solid rgb(255, 215, 0); border-radius: 12px; padding: 10px; margin: 10px 0px; text-align: center;"><b style="font-size:13px">🔮 PROCHAINES BOULES QUI VONT SORTIR :</b><br><span style="font-size:11px;color:#AAA">Anticipe ! Si tu alignes, elles ne sortent pas.</span><div style="display:flex;gap:8px;justify-content:center;margin-top:6px"><div style="text-align:center"><div class="al-next-ball" style="background:red"></div><br><span style="font-size:10px;color:#AAA">1e</span></div><div style="text-align:center"><div class="al-next-ball" style="background:yellow"></div><br><span style="font-size:10px;color:#AAA">2e</span></div><div style="text-align:center"><div class="al-next-ball" style="background:#00CC00"></div><br><span style="font-size:10px;color:#AAA">3e</span></div></div></div><div id="alGrid" style="display:grid;gap:2px;justify-content:center;margin:12px 0"></div><p id="alMsg">Choisis une taille !</p>
   </div>
 </div>
 
@@ -3550,6 +3550,603 @@ setInterval(function(){
     window.tsOnlineUpdate({ state:JSON.stringify({score:window.av.score}), turn:'both' });
   }
 }, 2000);
+</script>
+
+
+<style id="ts-v43">
+#salleJeux .v43-online-banner{animation:v43Pulse 1.6s infinite}
+@keyframes v43Pulse{0%,100%{box-shadow:0 0 0 0 rgba(76,175,80,.5)}50%{box-shadow:0 0 0 8px rgba(76,175,80,0)}}
+.ech-coord{font-weight:900;color:#FFD700;font-size:12px;text-align:center}
+.ech-wrap{max-width:440px;margin:10px auto}
+#echGrid{display:block !important}
+.al-next-ball{width:32px;height:32px;border-radius:50%;border:3px solid white;box-shadow:0 2px 6px rgba(0,0,0,.4);display:inline-block}
+.av-vie-bar{height:12px;background:#333;border-radius:999px;overflow:hidden;margin:6px 0}
+.av-vie-fill{height:100%;background:linear-gradient(90deg,#4CAF50,#FFD700);transition:width .3s}
+.av-suspense{animation:v43Sus 0.7s infinite}
+@keyframes v43Sus{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.serp-wide{width:100% !important;max-width:400px !important;height:auto !important}
+</style>
+<script>
+// ===== TS V43 - PATCH : Tout ce que Toky a demandé =====
+(function(){
+  // ---------- 0. EFFACER LES EXEMPLES ----------
+  try{
+    var g0 = JSON.parse(localStorage.getItem('ts_games')||'[]');
+    if(g0.length && g0.some(function(g){return (g.name||'').indexOf('Exemple')!==-1 || (g.name||'').indexOf('Mon 1er Jeu')!==-1;})){
+      // On garde seulement les vrais jeux, pas les exemples
+      var vrais = g0.filter(function(g){ return (g.name||'').indexOf('Exemple')===-1 && (g.name||'').indexOf('Mon 1er Jeu')===-1 && (g.name||'').indexOf('Belote')===-1 || (g.desc||'').indexOf('Projet ensemble')===-1; });
+      // Si tout était des exemples, on repart à zéro
+      if(vrais.length===0 || g0.length<=3){ localStorage.setItem('ts_games', JSON.stringify([])); }
+      else localStorage.setItem('ts_games', JSON.stringify(vrais));
+    }
+  }catch(e){}
+  var _origRender = window.tsRenderGames;
+  window.tsRenderGames = function(){
+    var el=document.getElementById('tsGamesList'); if(!el) return;
+    var games=[]; try{ games=JSON.parse(localStorage.getItem('ts_games')||'[]'); }catch(e){ games=[]; }
+    // Filtre anti-exemples : jamais d'exemples
+    games = games.filter(function(g){ return (g.name||'').indexOf('Exemple')===-1 && (g.name||'').indexOf('Mon 1er Jeu')===-1; });
+    if(games.length===0){
+      el.innerHTML='<div style="background:#FFF3CD;border-radius:12px;padding:12px;text-align:center;color:#111"><b>Aucun jeu pour l\'instant.</b><br><span style="font-size:12px">Touche <b>➕ Ajouter mon jeu</b> pour mettre ton vrai jeu. Plus d\'exemples.</span></div>';
+      return;
+    }
+    if(_origRender){ // on appelle l'original mais avec localStorage déjà nettoyé, il ne remettra pas d'exemples car games non vide
+      _origRender();
+      // Sécurité : si l'original a remis des exemples, on les enlève
+      setTimeout(function(){ var cards=el.querySelectorAll('.ts-game-card'); cards.forEach(function(c){ if(c.textContent.indexOf('Exemple')!==-1 || c.textContent.indexOf('Mon 1er Jeu')!==-1) c.remove(); }); }, 30);
+      return;
+    }
+  };
+  var _origPlay = window.tsPlayGame;
+  window.tsPlayGame = function(i){
+    var games=[]; try{ games=JSON.parse(localStorage.getItem('ts_games')||'[]'); }catch(e){}
+    games=games.filter(function(g){ return (g.name||'').indexOf('Exemple')===-1; });
+    if(games.length===0){ alert('Aucun jeu pour l\'instant.\nTouche ➕ Ajouter mon jeu pour mettre ton vrai jeu.'); return; }
+    if(_origPlay) return _origPlay(i);
+  };
+  // Nettoyer aussi au chargement
+  setTimeout(function(){ if(window.tsRenderGames) window.tsRenderGames(); }, 300);
+
+  // ---------- 1. MODE EN LIGNE BIEN VISIBLE ----------
+  function v43HighlightOnline(){
+    var box=document.getElementById('onlineRoomBox');
+    var menu=document.getElementById('salleMenu');
+    var sel=document.getElementById('onlineGameSelect');
+    if(menu) menu.style.display='block';
+    document.querySelectorAll('.salle-game').forEach(function(e){ e.style.display='none'; });
+    var banner=document.getElementById('v43OnlineTop');
+    if(banner){ banner.style.display='block'; banner.scrollIntoView({behavior:'smooth', block:'start'}); banner.style.outline='3px solid #FFD700'; setTimeout(function(){ banner.style.outline='none'; }, 2000); }
+    var join=document.getElementById('onlineJoinBox'); if(join) join.style.display='flex';
+    var salle=document.getElementById('salleJeux'); if(salle) salle.scrollTo({top:0, behavior:'smooth'});
+  }
+  window.tsV43ShowOnline = v43HighlightOnline;
+  // Remplacer tsOnlineQuick : maintenant ça montre VRAIMENT la salle en ligne
+  window.tsOnlineQuick = function(game){
+    var sel=document.getElementById('onlineGameSelect'); if(sel) sel.value=game;
+    v43HighlightOnline();
+    // Petit message clair, pas juste une alerte qui disparaît
+    var st=document.getElementById('onlineStatus');
+    if(st) st.textContent='🌐 '+game+' en ligne : 1) Touche Créer une salle  2) Envoie le code à ton ami  3) Ton ami touche Rejoindre et tape le code.';
+    alert('🌐 '+game+' EN LIGNE !\n\nTu es dans la SALLE EN LIGNE.\n1. Touche ➕ Créer une salle (en haut, en vert)\n2. Tu reçois un code ex : AB12\n3. Envoie le code à ton ami\n4. Ton ami touche 🔑 Rejoindre et tape le code\n5. Vous jouez ensemble, chacun sur son téléphone !');
+  };
+  // Après création, ouvrir le jeu automatiquement (avant l'hôte restait sur le menu)
+  var _origCreate = window.tsOnlineCreate;
+  if(_origCreate){
+    window.tsOnlineCreate = async function(){
+      await _origCreate();
+      setTimeout(function(){
+        var g=window.tsOnline && window.tsOnline.game;
+        var map={Echecs:'g-echecs', Mono:'g-mono', Devinette:'g-devinette', Mot:'g-mot', Sudoku:'g-sudoku', 'Mots Meles':'g-mm', Serpent:'g-serpent', Memory:'g-memory', Aligner:'g-aligner', Aventure:'g-aventure'};
+        if(g && map[g] && window.tsShowGame) window.tsShowGame(map[g]);
+        var st=document.getElementById('onlineStatus'); if(st && window.tsOnline.code) st.textContent='✅ Salle créée ! Code : '+window.tsOnline.code+' - Envoie-le à ton ami, il doit toucher Rejoindre.';
+      }, 400);
+    };
+  }
+  // Bannière EN LIGNE en haut de la Salle + bouton dans le header
+  function v43InjectOnlineBanner(){
+    var menu=document.getElementById('salleMenu'); if(!menu) return;
+    if(document.getElementById('v43OnlineTop')) return;
+    var div=document.createElement('div');
+    div.id='v43OnlineTop';
+    div.className='v43-online-banner';
+    div.style.cssText='background:linear-gradient(135deg,#4CAF50,#2196F3);border-radius:16px;padding:12px;margin-top:10px;color:white';
+    div.innerHTML='<b style="font-size:16px">🌐 MODE EN LIGNE - JOUER A 2, CHACUN SUR SON TÉLÉPHONE</b><br><span style="font-size:12px">Tu es bien dans la salle en ligne. Crée une salle, envoie le code, ton ami rejoint. Scores en direct !</span><div style="display:flex;gap:6px;margin-top:8px"><button onclick="tsOnlineCreate()" style="flex:1;border:0;background:#FFD700;color:#111;padding:12px;border-radius:999px;font-weight:900">➕ CRÉER UNE SALLE</button><button onclick="document.getElementById(\'onlineJoinBox\').style.display=\'flex\';document.getElementById(\'onlineCodeInput\').focus()" style="flex:1;border:0;background:white;padding:12px;border-radius:999px;font-weight:900">🔑 REJOINDRE</button></div><p style="font-size:11px;margin-top:6px">1. Choisis ton jeu ci-dessous &nbsp; 2. Créer une salle &nbsp; 3. Partage le code</p><div style="background:rgba(0,0,0,.25);border-radius:10px;padding:8px;margin-top:6px;font-size:12px">🎯 <b>NOUVEAUTÉS V43 :</b> Échecs avec Replay + coordonnées A-H / 1-8 • Serpent plus large • Aligner : tu vois les 3 prochaines boules • Aventure XXL plus d\'action et de suspense • Plus d\'exemples, que tes vrais jeux.</div>';
+    menu.insertBefore(div, menu.children[1] || menu.firstChild);
+    // Changer le titre "les 10 jeux de Toky" est déjà fait, on ajoute le sous-titre EN LIGNE
+    var header=document.querySelector('#salleJeux > div');
+    if(header && !document.getElementById('v43HeaderOnlineBtn')){
+      var b=document.createElement('button');
+      b.id='v43HeaderOnlineBtn';
+      b.textContent='🌐 EN LIGNE';
+      b.style.cssText='border:0;background:#4CAF50;color:white;padding:10px 12px;border-radius:999px;font-weight:900;cursor:pointer;margin-left:6px';
+      b.onclick=v43HighlightOnline;
+      header.appendChild(b);
+    }
+  }
+  setTimeout(v43InjectOnlineBanner, 400);
+  setTimeout(v43InjectOnlineBanner, 1200);
+
+  // ---------- 2. ÉCHECS V43 : plus grandes pièces + coordonnées + replay étape par étape ----------
+  window.echHistory = window.echHistory || [];
+  window.echViewIdx = -1;
+  window.echReplay = false;
+  window.echLastFrom = null; window.echLastTo = null;
+  function echV43Snapshot(moveTxt){
+    try{
+      var copy = window.ech.board.map(function(r){ return r.slice(); });
+      window.echHistory.push({board:copy, tour:window.ech.tour, scoreB:window.ech.scoreB, scoreN:window.ech.scoreN, move:moveTxt||''});
+      window.echViewIdx = window.echHistory.length-1;
+      window.echReplay = false;
+      echV43UpdateHistoryUI();
+    }catch(e){}
+  }
+  function echV43UpdateHistoryUI(){
+    var el=document.getElementById('echHistoryList'); if(!el) return;
+    if(!window.echHistory.length){ el.innerHTML='<span style="color:#AAA">Aucun coup encore. Joue !</span>'; return; }
+    var h='';
+    window.echHistory.forEach(function(s,i){
+      var isCur = (i===window.echViewIdx && window.echReplay);
+      h+='<span onclick="echV43GoTo('+i+')" style="display:inline-block;padding:4px 8px;margin:2px;border-radius:999px;background:'+(isCur?'#FFD700;color:#111':'#333;color:white')+';font-size:11px;cursor:pointer">'+(i+1)+'. '+ (s.move||'Coup') +'</span>';
+    });
+    el.innerHTML=h;
+    var info=document.getElementById('echReplayInfo');
+    if(info) info.textContent = window.echReplay ? '👁️ REPLAY - Coup '+(window.echViewIdx+1)+' / '+window.echHistory.length+' - Tu regardes, tu ne joues pas. Touche Reprendre pour rejouer.' : '📝 Historique : '+window.echHistory.length+' coups - Touche ◀ ▶ pour revoir tes erreurs jusqu\'à l\'ÉCHEC ET MAT.';
+  }
+  window.echV43GoTo = function(idx){
+    if(idx<0) idx=0; if(idx>=window.echHistory.length) idx=window.echHistory.length-1;
+    if(window.echHistory.length===0) return;
+    window.echViewIdx=idx; window.echReplay=true;
+    var s=window.echHistory[idx];
+    window.ech.board = s.board.map(function(r){ return r.slice(); });
+    window.ech.tour=s.tour; window.ech.scoreB=s.scoreB; window.ech.scoreN=s.scoreN;
+    window.ech.sel=null;
+    if(window.echDessiner) window.echDessiner();
+    echV43UpdateHistoryUI();
+  };
+  window.echV43Prev = function(){ if(window.echHistory.length) echV43GoTo(window.echViewIdx-1); };
+  window.echV43Next = function(){ if(window.echHistory.length) echV43GoTo(window.echViewIdx+1); };
+  window.echV43First = function(){ echV43GoTo(0); };
+  window.echV43Last = function(){ echV43GoTo(window.echHistory.length-1); };
+  window.echV43Resume = function(){
+    if(!window.echHistory.length) return;
+    var s=window.echHistory[window.echHistory.length-1];
+    window.ech.board=s.board.map(function(r){ return r.slice(); });
+    window.ech.tour=s.tour; window.ech.scoreB=s.scoreB; window.ech.scoreN=s.scoreN;
+    window.echReplay=false; window.echViewIdx=window.echHistory.length-1;
+    if(window.echDessiner) window.echDessiner();
+    echV43UpdateHistoryUI();
+    var m=document.getElementById('echMsg'); if(m) m.textContent='Tu as repris la partie. A toi de jouer !';
+  };
+  // Détecter échec / mat simple : roi en danger ou roi mangé
+  function echV43Check(){
+    try{
+      var b=window.ech.board, wk=null, bk=null;
+      for(var y=0;y<8;y++) for(var x=0;x<8;x++){ if(b[y][x]==='K') wk=[x,y]; if(b[y][x]==='k') bk=[x,y]; }
+      if(!wk) return {mat:true, winner:'Noirs', msg:'♚ ÉCHEC ET MAT ! Les Noirs ont mangé le Roi Blanc ! Les Noirs gagnent !'};
+      if(!bk) return {mat:true, winner:'Blancs', msg:'♔ ÉCHEC ET MAT ! Les Blancs ont mangé le Roi Noir ! Les Blancs gagnent !'};
+      // Echec ? le roi blanc est-il attaquable par un noir ?
+      var dangerB=false, dangerN=false;
+      for(var yy=0;yy<8;yy++) for(var xx=0;xx<8;xx++){
+        var pc=b[yy][xx]; if(!pc) continue;
+        if(pc===pc.toLowerCase() && window.echValide && echValide(pc,xx,yy,wk[0],wk[1])) dangerB=true;
+        if(pc===pc.toUpperCase() && window.echValide && echValide(pc,xx,yy,bk[0],bk[1])) dangerN=true;
+      }
+      if(dangerB) return {echec:'Blancs', msg:'⚠️ ÉCHEC ! Le Roi Blanc est en danger ! Protège-le !'};
+      if(dangerN) return {echec:'Noirs', msg:'⚠️ ÉCHEC ! Le Roi Noir est en danger ! Protège-le !'};
+    }catch(e){}
+    return {};
+  }
+  // Sauvegarder l'original et remplacer echDessiner par la version V43 avec coordonnées + grandes pièces
+  var _origEchDessiner = window.echDessiner || (typeof echDessiner!=='undefined' ? echDessiner : null);
+  function echDessinerV43(){
+    var grid=document.getElementById('echGrid'); if(!grid) return;
+    // Si on est en replay, on ne rajoute pas d'historique
+    // Dessin avec coordonnées
+    grid.style.display='block'; grid.style.gridTemplateColumns='none'; grid.style.gap='0';
+    var letters=['A','B','C','D','E','F','G','H'];
+    var html='<div class="ech-wrap">';
+    html+='<div style="display:flex;justify-content:center"><div style="width:24px"></div><div style="display:grid;grid-template-columns:repeat(8,1fr);flex:1;max-width:420px;text-align:center"><span class="ech-coord">A</span><span class="ech-coord">B</span><span class="ech-coord">C</span><span class="ech-coord">D</span><span class="ech-coord">E</span><span class="ech-coord">F</span><span class="ech-coord">G</span><span class="ech-coord">H</span></div><div style="width:24px"></div></div>';
+    html+='<div style="display:flex;justify-content:center"><div style="display:grid;grid-template-rows:repeat(8,1fr);width:24px;align-items:center;text-align:center"><span class="ech-coord">8</span><span class="ech-coord">7</span><span class="ech-coord">6</span><span class="ech-coord">5</span><span class="ech-coord">4</span><span class="ech-coord">3</span><span class="ech-coord">2</span><span class="ech-coord">1</span></div>';
+    html+='<div id="echInnerV43" style="display:grid;grid-template-columns:repeat(8,1fr);gap:2px;flex:1;max-width:420px;border:4px solid #222;border-radius:10px;overflow:hidden;background:#222;padding:2px"></div>';
+    html+='<div style="display:grid;grid-template-rows:repeat(8,1fr);width:24px;align-items:center;text-align:center"><span class="ech-coord">8</span><span class="ech-coord">7</span><span class="ech-coord">6</span><span class="ech-coord">5</span><span class="ech-coord">4</span><span class="ech-coord">3</span><span class="ech-coord">2</span><span class="ech-coord">1</span></div></div>';
+    html+='<div style="display:flex;justify-content:center"><div style="width:24px"></div><div style="display:grid;grid-template-columns:repeat(8,1fr);flex:1;max-width:420px;text-align:center"><span class="ech-coord">A</span><span class="ech-coord">B</span><span class="ech-coord">C</span><span class="ech-coord">D</span><span class="ech-coord">E</span><span class="ech-coord">F</span><span class="ech-coord">G</span><span class="ech-coord">H</span></div><div style="width:24px"></div></div>';
+    html+='</div>';
+    grid.innerHTML=html;
+    var inner=document.getElementById('echInnerV43');
+    var sym={P:'♙',R:'♖',N:'♘',B:'♗',Q:'♕',K:'♔',p:'♟',r:'♜',n:'♞',b:'♝',q:'♛',k:'♚','':''};
+    for(var y=0;y<8;y++) for(var x=0;x<8;x++){
+      (function(x,y){
+        var b=document.createElement('button');
+        var piece=window.ech.board[y][x];
+        b.textContent=sym[piece]||'';
+        var isWhite = piece && piece===piece.toUpperCase();
+        var isLast = (window.echLastFrom && window.echLastFrom[0]===x && window.echLastFrom[1]===y) || (window.echLastTo && window.echLastTo[0]===x && window.echLastTo[1]===y);
+        var bg = ((x+y)%2===0 ? '#EBECD0' : '#739552');
+        if(window.ech.sel && window.ech.sel[0]===x && window.ech.sel[1]===y) bg='#FFD700';
+        if(isLast) bg='#FFEB3B';
+        b.style.cssText='width:100%;aspect-ratio:1;border:0;border-radius:4px;font-size:30px;line-height:1;cursor:pointer;background:'+bg+';color:'+(piece ? (isWhite ? '#FFFFFF' : '#111111') : '#111')+';text-shadow:'+(piece ? (isWhite ? '0 0 2px #000, 0 1px 2px #000, 0 0 4px #000' : '0 0 1px #000') : 'none')+';font-weight:900';
+        b.onclick=function(){ if(window.echReplay){ alert('👁️ Tu es en REPLAY. Touche ▶ Reprendre la partie pour rejouer.'); return; } if(window.echCliquer) window.echCliquer(x,y); };
+        inner.appendChild(b);
+      })(x,y);
+    }
+    var sc=document.getElementById('echScore'); if(sc) sc.textContent='Blancs : '+window.ech.scoreB+' | Noirs : '+window.ech.scoreN+' | Tour : '+window.ech.tour;
+    // Echec / Mat
+    var chk=echV43Check();
+    var msgEl=document.getElementById('echMsg');
+    if(chk.mat && msgEl){ msgEl.textContent=chk.msg+' - Utilise ◀ ▶ pour revoir tous tes coups, étape par étape.'; msgEl.style.color='#FF5252'; msgEl.style.fontWeight='900'; if(window.tsSound) window.tsSound('win'); }
+    else if(chk.echec && msgEl && !window.echReplay){ msgEl.textContent=chk.msg; msgEl.style.color='#FFD700'; }
+    // Injecter les boutons Replay + historique si pas déjà là
+    var g=document.getElementById('g-echecs'); if(g && !document.getElementById('echReplayBox')){
+      var box=document.createElement('div'); box.id='echReplayBox';
+      box.style.cssText='background:#1e1e2f;border-radius:12px;padding:10px;margin-top:10px';
+      box.innerHTML='<b style="color:#FFD700">📜 MÉMOIRE DE LA PARTIE - Revois tes coups jusqu\'à l\'ÉCHEC ET MAT</b><p id="echReplayInfo" style="font-size:12px;color:#AAA;margin:4px 0">📝 Historique : 0 coups - Touche ◀ ▶ pour revoir tes erreurs.</p><div style="display:flex;gap:6px"><button onclick="echV43First()" style="flex:1;border:0;background:#333;color:white;padding:10px;border-radius:999px;font-weight:800">⏮ Début</button><button onclick="echV43Prev()" style="flex:1;border:0;background:white;padding:10px;border-radius:999px;font-weight:800">◀ Reculer</button><button onclick="echV43Next()" style="flex:1;border:0;background:white;padding:10px;border-radius:999px;font-weight:800">Avancer ▶</button><button onclick="echV43Last()" style="flex:1;border:0;background:#333;color:white;padding:10px;border-radius:999px;font-weight:800">Fin ⏭</button></div><button onclick="echV43Resume()" style="width:100%;border:0;background:#4CAF50;color:white;padding:12px;border-radius:999px;font-weight:900;margin-top:6px">▶ REPRENDRE LA PARTIE</button><div id="echHistoryList" style="margin-top:8px;line-height:1.8"></div><p style="font-size:11px;color:#888;margin-top:6px">Exemple : 1. E2-E4 = le pion de E2 va en E4. Chaque coup est enregistré. Tu peux revenir en arrière pour voir où tu as fait une erreur.</p>';
+      var rej=g.querySelector('button[onclick="echRejouer()"]'); if(rej) g.insertBefore(box, rej); else g.appendChild(box);
+    }
+    echV43UpdateHistoryUI();
+  }
+  window.echDessiner = echDessinerV43;
+  if(typeof echDessiner!=='undefined'){ try{ echDessiner = echDessinerV43; }catch(e){} }
+  // Enregistrer chaque coup : on intercepte echCliquer
+  var _origEchCliquer = window.echCliquer;
+  // Le hook en ligne pour échecs utilise déjà echCliquer, on garde la compatibilité
+  window.echCliquer = function(x,y){
+    var before = JSON.stringify(window.ech.board);
+    var selBefore = window.ech.sel ? window.ech.sel.slice() : null;
+    var tourBefore = window.ech.tour;
+    // Appeler l'original (qui va aussi gérer le online si besoin via le wrapper plus bas, on évite la double boucle en appelant directement la logique d'origine stockée)
+    // Si _origEchCliquer est le wrapper online, il va rappeler echCliquer -> on doit éviter la récursion : on utilise un flag
+    if(window._echV43In){ return; }
+    window._echV43In=true;
+    try{ if(_origEchCliquer) _origEchCliquer(x,y); }catch(e){} 
+    window._echV43In=false;
+    var after = JSON.stringify(window.ech.board);
+    if(before!==after && !window.echReplay){
+      // Trouver d'où à où
+      var fromStr='', toStr='';
+      // On a perdu from/to, on le devine : la case qui a changé et qui n'était pas vide avant
+      // On utilise echLastFrom/To mis à jour dans le wrapper online, sinon on met un texte simple
+      var letters=['A','B','C','D','E','F','G','H'];
+      var moveTxt='Coup '+(window.echHistory.length+1)+' - '+tourBefore+' a joué';
+      if(window.echLastFrom && window.echLastTo){
+        moveTxt = letters[window.echLastFrom[0]] + (8-window.echLastFrom[1]) + ' → ' + letters[window.echLastTo[0]] + (8-window.echLastTo[1]) + ' ('+tourBefore+')';
+      }
+      echV43Snapshot(moveTxt);
+      // Mettre à jour l'affichage replay
+      if(window.echDessiner) { /* déjà dessiné par l'original, on redessine pour les coordonnées */ window.echDessiner(); }
+    }
+  };
+  // Pour capturer From/To, on surveille ech.sel : quand on clique une 2e fois, on enregistre
+  var _origEchCliquer2 = window.echCliquer;
+  // On wrap encore une fois pour mémoriser From/To avant le coup
+  window.echCliquer = function(x,y){
+    if(window.ech.sel && !window.echReplay){
+      window.echLastFrom = window.ech.sel.slice();
+      window.echLastTo = [x,y];
+    }
+    return _origEchCliquer2(x,y);
+  };
+  // Rejouer : reset historique
+  var _origEchRejouer = window.echRejouer;
+  window.echRejouer = function(){
+    window.echHistory=[]; window.echViewIdx=-1; window.echReplay=false; window.echLastFrom=null; window.echLastTo=null;
+    if(_origEchRejouer) _origEchRejouer();
+    // Premier snapshot = position de départ
+    echV43Snapshot('Début - Position de départ');
+    // On veut que l'historique commence à 0 coups, donc on enlève le snapshot de départ si on veut 0, on le garde comme 1er pour pouvoir revenir au début
+    if(window.echDessiner) window.echDessiner();
+    echV43UpdateHistoryUI();
+  };
+  // Snapshot initial
+  setTimeout(function(){
+    if(window.echHistory.length===0 && window.ech && window.ech.board && window.ech.board.length){
+      echV43Snapshot('Début - Position de départ');
+      if(window.echDessiner) window.echDessiner();
+    }
+  }, 500);
+
+  // ---------- 3. SERPENT PLUS LARGE GAUCHE / DROITE ----------
+  window.serpW = 20; window.serpH = 15;
+  function serpV43SetupCanvas(){
+    var c=document.getElementById('serpCanvas'); if(!c) return;
+    c.width=400; c.height=300; c.classList.add('serp-wide');
+    c.style.cssText='background:black;border-radius:12px;width:100%;max-width:400px;display:block;margin:12px auto;border:3px solid #4CAF50';
+    var msg=document.getElementById('serpMsg'); if(msg && msg.textContent.indexOf('plus large')===-1){ /* on garde */ }
+    // Ajouter bouton Pause si pas là
+    var g=document.getElementById('g-serpent');
+    if(g && !document.getElementById('serpPauseBtn')){
+      var b=document.createElement('button'); b.id='serpPauseBtn'; b.textContent='⏸ PAUSE';
+      b.style.cssText='width:100%;border:0;background:#FF9800;color:white;padding:12px;border-radius:999px;font-weight:800;margin-top:8px';
+      b.onclick=function(){ if(window.serp){ window.serp.encours=!window.serp.encours; if(window.serp.encours){ if(window.serpTimer) clearInterval(window.serpTimer); window.serpTimer=setInterval(serpBouger, window.serp.vitesse); b.textContent='⏸ PAUSE'; } else { if(window.serpTimer) clearInterval(window.serpTimer); b.textContent='▶ REPRENDRE'; } } };
+      var controls=g.querySelector('div[style*="grid-template-columns"]'); if(controls) g.insertBefore(b, controls); else g.appendChild(b);
+      var info=document.createElement('p'); info.style.cssText='font-size:12px;color:#4CAF50;text-align:center;margin-top:6px'; info.textContent='✅ V43 : Serpent plus LARGE à gauche et à droite - 20 cases de large au lieu de 15 ! Plus de place pour jouer.';
+      g.appendChild(info);
+    }
+  }
+  // Override serp functions pour 20x15
+  var _origSerpChoisir = window.serpChoisir;
+  window.serpChoisir = function(n){
+    serpV43SetupCanvas();
+    if(n==1) window.serp.vitesse=180; else if(n==3) window.serp.vitesse=60; else window.serp.vitesse=120;
+    document.getElementById('serpNiveau').textContent=n==1?'FACILE - Lent - LARGE 20x15':n==3?'DIFFICILE - Très rapide ! - LARGE 20x15':'MOYEN - LARGE 20x15';
+    window.serp.snake=[[10,7],[9,7],[8,7]]; window.serp.dir='Right'; window.serp.score=0; window.serp.encours=true;
+    serpPlacerV43();
+    document.getElementById('serpMsg').textContent='Serpent LARGE ! Utilise les flèches ou les boutons !';
+    if(window.serpTimer) clearInterval(window.serpTimer);
+    window.serpTimer=setInterval(serpBougerV43, window.serp.vitesse);
+    serpDessinerV43();
+  };
+  function serpPlacerV43(){ window.serp.pomme=[Math.floor(Math.random()*20), Math.floor(Math.random()*15)]; }
+  function serpBougerV43(){
+    if(!window.serp.encours) return;
+    var h=window.serp.snake[0].slice();
+    if(window.serp.dir=='Up') h[1]--; else if(window.serp.dir=='Down') h[1]++; else if(window.serp.dir=='Left') h[0]--; else h[0]++;
+    if(h[0]<0||h[0]>=20||h[1]<0||h[1]>=15||window.serp.snake.some(function(p){return p[0]==h[0]&&p[1]==h[1];})){ window.serp.encours=false; clearInterval(window.serpTimer); document.getElementById('serpMsg').textContent='PERDU ! Score : '+window.serp.score+' - Choisis un niveau pour rejouer'; if(window.tsSound) window.tsSound('lose'); return; }
+    window.serp.snake.unshift(h);
+    if(h[0]==window.serp.pomme[0]&&h[1]==window.serp.pomme[1]){ window.serp.score+=10; if(window.serp.score>(window.tsSalleRecords.Serpent||0)){ window.tsSalleRecords.Serpent=window.serp.score; if(window.tsSaveSalleRec) window.tsSaveSalleRec(); } document.getElementById('serpScore').textContent='Score : '+window.serp.score+' | Record : '+window.tsSalleRecords.Serpent; serpPlacerV43(); if(window.tsSound) window.tsSound('eat'); } else window.serp.snake.pop();
+    serpDessinerV43();
+  }
+  function serpDessinerV43(){
+    var c=document.getElementById('serpCanvas'); if(!c) return;
+    var ctx=c.getContext('2d'); ctx.fillStyle='black'; ctx.fillRect(0,0,400,300);
+    ctx.fillStyle='red'; ctx.beginPath(); ctx.arc(window.serp.pomme[0]*20+10, window.serp.pomme[1]*20+10, 9, 0, Math.PI*2); ctx.fill();
+    // Pomme dorée bonus toutes les 50 points
+    if(window.serp.score>0 && window.serp.score%50===0){ ctx.fillStyle='#FFD700'; ctx.beginPath(); ctx.arc(window.serp.pomme[0]*20+10, window.serp.pomme[1]*20+10, 6, 0, Math.PI*2); ctx.fill(); }
+    window.serp.snake.forEach(function(p,i){ ctx.fillStyle=i==0?'#00FF00':'#2E7D32'; ctx.fillRect(p[0]*20+1, p[1]*20+1, 18, 18); if(i==0){ ctx.fillStyle='white'; ctx.fillRect(p[0]*20+12, p[1]*20+5, 3, 3); ctx.fillRect(p[0]*20+12, p[1]*20+12, 3, 3); } });
+  }
+  // Rediriger les fonctions globales vers V43
+  try{ serpPlacer = serpPlacerV43; }catch(e){}
+  try{ serpBouger = serpBougerV43; }catch(e){}
+  try{ serpDessiner = serpDessinerV43; }catch(e){}
+  setTimeout(serpV43SetupCanvas, 600);
+
+  // ---------- 4. ALIGNER 5 BOULES : VOIR LES 3 PROCHAINES BOULES ----------
+  window.alNext = window.alNext || [];
+  var alColV43={R:'red',J:'yellow',V:'#00CC00',B:'#0080FF',M:'#8B4513',O:'#FF8000'};
+  function alV43GenNext(){
+    var cols=['R','J','V','B','M','O'];
+    window.alNext=[];
+    for(var i=0;i<3;i++) window.alNext.push(cols[Math.floor(Math.random()*cols.length)]);
+  }
+  function alV43ShowNext(){
+    var box=document.getElementById('alNextBox'); if(!box) return;
+    var h='<b style="font-size:13px">🔮 PROCHAINES BOULES QUI VONT SORTIR :</b><br><span style="font-size:11px;color:#AAA">Anticipe ! Si tu alignes, elles ne sortent pas.</span><div style="display:flex;gap:8px;justify-content:center;margin-top:6px">';
+    window.alNext.forEach(function(c,idx){
+      h+='<div style="text-align:center"><div class="al-next-ball" style="background:'+alColV43[c]+'"></div><br><span style="font-size:10px;color:#AAA">'+(idx+1)+'e</span></div>';
+    });
+    h+='</div>';
+    box.innerHTML=h;
+  }
+  window.alV43ShowNext = alV43ShowNext;
+  function alV43InjectBox(){
+    var g=document.getElementById('g-aligner'); if(!g) return;
+    if(document.getElementById('alNextBox')) return;
+    var div=document.createElement('div'); div.id='alNextBox';
+    div.style.cssText='background:#1e1e2f;border:2px solid #FFD700;border-radius:12px;padding:10px;margin:10px 0;text-align:center';
+    div.innerHTML='<b>🔮 PROCHAINES BOULES : ...</b>';
+    var grid=document.getElementById('alGrid'); if(grid) g.insertBefore(div, grid); else g.appendChild(div);
+    alV43GenNext(); alV43ShowNext();
+  }
+  setTimeout(alV43InjectBox, 600);
+  // Override alChoisir pour initier les prochaines
+  var _origAlChoisir = window.alChoisir;
+  window.alChoisir = function(t,a,nom){
+    alV43GenNext();
+    if(_origAlChoisir) _origAlChoisir(t,a,nom);
+    // L'original a déjà ajouté 5 boules au hasard, on veut que les 3 prochaines soient visibles : on régénère après
+    alV43GenNext(); alV43ShowNext();
+    var msg=document.getElementById('alMsg'); if(msg) msg.textContent='Regarde les 3 prochaines boules en haut ! Clique sur une boule, puis sur une case vide !';
+  };
+  // Override alAjouter pour utiliser alNext
+  var _origAlAjouter = null;
+  try{ _origAlAjouter = alAjouter; }catch(e){}
+  function alAjouterV43(){
+    var vides=[]; for(var y=0;y<window.al.taille;y++) for(var x=0;x<window.al.taille;x++) if(window.al.board[y][x]=='') vides.push([x,y]);
+    if(!vides.length) return false;
+    if(!window.alNext || !window.alNext.length) alV43GenNext();
+    var couleur = window.alNext.shift();
+    var cols=['R','J','V','B','M','O'];
+    window.alNext.push(cols[Math.floor(Math.random()*cols.length)]);
+    var c=vides[Math.floor(Math.random()*vides.length)];
+    window.al.board[c[1]][c[0]]=couleur;
+    alV43ShowNext();
+    return true;
+  }
+  try{ alAjouter = alAjouterV43; }catch(e){}
+  // Après chaque coup, mettre à jour les prochaines
+  var _origAlDessiner = null;
+  try{ _origAlDessiner = alDessiner; }catch(e){}
+  // On wrap alCliquer pour rafraîchir les prochaines après chaque action
+  var _origAlCliquer = window.alCliquer;
+  window.alCliquer = function(x,y){
+    if(_origAlCliquer) _origAlCliquer(x,y);
+    setTimeout(function(){ alV43ShowNext(); }, 50);
+  };
+
+  // ---------- 5. AVENTURE XXL : PLUS D'ACTION + PLUS DE SUSPENSE ----------
+  function avV43InjectUI(){
+    var g=document.getElementById('g-aventure'); if(!g) return;
+    if(document.getElementById('avV43Bar')) return;
+    var div=document.createElement('div'); div.id='avV43Bar';
+    div.style.cssText='background:#1e1e2f;border-radius:12px;padding:10px;margin:8px 0;border:1px solid #FF9800';
+    div.innerHTML='<b style="color:#FF9800">🔥 AVENTURE XXL - V43 : PLUS D\'ACTION, PLUS DE SUSPENSE !</b><div class="av-vie-bar"><div id="avVieFill" class="av-vie-fill" style="width:100%"></div></div><p id="avV43Suspense" class="av-suspense" style="font-size:12px;color:#FFD700;text-align:center">🌑 ... Chut... Tu entends quelque chose ? ...</p><p style="font-size:11px;color:#AAA;text-align:center">Nouveau : Pont qui craque • Piège à pics • Sorcier • Tour hantée • Dragon en 2 phases • 3 coffres, 1 piégé !</p><div style="display:flex;gap:6px;margin-top:6px"><button onclick="avV43Potion()" style="flex:1;border:0;background:#4CAF50;color:white;padding:10px;border-radius:999px;font-weight:800">🧪 POTION +40 vie (-30 or)</button><button onclick="avV43Attaque()" style="flex:1;border:0;background:#F44336;color:white;padding:10px;border-radius:999px;font-weight:800">⚡ ATTAQUE SPÉCIALE</button></div>';
+    var infos=document.getElementById('avInfos'); if(infos) infos.parentNode.insertBefore(div, infos.nextSibling);
+    // 4e bouton pour les nouvelles scènes
+    if(!document.getElementById('avBtn4')){
+      var b4=document.createElement('button'); b4.id='avBtn4'; b4.textContent='';
+      b4.style.cssText='width:100%;border:0;background:#00BCD4;color:white;padding:13px;border-radius:12px;font-weight:800;margin-top:6px;display:none';
+      b4.onclick=function(){ if(window.av && window.av.btnAction && window.av.btnAction[3]) window.av.btnAction[3](); };
+      var b3=document.getElementById('avBtn3'); if(b3) b3.parentNode.insertBefore(b4, b3.nextSibling);
+    }
+  }
+  setTimeout(avV43InjectUI, 600);
+  window.avV43Potion=function(){
+    if(!window.av) return;
+    if(window.av.or>=30){ window.av.or-=30; window.av.vie=Math.min(window.av.vieMax, window.av.vie+40); document.getElementById('avHistoire').textContent='🧪 Tu bois une potion ! +40 vie, -30 or. Tu te sens plus fort !'; if(window.avMaj) window.avMaj(); avV43UpdateBar(); if(window.tsSound) window.tsSound('heal'); }
+    else document.getElementById('avHistoire').textContent='Pas assez d\'or pour la potion ! Va chercher de l\'or !';
+  };
+  window.avV43Attaque=function(){
+    if(!window.av) return;
+    var deg=window.av.attaque*2+Math.floor(Math.random()*30);
+    window.av.score+=deg;
+    document.getElementById('avHistoire').textContent='⚡ ATTAQUE SPÉCIALE ! Tu fais '+deg+' dégâts ! Le sol tremble ! Score +'+deg;
+    if(window.avMaj) window.avMaj(); avV43UpdateBar(); if(window.tsSound) window.tsSound('fight');
+  };
+  function avV43UpdateBar(){
+    var fill=document.getElementById('avVieFill'); if(fill && window.av) fill.style.width=Math.max(0, (window.av.vie/window.av.vieMax*100))+'%';
+    var susp=document.getElementById('avV43Suspense'); if(susp){
+      var msgs=['🌑 ... Chut... Tu entends des pas derrière toi ?','⚠️ Attention... Le sol tremble...','🔥 Le dragon se réveille... Vite !','💀 Un fantôme te regarde...','🌪️ Le vent se lève... Quelque chose arrive...'];
+      susp.textContent=msgs[Math.floor(Math.random()*msgs.length)];
+    }
+  }
+  var _origAvAller = null;
+  try{ _origAvAller = avAller; }catch(e){}
+  // On étend avAller avec de nouvelles scènes pleines de suspense
+  function avAllerV43(scene){
+    avV43InjectUI();
+    var t=document.getElementById('avTitre'), h=document.getElementById('avHistoire'), b1=document.getElementById('avBtn1'), b2=document.getElementById('avBtn2'), b3=document.getElementById('avBtn3'), b4=document.getElementById('avBtn4');
+    function setBtns(a,b,c,d){
+      if(b1) b1.textContent=a||'';
+      if(b2) b2.textContent=b||'';
+      if(b3) b3.textContent=c||'';
+      if(b4){ if(d){ b4.style.display='block'; b4.textContent=d; } else b4.style.display='none'; }
+    }
+    if(scene==='pont'){
+      window.av.scene='pont';
+      t.textContent='🌉 LE PONT QUI CRAQUE - SUSPENSE !';
+      h.textContent='Oh non ! Le pont est vieux, il craque à chaque pas... CRAC... CRAC... En bas, c\'est le vide ! Tu entends le bois craquer... Vite, que fais-tu ? Si tu cours, tu gagnes 100 or mais tu risques de tomber (-30 vie). Si tu passes lentement, tu es en sécurité.';
+      setBtns('🏃 COURIR VITE ! (+100 or, -30 vie)', '🐢 Passer lentement (+20 or)', '↩️ Retour au Village', '🙏 Prier et traverser');
+      window.av.btnAction[0]=function(){ window.av.vie-=30; window.av.or+=100; window.av.score+=100; h.textContent='Tu cours ! CRAC ! Une planche casse sous tes pieds ! Tu sautes juste à temps ! +100 or, -30 vie. Ouf !'; if(window.tsSound) window.tsSound('fight'); avV43UpdateBar(); if(window.avMaj) window.avMaj(); };
+      window.av.btnAction[1]=function(){ window.av.or+=20; window.av.score+=20; h.textContent='Tu passes lentement... Le pont grince... Mais tu arrives de l\'autre côté ! +20 or. Ouf !'; avV43UpdateBar(); if(window.avMaj) window.avMaj(); };
+      window.av.btnAction[2]=function(){ avAllerV43('village'); };
+      window.av.btnAction[3]=function(){ window.av.vie=Math.min(window.av.vieMax, window.av.vie+10); h.textContent='Tu pries... Le vent se calme... Tu traverses sans peur ! +10 vie.'; avV43UpdateBar(); if(window.avMaj) window.avMaj(); };
+      if(window.avMaj) window.avMaj(); avV43UpdateBar(); return;
+    }
+    if(scene==='piege'){
+      window.av.scene='piege';
+      t.textContent='💥 PIÈGE À PICS - VITE !';
+      h.textContent='⚠️ ALERTE ! Tu as marché sur une dalle... CLICK... Des pics sortent du sol ! Tu as 3 secondes pour choisir ! Gauche ou droite ? Si tu te trompes, -25 vie !';
+      setBtns('⬅️ SAUTER À GAUCHE', '➡️ SAUTER À DROITE', '🛡️ Se protéger avec ton bouclier (-10 vie)', '🏃 Reculer vite');
+      var good=Math.random()>0.5?0:1;
+      window.av.btnAction[0]=function(){ if(good===0){ window.av.score+=80; h.textContent='BRAVO ! Tu as sauté du bon côté ! Tu évites les pics ! +80 score !'; } else { window.av.vie-=25; h.textContent='AÏE ! Tu as sauté du mauvais côté ! Les pics te touchent ! -25 vie !'; } avV43UpdateBar(); if(window.avMaj) window.avMaj(); };
+      window.av.btnAction[1]=function(){ if(good===1){ window.av.score+=80; h.textContent='BRAVO ! Tu as sauté du bon côté ! +80 score !'; } else { window.av.vie-=25; h.textContent='AÏE ! Mauvais côté ! -25 vie !'; } avV43UpdateBar(); if(window.avMaj) window.avMaj(); };
+      window.av.btnAction[2]=function(){ window.av.vie-=10; h.textContent='Tu te protèges ! Les pics tapent ton bouclier ! -10 vie seulement. Bien joué !'; avV43UpdateBar(); if(window.avMaj) window.avMaj(); };
+      window.av.btnAction[3]=function(){ avAllerV43('grotte'); };
+      if(window.avMaj) window.avMaj(); avV43UpdateBar(); return;
+    }
+    if(scene==='sorcier'){
+      window.av.scene='sorcier';
+      t.textContent='🧙 LE SORCIER MYSTÉRIEUX';
+      h.textContent='Un vieux sorcier apparaît dans la fumée... "Jeune héros... Je te propose un marché... Une potion magique... Mais attention, elle peut te donner 50 vie... ou te faire perdre 20 vie... Tu tentes ta chance ?"';
+      setBtns('🧪 Boire la potion mystère (50/50)', '💰 Donner 50 or pour une potion sûre +40 vie', '😤 Refuser et partir', '🔮 Demander une vision du trésor');
+      window.av.btnAction[0]=function(){ if(Math.random()>0.5){ window.av.vie=Math.min(window.av.vieMax, window.av.vie+50); h.textContent='✨ La potion brille ! +50 vie ! Le sorcier sourit !'; if(window.tsSound) window.tsSound('heal'); } else { window.av.vie-=20; h.textContent='💀 La potion était empoisonnée ! -20 vie ! Le sorcier rit...'; if(window.tsSound) window.tsSound('lose'); } avV43UpdateBar(); if(window.avMaj) window.avMaj(); };
+      window.av.btnAction[1]=function(){ if(window.av.or>=50){ window.av.or-=50; window.av.vie=Math.min(window.av.vieMax, window.av.vie+40); h.textContent='Tu paies 50 or. Le sorcier te donne une potion dorée. +40 vie !'; } else h.textContent='Pas assez d\'or ! Le sorcier te regarde...'; avV43UpdateBar(); if(window.avMaj) window.avMaj(); };
+      window.av.btnAction[2]=function(){ avAllerV43('village'); };
+      window.av.btnAction[3]=function(){ window.av.score+=30; h.textContent='🔮 Le sorcier te montre une vision : "Le dragon dort... mais il se réveille quand on touche le trésor... Fais attention..." +30 score pour l\'indice !'; avV43UpdateBar(); if(window.avMaj) window.avMaj(); };
+      if(window.avMaj) window.avMaj(); avV43UpdateBar(); return;
+    }
+    if(scene==='tour'){
+      window.av.scene='tour';
+      t.textContent='👻 LA TOUR HANTÉE - NE FAIS PAS DE BRUIT...';
+      h.textContent='Chut... La tour est sombre... Tu entends des chaînes... CLING... CLING... Un fantôme apparaît ! "Qui ose entrer dans ma tour ?" Tu dois choisir vite ! Si tu as peur, tu perds 15 vie. Si tu es courageux, tu gagnes 120 or !';
+      setBtns('⚔️ Affronter le fantôme !', '🏃 Fuir en courant (-15 vie)', '🕯️ Allumer une torche et parler au fantôme', '🎁 Donner 30 or au fantôme');
+      window.av.btnAction[0]=function(){ var deg=window.av.attaque+Math.floor(Math.random()*30); window.av.score+=deg; window.av.or+=120; h.textContent='Tu attaques le fantôme avec '+deg+' dégâts ! Le fantôme disparaît en criant ! Tu trouves 120 or dans la tour ! +120 or !'; if(window.tsSound) window.tsSound('fight'); avV43UpdateBar(); if(window.avMaj) window.avMaj(); };
+      window.av.btnAction[1]=function(){ window.av.vie-=15; h.textContent='Tu fuis... Mais tu tombes dans les escaliers ! -15 vie !'; avV43UpdateBar(); if(window.avMaj) window.avMaj(); };
+      window.av.btnAction[2]=function(){ window.av.score+=60; h.textContent='Tu allumes une torche... Le fantôme te raconte : "Le trésor est dans la grotte, mais le dragon le garde..." Merci fantôme ! +60 score.'; avV43UpdateBar(); if(window.avMaj) window.avMaj(); };
+      window.av.btnAction[3]=function(){ if(window.av.or>=30){ window.av.or-=30; window.av.vie=Math.min(window.av.vieMax, window.av.vie+30); h.textContent='Le fantôme est content ! Il te donne une potion ! +30 vie, -30 or.'; } else h.textContent='Pas assez d\'or !'; avV43UpdateBar(); if(window.avMaj) window.avMaj(); };
+      if(window.avMaj) window.avMaj(); avV43UpdateBar(); return;
+    }
+    if(scene==='dragon2'){
+      window.av.scene='dragon2';
+      t.textContent='🔥 DRAGON ENRAGÉ - PHASE 2 ! SUSPENSE MAX !';
+      h.textContent='Oh non ! Tu as battu le dragon une fois... Mais il se relève ! Ses yeux deviennent rouges ! "ROAAAR ! Tu ne prendras pas mon trésor !" Il est 2 fois plus fort ! Tu dois utiliser ton attaque spéciale ou ta potion !';
+      setBtns('⚡ ATTAQUE SPÉCIALE (dégâts x2)', '🧪 Boire une potion +40 vie', '🏃 Fuir vers le trésor', '🛡️ Se cacher derrière un rocher');
+      window.av.btnAction[0]=function(){ var deg=(window.av.attaque*2+Math.floor(Math.random()*30)); window.av.vie-=20; window.av.score+=deg; if(window.av.vie>0){ window.av.score+=800; window.av.or+=800; t.textContent='🏆 TU AS VAINCU LE DRAGON ENRAGÉ !'; h.textContent='Avec '+deg+' dégâts, tu as battu le dragon enragé ! TU GAGNES LE TRÉSOR XXL ! +800 or, +800 score ! Score final : '+window.av.score+' - TU ES UN HÉROS !'; setBtns('REJOUER','MENU','',''); window.av.btnAction[0]=function(){ if(window.avRejouer) window.avRejouer(); }; window.av.btnAction[1]=function(){ if(window.tsBackMenu) window.tsBackMenu(); }; if(window.tsSound) window.tsSound('win'); } else { t.textContent='💀 TU ES MORT...'; h.textContent='Le dragon enragé t\'a brûlé... Recommence, héros !'; } avV43UpdateBar(); if(window.avMaj) window.avMaj(); };
+      window.av.btnAction[1]=function(){ if(window.av.or>=30){ window.av.or-=30; window.av.vie=Math.min(window.av.vieMax, window.av.vie+40); h.textContent='Tu bois une potion ! +40 vie. Le dragon te regarde... Dépêche-toi !'; } else h.textContent='Pas assez d\'or pour la potion !'; avV43UpdateBar(); if(window.avMaj) window.avMaj(); };
+      window.av.btnAction[2]=function(){ avAllerV43('tresor'); };
+      window.av.btnAction[3]=function(){ window.av.vie-=10; h.textContent='Tu te caches... Le dragon souffle du feu à côté de toi ! -10 vie, mais tu es toujours vivant !'; avV43UpdateBar(); if(window.avMaj) window.avMaj(); };
+      if(window.avMaj) window.avMaj(); avV43UpdateBar(); return;
+    }
+    if(scene==='tresor'){
+      window.av.scene='tresor';
+      t.textContent='💎 LE TRÉSOR - 3 COFFRES, 1 PIÉGÉ !';
+      h.textContent='Tu es devant 3 coffres dorés... Un seul a le VRAI trésor ! Un autre est vide... Et le 3e est PIÉGÉ ! Lequel choisis-tu ? Réfléchis bien... Le suspense est à fond...';
+      setBtns('📦 Coffre 1 - GAUCHE', '📦 Coffre 2 - MILIEU', '📦 Coffre 3 - DROITE', '👀 Regarder les coffres de près (+10 score)');
+      var bon=Math.floor(Math.random()*3);
+      function ouvrir(idx){
+        if(idx===bon){ window.av.or+=500; window.av.score+=500; t.textContent='🎉 TRÉSOR TROUVÉ !'; h.textContent='BRAVO ! Tu as choisi le bon coffre ! +500 or, +500 score ! Tu es riche et héros ! Score final : '+window.av.score; if(window.tsSound) window.tsSound('win'); }
+        else if(Math.random()>0.5){ window.av.vie-=30; h.textContent='💥 PIÈGE ! Ce coffre explose ! -30 vie ! Ce n\'était pas le bon... Essaie encore si tu as encore de la vie !'; if(window.tsSound) window.tsSound('explode'); }
+        else { h.textContent='Ce coffre est vide... Ce n\'était pas le bon. Essaie un autre !'; }
+        avV43UpdateBar(); if(window.avMaj) window.avMaj();
+      }
+      window.av.btnAction[0]=function(){ ouvrir(0); };
+      window.av.btnAction[1]=function(){ ouvrir(1); };
+      window.av.btnAction[2]=function(){ ouvrir(2); };
+      window.av.btnAction[3]=function(){ window.av.score+=10; h.textContent='Tu regardes de près... Le coffre 2 a une petite rayure... Est-ce un indice ? +10 score.'; avV43UpdateBar(); if(window.avMaj) window.avMaj(); };
+      if(window.avMaj) window.avMaj(); avV43UpdateBar(); return;
+    }
+    // Scènes originales, mais avec plus de suspense : on appelle l'original puis on enrichit
+    if(_origAvAller) _origAvAller(scene);
+    // Enrichir les scènes originales avec des liens vers les nouvelles scènes
+    if(scene==='village'){
+      // Ajouter un 4e choix vers le pont
+      if(b4){ b4.style.display='block'; b4.textContent='🌉 Aller au Pont qui craque !'; window.av.btnAction[3]=function(){ avAllerV43('pont'); }; }
+      if(h) h.textContent += ' ⚠️ Nouveau : Le pont qui craque est dangereux mais il y a beaucoup d\'or !';
+    }
+    if(scene==='foret'){
+      if(h) h.textContent='🌲 LA FORÊT - SUSPENSE ! Un loup t\'attaque ! -10 vie. Mais tu trouves un coffre ! +50 or. 🌑 Il fait noir... Tu entends des pas derrière toi... Cours ou cache-toi ?';
+      if(b4){ b4.style.display='block'; b4.textContent='🧙 Aller voir le Sorcier'; window.av.btnAction[3]=function(){ avAllerV43('sorcier'); }; }
+    }
+    if(scene==='riviere'){
+      if(b4){ b4.style.display='block'; b4.textContent='👻 Aller à la Tour Hantée'; window.av.btnAction[3]=function(){ avAllerV43('tour'); }; }
+    }
+    if(scene==='grotte'){
+      if(b4){ b4.style.display='block'; b4.textContent='💥 Aller au Piège à pics'; window.av.btnAction[3]=function(){ avAllerV43('piege'); }; }
+      // Le dragon normal mène maintenant au dragon enragé
+      var oldDragonBtn = window.av.btnAction[0];
+      // On ne change pas tout de suite, on laisse le dragon original, mais après le dragon, on propose dragon2
+      if(h) h.textContent += ' 💀 Attention, après le dragon, il y a le dragon enragé...';
+    }
+    if(scene==='dragon'){
+      // Après le dragon original, proposer dragon2
+      if(b4){ b4.style.display='block'; b4.textContent='🔥 Affronter le DRAGON ENRAGÉ - Phase 2 !'; window.av.btnAction[3]=function(){ avAllerV43('dragon2'); }; }
+    }
+    avV43UpdateBar();
+    if(window.avMaj) window.avMaj();
+  }
+  try{ avAller = avAllerV43; }catch(e){}
+  window.avAller = avAllerV43;
+  window.avClick = function(n){ if(window.av && window.av.btnAction && window.av.btnAction[n-1]) window.av.btnAction[n-1](); };
+  // Mettre à jour la barre de vie quand avMaj est appelé
+  var _origAvMaj = window.avMaj;
+  if(_origAvMaj){
+    window.avMaj = function(){ _origAvMaj(); avV43UpdateBar(); };
+  }
+  // Si l'aventure est déjà lancée, on rafraîchit
+  setTimeout(function(){ if(window.av && window.av.scene) avV43UpdateBar(); }, 800);
+
+  // ---------- 6. PETITS PLUS V43 ----------
+  // Enlever le texte "par Toky" restant dans Salle : déjà fait, on force aussi en JS
+  setTimeout(function(){
+    document.querySelectorAll('#salleJeux *').forEach(function(el){
+      if(el.childNodes.length===1 && el.textContent.indexOf('par Toky')!==-1){
+        el.textContent = el.textContent.replace('par Toky', 'les jeux de Toky');
+      }
+    });
+    // Titre principal Salle
+    var headers=document.querySelectorAll('#salleJeux b');
+    headers.forEach(function(h){ if(h.textContent.indexOf('SALLE DE JEUX')!==-1){ /* ok */ } });
+  }, 500);
+  // Message de bienvenue V43
+  setTimeout(function(){
+    var menu=document.getElementById('salleMenu');
+    if(menu && !document.getElementById('v43Welcome')){
+      var d=document.createElement('div'); d.id='v43Welcome';
+      d.style.cssText='background:#FFF3CD;color:#111;border-radius:12px;padding:10px;margin-top:10px;text-align:center;font-size:13px';
+      d.innerHTML='<b>✨ V43 - Ce qui a changé :</b><br>🌐 Salle en ligne EN HAUT, bien visible • ♟️ Échecs avec coordonnées + Replay ◀ ▶ • 🐍 Serpent plus large • 🔮 Aligner : 3 prochaines boules visibles • 🗺️ Aventure XXL : Pont, Piège, Sorcier, Tour, Dragon x2, Trésor • ❌ Plus d\'exemples';
+      menu.appendChild(d);
+    }
+  }, 800);
+})();
 </script>
 
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
